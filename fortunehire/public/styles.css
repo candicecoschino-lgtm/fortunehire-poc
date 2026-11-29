@@ -6,3 +6,8 @@
 
 /* The preview review drawer is blocked by our frame policy. Keep its error panel off the page. */
 body>[data-netlify-deploy-id][data-netlify-site-id][data-vcs]{display:none!important}
+
+@media(max-width:760px){
+ .topbar .brand-mark{display:grid;place-items:center;flex-shrink:0;font-size:29px;line-height:1;letter-spacing:0}
+ .topbar .brand-mark>span{display:none}
+}
