@@ -93963,109 +93963,6 @@
       ]
     },
     {
-      "id": "comcast-r449420",
-      "companyId": "comcast",
-      "requisitionId": "R449420",
-      "identifierType": "requisition",
-      "title": "Analyst 4, Subscriber Data Analytics",
-      "url": "https://jobs.comcast.com/job/philadelphia/analyst-4-subscriber-data-analytics/45483/103581404000",
-      "arrangement": "on-site",
-      "locations": [
-        {
-          "city": "Philadelphia",
-          "state": "Pennsylvania"
-        },
-        {
-          "city": "Dacula",
-          "state": "Georgia"
-        },
-        {
-          "city": "Englewood",
-          "state": "Colorado"
-        }
-      ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Philadelphia, Pennsylvania; Dacula, Georgia; Englewood, Colorado",
-      "employmentType": "Full-time",
-      "salary": null,
-      "publishedPay": {
-        "text": "Salary: Pay Range: This job can be performed in Denver Campus with a Pay Range of $95,111.31 - $156,933.65 | Pay Range: This job can be performed in Denver Campus with a Pay Range of $95,111.31 - $156,933.65",
-        "scopeStates": [
-          "Colorado",
-          "Georgia",
-          "Pennsylvania"
-        ],
-        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
-      },
-      "functionContext": {
-        "version": 2,
-        "duties": [
-          "Prepare and maintain daily, weekly, and monthly national Units Cabled reporting, including actuals, forecasted activity, variances, and performance trends.",
-          "Maintain and analyze rolling 120-day Units Cabled forecast data, identifying discrepancies, potential risks, and opportunities for improved accuracy.",
-          "Perform detailed reconciliations across Salesforce, deployment trackers, billing systems, and other operational data sources to validate reporting accuracy.",
-          "Analyze the impact of bulk master activations, deployments, de-bulks, disconnections, and other operational changes on Units Cabled results.",
-          "Prepare dashboards, scorecards, executive summaries, and recurring reporting materials to support operational reviews and leadership discussions.",
-          "Partner with Finance, Deployment, Revenue Operations, Tools & Data Integrity, and regional teams to validate information and resolve reporting discrepancies.",
-          "Identify opportunities to improve reporting accuracy, streamline recurring analysis, and reduce manual reporting processes.",
-          "Provide analytical insights and recommendations to support national Units Cabled performance and business decisions."
-        ],
-        "requiredSkills": [
-          "Customer Experience (CX);",
-          "Business Decisions;",
-          "Actionable Insights"
-        ],
-        "preferredSkills": [
-          "Advanced Excel skills and experience with operational reporting",
-          "data reconciliation",
-          "and variance analysis.",
-          "Experience with Salesforce reporting",
-          "and business intelligence tools preferred.",
-          "Strong analytical and problem-solving abilities with exceptional attention to detail.",
-          "Understanding of Xfinity Communities products",
-          "bulk masters",
-          "and subscriber reporting preferred.",
-          "Ability to independently analyze complex information and communicate findings effectively to business leaders.",
-          "Strong organizational skills and ability to manage recurring deliverables and reporting deadlines.",
-          "Employees at all levels are expected to:",
-          "Understand our Operating Principles;",
-          "make them the guidelines for how you do your job.",
-          "Own the customer experience think and act in ways that put our customers first",
-          "give them seamless digital options at every touchpoint"
-        ],
-        "category": ""
-      },
-      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
-      "travelRequired": null,
-      "travelNote": "Travel not verified automatically.",
-      "postedAt": "2026-11-20",
-      "closesAt": null,
-      "reviewedAt": "2026-11-27",
-      "status": "closed",
-      "sector": "Communication Services",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
-      "checkedAt": "2026-11-27T19:29:26.379275+00:00",
-      "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "cddd7b1174db743129791a80cd39334413654ef69cabe4a9177a924042ebf671",
-      "evidence": {
-        "arrangement": "",
-        "travel": "",
-        "salary": "",
-        "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full time."
-      },
-      "arrangementBasis": "listed-location",
-      "arrangementNote": "On-site classification based on the employer-listed city/state; the employer did not state a work arrangement.",
-      "primaryJobFunction": "other",
-      "jobFunctionBasis": "job title",
-      "jobFunctionConfidence": "low",
-      "jobFunctionReviewRequired": true,
-      "jobFunctionEvidence": [
-        "Analyst 4, Subscriber Data Analytics"
-      ],
-      "closedAt": "2026-11-28T18:15:48.703750+00:00"
-    },
-    {
       "id": "comcast-r449422",
       "companyId": "comcast",
       "requisitionId": "R449422",
@@ -312004,5 +311901,8 @@
         "lastSuccessfulAt": "2026-11-29T03:03:57.357787+00:00"
       }
     }
+  },
+  "unlistedPostings": {
+    "comcast-r449420": "https://jobs.comcast.com/job/philadelphia/analyst-4-subscriber-data-analytics/45483/103581404000"
   }
 }

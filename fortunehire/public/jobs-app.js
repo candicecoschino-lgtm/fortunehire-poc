@@ -2,13 +2,14 @@ import {JOB_FUNCTIONS,JOB_FUNCTION_OPTIONS} from './job-functions.js';
 import {mountSavedSearches} from './saved-searches.js';
 import {ACTIVITY_KEY,readJobActivity,setJobActivity,activityFlags,activityView,trackedJobs} from './job-activity.js';
 import { JOB_KEYS, MULTI_FILTER_KEYS, US_STATES, ARRANGEMENTS, todayInNewYork, readJobFilters, serializeJobFilters, isSearchCurrent, searchPostingDate, filterJobs, paginateJobs, salaryText, validateJobs } from './jobs.js';
-import {postedLabel,locationSummary,paySummary,todayPostingNote} from './job-presentation.js';
+import {postedLabel,locationSummary,paySummary,todayPostingNote,collectionFreshness} from './job-presentation.js';
 import {installMultiFilterBehavior} from './multi-filter-behavior.js';
 const $=id=>document.getElementById(id);
 const e=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(text,url)=>{const a=e('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
-let jobs=[],ready=false,currentPage='1',pending,renderedDay='',collection=null,logos={};
+let jobs=[],unlisted={},ready=false,currentPage='1',pending,renderedDay='',collection=null,logos={};
 let activity=[],activityStorage,activityAvailable=true,companyDirectory=[],undoAction=null;
+const checkDate=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
 const FILTER_CONTROLS=JOB_KEYS.filter(k=>!['page','travel','payPosted'].includes(k));
 installMultiFilterBehavior(document);
 try{activityStorage=window.localStorage;activity=readJobActivity(activityStorage);}catch{activityAvailable=false;}
@@ -27,14 +28,18 @@ function card(j,f){
     img.addEventListener('load',()=>{monogram.hidden=true;img.classList.add('is-loaded');},{once:true});
     img.addEventListener('error',()=>{img.remove();monogram.hidden=false;},{once:true});mark.append(img);img.src=new URL(logo.src,import.meta.url).href;
   }
-  const identity=e('div');const title=e('h3',undefined,'job-title');const titleLink=link(j.title,j.url);titleLink.setAttribute('aria-label',`${j.title} at ${j.companyName} (opens employer posting in a new tab)`);title.append(titleLink);
+  const notListed=j.status==='not-listed';
+  const identity=e('div');const title=e('h3',undefined,'job-title');
+  if(notListed)title.textContent=j.title;
+  else{const titleLink=link(j.title,j.url);titleLink.setAttribute('aria-label',`${j.title} at ${j.companyName} (opens employer posting in a new tab)`);title.append(titleLink);}
   const byline=e('div',undefined,'job-byline');const date=searchPostingDate(j);const posted=e('time',postedLabel(date,todayInNewYork()),'job-posted');posted.dateTime=date;posted.title=`Employer posting date: ${labelDate(date)}`;byline.append(e('span',j.companyName,'job-company'),e('span','\u00b7'),posted);identity.append(title,byline);top.append(mark,identity);
   const meta=e('div',undefined,'job-meta');const badges=e('div',undefined,'job-badges');
   badges.append(e('span',j.arrangement==='remote'&&j.remoteScope==='states'?'Remote \u00b7 State restricted':j.arrangement==='unknown'?'Work arrangement not specified':ARRANGEMENTS[j.arrangement],`job-badge ${j.arrangement}`));
   if(j.employmentType!=='Not specified')badges.append(e('span',j.employmentType+(j.employmentTypeBasis==='assumed-full-time'?' (assumed)':''),'job-badge'));
   if(j.travelRequired===true)badges.append(e('span','Travel required','job-badge'));
   meta.append(e('p',locationSummary(j,f.state),'job-location'),badges);
-  if(j.organizerUnavailable)meta.append(e('p',j.status==='closed'?'This posting was marked closed.':'Outside the current job feed; availability is not verified.','job-availability'));
+  if(notListed)meta.append(e('p','No longer listed','job-availability'));
+  else if(j.organizerUnavailable)meta.append(e('p',j.status==='closed'?'This posting was marked closed.':'Outside the current job feed; availability is not verified.','job-availability'));
   const details=e('details',undefined,'job-details');const summary=e('summary','Job details & sources');const body=e('div',undefined,'job-detail-body');
   const fn={primaryFunction:j.primaryJobFunction,basis:j.jobFunctionBasis,confidence:j.jobFunctionConfidence,evidence:j.jobFunctionEvidence||[],reviewRequired:j.jobFunctionReviewRequired};
   const fnSource=`Primary job function (${fn.basis} · ${fn.confidence} confidence${fn.reviewRequired?'; review suggested':''})`;
@@ -48,13 +53,15 @@ function card(j,f){
   if(payApplies&&(j.salary||j.publishedPay))body.append(e('p','Employer-published pay: '+salaryText(j)));
   else if(!payApplies)body.append(e('p','Published pay does not have verified applicability to the selected state. Open the employer posting for its location-specific terms.'));
   for(const note of new Set([j.salaryNote,j.publishedPay?.note].filter(Boolean)))body.append(e('p',note));
-  body.append(e('p',j.travelRequired===true?`Travel required: ${j.travelNote}`:j.travelRequired===false?'Travel: employer states none':'Travel requirements not specified'),dl,e('p',j.sourceNote),link('Official posting & application \u2197',j.url),e('br'),link('Employer classification source \u2197',j.companySource));
+  body.append(e('p',j.travelRequired===true?`Travel required: ${j.travelNote}`:j.travelRequired===false?'Travel: employer states none':'Travel requirements not specified'),dl,e('p',j.sourceNote));
+  if(!notListed)body.append(link('Official posting & application \u2197',j.url),e('br'));
+  body.append(link('Employer classification source \u2197',j.companySource));
   details.append(summary,body);
   const pay=e('div',undefined,'job-pay');const presentation=paySummary(j,selectedStates);
   if(presentation.detail){pay.append(e('p',presentation.text,'job-salary'));const button=e('button','Full pay details \u2193','inline-detail');button.type='button';button.setAttribute('aria-label',`View published pay for ${j.title} at ${j.companyName}`);button.addEventListener('click',()=>{details.open=true;summary.focus();});pay.append(button);}
   else pay.append(e('p',presentation.text,'job-salary'+(!j.salary&&!j.publishedPay||!payApplies?' unavailable':'')));
   if(presentation.note)pay.append(e('p',presentation.note,'pay-context'));
-  const actions=e('div',undefined,'job-actions');const apply=link(j.organizerUnavailable?'View employer posting \u2197':'Apply at employer \u2197',j.url);apply.className='career-link';apply.setAttribute('aria-label',`${j.organizerUnavailable?'View employer posting':'View role and apply'}: ${j.title} at ${j.companyName} (opens in a new tab)`);actions.append(apply);
+  const actions=e('div',undefined,'job-actions');if(!notListed){const apply=link(j.organizerUnavailable?'View employer posting \u2197':'Apply at employer \u2197',j.url);apply.className='career-link';apply.setAttribute('aria-label',`${j.organizerUnavailable?'View employer posting':'View role and apply'}: ${j.title} at ${j.companyName} (opens in a new tab)`);actions.append(apply);}
   const tools=e('div',undefined,'job-tools'),flags=activityFlags(activity,j.id);
   for(const [flag,on,off] of [['saved','Saved','Save'],['hidden','Unhide','Hide'],['applied','Applied','Mark applied']]){
     const button=e('button',flags[flag]?on:off,'job-tool');button.type='button';button.dataset.action=flag;button.disabled=!activityAvailable;
@@ -141,28 +148,31 @@ function applyFilterValues(f){
   }
   $('include-travel').checked=f.travel!=='exclude';
   $('pay-posted').checked=f.payPosted==='1';
-  document.querySelector('.more-filters').open=['company','industry','function','type','pay','posted','payPosted'].some(k=>Array.isArray(f[k])?f[k].length>0:Boolean(f[k]))||f.travel==='exclude';
+  document.querySelector('.more-filters').open=['company','industry','function','type','posted','payPosted'].some(k=>Array.isArray(f[k])?f[k].length>0:Boolean(f[k]))||f.travel==='exclude';
 }
 function selected(){return {...Object.fromEntries(FILTER_CONTROLS.map(k=>[k,MULTI_FILTER_KEYS.includes(k)?multiValues(k):$(k).value])),payPosted:$('pay-posted').checked?'1':'',travel:$('include-travel').checked?'include':'exclude',page:currentPage};}
 function render(sync=true){
   if(!ready)return;
   const f=selected();const today=todayInNewYork();renderedDay=today;const visible=jobs.filter(j=>isSearchCurrent(j,today));
-  const library=f.view?trackedJobs(jobs,activity,snapshot=>validateJobs({schemaVersion:1,jobs:[snapshot]},companyDirectory)[0],today):jobs;
+  const library=f.view?trackedJobs(jobs,activity,snapshot=>validateJobs({schemaVersion:1,jobs:[snapshot]},companyDirectory)[0],today,unlisted):jobs;
   const candidates=activityView(library,activity,f.view),matches=filterJobs(candidates,f,today,!!f.view);const page=paginateJobs(matches,currentPage);currentPage=String(page.page);f.page=currentPage;
   $('results').replaceChildren(...page.items.map(j=>card(j,f)));
   const activeCount=renderFilterChips(f);
   const viewLabel=f.view?f.view+' ':activeCount?'matching ':'recent ';
   $('count').textContent=`${matches.length} ${viewLabel}${matches.length===1?'job':'jobs'}`;
   for(const view of ['saved','applied','hidden']){const option=$('view').querySelector(`option[value="${view}"]`);option.textContent=`${view[0].toUpperCase()+view.slice(1)} jobs (${activity.filter(row=>row[view]).length})`;}
-  $('view-help').textContent=f.view==='hidden'?'Hidden jobs stay out of All jobs. Select Unhide to bring one back.':f.view?'Your lists stay in this browser. Older or closed jobs are labeled; filters still apply.':'Your lists stay in this browser. Mark applied tracks your progress; apply on the employer’s site.';
+  $('view-help').textContent=f.view==='hidden'?'Hidden jobs stay out of Recent jobs. Select Unhide to bring one back.':f.view?'Your lists stay in this browser. Older and unavailable jobs are labeled; filters still apply.':'Your lists stay in this browser. Mark applied tracks your progress; apply on the employer’s site.';
   $('empty-title').textContent=f.view?`No ${f.view} jobs match this view.`:'No jobs in our collection match yet.';
   const dateNote=f.posted==='today'?todayPostingNote(visible,today):'';
   $('empty-note').textContent=dateNote|| (f.view?'Use the job controls to build your lists, or clear filters to see more.':'Broaden your selection. This curated collection does not cover every employer or opening.');
   $('all-jobs').hidden=!f.view;
-  $('coverage').textContent=`${visible.length} jobs · ${new Set(visible.map(j=>j.companyId)).size} employers`;
-  const last=[...jobs].map(j=>j.reviewedAt).sort().at(-1);
-  const failures=Object.values(collection?.sources||{}).filter(s=>s.errors?.length).length;
-  $('scope-note').textContent=collection?`${Object.keys(collection.sources||{}).length} employers · Posted within 14 days · Latest successful check ${last?labelDate(last):'unavailable'} · Sampled coverage.${failures?' Some employer updates were unavailable; last successful dates remain in job details.':''}`:`Starter collection · Posted within 14 days · Last checked ${last?labelDate(last):'date unavailable'} · Not a complete job feed.`;
+  const employers=new Set(visible.map(j=>j.companyId));
+  $('coverage').textContent=`${visible.length.toLocaleString()} recent jobs · ${employers.size} employers`;
+  const freshness=collectionFreshness(collection,employers);
+  $('scope-note').textContent=freshness.latest===null?'Last successful check unavailable':`Last successful check ${checkDate.format(freshness.latest)} ET`;
+  const warning=$('freshness-warning');
+  warning.hidden=!freshness.warning;
+  warning.textContent=freshness.warning;
   $('empty').hidden=matches.length>0;$('pagination').hidden=page.pages<=1;$('previous-page').disabled=page.page<=1;$('next-page').disabled=page.page>=page.pages;$('page-label').textContent=`Page ${page.page} of ${page.pages}`;
   if(sync){const query=serializeJobFilters(f);history.replaceState(null,'',`${location.pathname}${query?'?'+query:''}${location.hash}`);}
 }
@@ -172,14 +182,14 @@ async function load(){
   ready=false;$('error').hidden=true;$('empty').hidden=true;$('results').setAttribute('aria-busy','true');$('count').textContent='Loading jobs…';
   try{
     const responses=await Promise.all(['jobs','companies'].map(name=>fetch(new URL(`./data/${name}.json`,import.meta.url))));if(responses.some(r=>!r.ok))throw Error('Unavailable data');
-    const [data,employers,logoData]=await Promise.all([...responses.map(r=>r.json()),fetch(new URL('./data/company-logos.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null)]);companyDirectory=employers.companies;jobs=validateJobs(data,companyDirectory);collection=data.automation||null;logos=logoData?.schemaVersion===1?logoData.logos||{}:{};
+    const [data,employers,logoData]=await Promise.all([...responses.map(r=>r.json()),fetch(new URL('./data/company-logos.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null)]);companyDirectory=employers.companies;jobs=validateJobs(data,companyDirectory);collection=data.automation||null;unlisted=data.unlistedPostings||{};logos=logoData?.schemaVersion===1?logoData.logos||{}:{};
     setMultiOptions('state',US_STATES.map(s=>[s,s]));
     setMultiOptions('arrangement',[['on-site','On-site'],['hybrid','Hybrid'],['remote','Remote'],['remote-state','State-restricted remote'],['unknown','Not specified']]);
     const companies=[...new Map(jobs.map(j=>[j.companyId,j.companyName]))].sort((a,b)=>a[1].localeCompare(b[1]));setCompanyOptions(companies);
     setOptions('industry',[...new Set(jobs.map(j=>j.industry))].sort().map(s=>[s,s]));
     setMultiOptions('function',JOB_FUNCTION_OPTIONS);
     restore();ready=true;render();savedSearches.refresh();
-  }catch{$('results').replaceChildren();$('error').hidden=false;$('coverage').textContent='Job data unavailable';$('count').textContent='Unable to load jobs';$('pagination').hidden=true;}
+  }catch{$('results').replaceChildren();$('error').hidden=false;$('coverage').textContent='Job data unavailable';$('scope-note').textContent='Last successful check unavailable';$('count').textContent='Unable to load jobs';$('pagination').hidden=true;}
   finally{$('results').setAttribute('aria-busy','false');}
 }
 $('filters').addEventListener('submit',event=>{event.preventDefault();change();});$('q').addEventListener('input',()=>{clearTimeout(pending);pending=setTimeout(change,120);});

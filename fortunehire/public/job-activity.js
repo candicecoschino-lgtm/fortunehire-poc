@@ -30,11 +30,14 @@ export function activityView(jobs,records,view=''){
  const byId=new Map(records.map(row=>[row.id,row]));
  return jobs.filter(job=>view?byId.get(job.id)?.[view]===true:!byId.get(job.id)?.hidden);
 }
-export function trackedJobs(liveJobs,records,validateSnapshot,today){
+export function trackedJobs(liveJobs,records,validateSnapshot,today,unlisted={}){
  const byId=new Map(liveJobs.map(job=>[job.id,job])),liveIds=new Set(byId.keys());
  for(const row of records){
   if(byId.has(row.id)||!row.job)continue;
   try{const job=validateSnapshot(row.job);if(job?.id===row.id)byId.set(row.id,job);}catch{/* Untrusted or obsolete snapshots cannot create job links. */}
  }
- return [...byId.values()].map(job=>({...job,organizerUnavailable:!liveIds.has(job.id)||!isSearchCurrent(job,today)}));
+ return [...byId.values()].map(job=>{
+  const status=Object.hasOwn(unlisted,job.id)&&unlisted[job.id]===job.url?'not-listed':job.status;
+  return {...job,status,organizerUnavailable:!liveIds.has(job.id)||!isSearchCurrent({...job,status},today)};
+ });
 }

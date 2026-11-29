@@ -1,5 +1,5 @@
 import {dutyRules} from './function-duties.js';
-import {isCurrent, matchesState, todayInNewYork} from './jobs.js';
+import {isSearchCurrent, matchesState, todayInNewYork} from './jobs.js';
 
 export const MATCH_LIMIT = 20;
 export const FEEDBACK_LABELS = ['Relevant', 'Maybe', 'Not Relevant'];
@@ -193,7 +193,7 @@ function pairEvidence(postings, profile, frequency, catalogSize) {
 }
 
 function eligible(job, options, today) {
-  if (job.organizerUnavailable || !isCurrent(job, today)) return false;
+  if (job.organizerUnavailable || !isSearchCurrent(job, today)) return false;
   if (options.arrangement && (job.arrangement !== options.arrangement || job.arrangementBasis === 'listed-location')) return false;
   if (options.state && !matchesState(job, options.state)) return false;
   return true;

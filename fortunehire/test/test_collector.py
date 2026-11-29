@@ -124,12 +124,35 @@ class CollectorTests(unittest.TestCase):
         out,state,r=c.reconcile('boeing',[old],{}, {},fetch,NOW)
         fetch.assert_called_once_with(URL);self.assertEqual(out[0]['status'],'reviewed')
 
-    def test_closed_only_after_two_missing_checks_six_hours_apart(self):
+    def test_exact_404_unlists_on_first_check(self):
         old=c.normalize_posting(body(),URL,'boeing',NOW)
-        out,state,r=c.reconcile('boeing',[old],{}, {},lambda u:(404,''),NOW)
+        fetch=Mock(return_value=(404,''))
+        out,state,r=c.reconcile('boeing',[old],{}, {'12345':URL+'/alternate'},fetch,NOW,exact_not_found=lambda u:True)
+        fetch.assert_called_once_with(URL)
+        self.assertEqual(out[0]['status'],'not-listed')
+        self.assertEqual(out[0]['reviewedAt'],old['reviewedAt'])
+        self.assertEqual(r['notListed'],1)
+        self.assertFalse(state['missing'])
+
+    def test_adapter_missing_signal_retains_repeat_confirmation(self):
+        old=c.normalize_posting(body(),URL,'boeing',NOW)
+        def reconcile(jobs,state,now):
+            return c.reconcile('boeing',jobs,state,{},lambda u:(404,''),now,exact_not_found=lambda u:False)
+        out,state,r=reconcile([old],{},NOW)
         self.assertEqual(out[0]['status'],'reviewed')
-        out,state,r=c.reconcile('boeing',out,state,{},lambda u:(410,''),NOW+timedelta(hours=7))
-        self.assertEqual(out[0]['status'],'closed');self.assertEqual(r['closed'],1)
+        out,state,r=reconcile(out,state,NOW+timedelta(hours=7))
+        self.assertEqual(out[0]['status'],'closed')
+        self.assertEqual(r['closed'],1)
+
+    def test_access_failure_is_not_an_exact_404(self):
+        old=c.normalize_posting(body(),URL,'boeing',NOW)
+        for result in (403,429,503):
+            out,state,r=c.reconcile('boeing',[old],{}, {},lambda u:(result,''),NOW)
+            self.assertEqual(out,[old])
+            self.assertEqual(r['notListed'],0)
+        out,state,r=c.reconcile('boeing',[old],{}, {},Mock(side_effect=TimeoutError('synthetic')),NOW)
+        self.assertEqual(out,[old])
+        self.assertEqual(r['notListed'],0)
 
     def test_explicit_soft_closed_page_needs_two_checks(self):
         old=c.normalize_posting(body(),URL,'boeing',NOW)
@@ -148,7 +171,7 @@ class CollectorTests(unittest.TestCase):
     def test_missing_signal_clears_when_job_returns(self):
         old=c.normalize_posting(body(),URL,'boeing',NOW)
         out,state,r=c.reconcile('boeing',[old],{}, {},lambda u:(404,''),NOW)
-        out,state,r=c.reconcile('boeing',out,state,{},lambda u:(200,body()),NOW+timedelta(hours=7))
+        out,state,r=c.reconcile('boeing',out,state,{c.posting_key(URL):URL},lambda u:(200,body()),NOW+timedelta(hours=7))
         self.assertFalse(state['missing']);self.assertEqual(out[0]['status'],'reviewed')
 
     def test_access_denial_or_bad_html_does_not_refresh_or_delete(self):
@@ -176,7 +199,7 @@ class CollectorTests(unittest.TestCase):
             u=URL[:-5]+str(12345+i)
             jobs.append(c.normalize_posting(body(url=u,identifier={'value':'TEST-'+str(i)}),u,'boeing',NOW))
         state={'missing':{j['id']:NOW.isoformat() for j in jobs}}
-        out,state,r=c.reconcile('boeing',jobs,state,{},lambda u:(404,''),NOW+timedelta(hours=7))
+        out,state,r=c.reconcile('boeing',jobs,state,{},lambda u:(404,''),NOW+timedelta(hours=7),exact_not_found=lambda u:False)
         self.assertTrue(all(j['status']=='reviewed' for j in out));self.assertTrue(r['errors'])
 
     def test_office_address_or_remote_title_does_not_invent_arrangement(self):

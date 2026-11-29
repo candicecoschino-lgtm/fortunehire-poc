@@ -97,3 +97,13 @@
  .compact-page #count{font-size:13px}
 }
 @media(max-width:350px){.search-controls{grid-template-columns:1fr}.search-controls .keyword-control{grid-column:auto}.compact-page .topbar nav{margin-left:0}.compact-page .topbar{justify-content:start}}
+
+.job-search-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.45fr)}
+.page-intro .scope-note{margin:8px 0 0;font-size:13px}
+.page-intro #coverage{font-weight:700}
+.page-intro .freshness-warning{margin:8px 0 0;padding:7px 10px;border-left:3px solid #9d640d;color:#653b00;background:#fff4df;font-size:13px}
+@media(max-width:760px){
+ .job-search-controls{grid-template-columns:1fr 1fr}
+ .job-search-controls .published-pay-control,.job-search-controls .keyword-control{grid-column:1/-1}
+}
+@media(max-width:350px){.job-search-controls{grid-template-columns:1fr}}
