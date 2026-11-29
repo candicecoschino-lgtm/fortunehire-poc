@@ -128,7 +128,7 @@ export function validateJobs(data,companies) {
     if(url.protocol!=='https:'||url.username||url.password||url.hostname!==officialHost||(atsHost&&!ats)||(url.hostname==='www.metacareers.com'&&!meta)||(!ats&&!taleo&&!apple&&!meta&&!/\/jobs?\/[^/]+|\/search\/jobdetails\/[^/]+\/[0-9a-f-]{36}\/?$|\/en-us\/job-detail\/[^/]+/i.test(url.pathname)))throw Error('Invalid official job URL');
     if(j.functionContext!==undefined&&!validFunctionContext(j.functionContext))throw Error('Invalid job function evidence');
     if(data.schemaVersion===2&&(!isValidJobFunction(j.primaryJobFunction)||!['responsibilities','required skills','job title','employer category','insufficient evidence'].includes(j.jobFunctionBasis)||!['high','medium','low'].includes(j.jobFunctionConfidence)||typeof j.jobFunctionReviewRequired!=='boolean'||!Array.isArray(j.jobFunctionEvidence)||j.jobFunctionEvidence.length>4||j.jobFunctionEvidence.some(text=>typeof text!=='string'||text.length>500)))throw Error('Invalid primary job function');
-    if(!['reviewed','closed','needs-review'].includes(j.status))throw Error('Invalid review status');
+    if(!['reviewed','closed','not-listed','needs-review'].includes(j.status))throw Error('Invalid review status');
     if(j.salary && (!Number.isFinite(j.salary.min)||!Number.isFinite(j.salary.max)||j.salary.min<=0||j.salary.max<j.salary.min||j.salary.currency!=='USD'||!['year','hour'].includes(j.salary.period)))throw Error('Invalid pay');
     if(j.salary?.scopeStates && (!Array.isArray(j.salary.scopeStates)||j.salary.scopeStates.some(s=>!US_STATES.includes(s))))throw Error('Invalid pay geography');
     if(j.publishedPay && (typeof j.publishedPay.text!=='string'||!j.publishedPay.text.trim()||j.publishedPay.text.length>1000||typeof j.publishedPay.note!=='string'||!Array.isArray(j.publishedPay.scopeStates)||j.publishedPay.scopeStates.some(s=>!US_STATES.includes(s))))throw Error('Invalid published pay');
@@ -136,6 +136,7 @@ export function validateJobs(data,companies) {
   return data.jobs.map(j=>{
     const upgraded=data.schemaVersion===1&&!isValidJobFunction(j.primaryJobFunction)?jobFunctionResult(j):null;
     const classified=upgraded?{...j,primaryJobFunction:upgraded.primaryFunction,jobFunctionBasis:upgraded.basis,jobFunctionConfidence:upgraded.confidence,jobFunctionReviewRequired:upgraded.reviewRequired,jobFunctionEvidence:upgraded.evidence}:j;
-    return applyRemoteTerritory({...classified,companyName:employers.get(j.companyId).name,industry:employers.get(j.companyId).industry,companySource:employers.get(j.companyId).profileSource});
+    const status=data.unlistedPostings?.[j.id]===j.url?'not-listed':classified.status;
+    return applyRemoteTerritory({...classified,status,companyName:employers.get(j.companyId).name,industry:employers.get(j.companyId).industry,companySource:employers.get(j.companyId).profileSource});
   });
 }

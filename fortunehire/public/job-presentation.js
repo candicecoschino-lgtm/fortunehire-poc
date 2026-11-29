@@ -28,7 +28,7 @@ export function postedLabel(postedAt,today){
 export function locationSummary(job,state=''){
   const selected=Array.isArray(state)?state:state?[state]:[];
   if(job.arrangement==='remote'){
-    if(job.remoteScope==='nationwide')return 'Remote across the United States';
+    if(job.remoteScope==='nationwide')return job.evidence?.officeCondition?'U.S. remote with in-person conditions':'Remote across the United States';
     if(job.remoteScope==='states'){
       const preferred=selected.find(value=>job.eligibleStates.includes(value))||state;
       const states=preferred&&job.eligibleStates.includes(preferred)?[preferred,...job.eligibleStates.filter(s=>s!==preferred)]:job.eligibleStates;
@@ -53,4 +53,18 @@ export function paySummary(job,state=''){
   }
   const ranges=publishedRanges(job.publishedPay.text);
   return {text:ranges.length?ranges.join(' · '):'See pay details',detail:true,note:scopeNote};
+}
+
+export function collectionFreshness(collection,represented,now=Date.now()){
+ const sources=collection?.sources||{};
+ const cutoff=now-36*60*60*1000;
+ const success=source=>{
+  const stamp=Date.parse(source?.lastSuccessfulAt);
+  return Number.isFinite(stamp)&&stamp<=now?stamp:null;
+ };
+ const times=Object.values(sources).map(success).filter(value=>value!==null);
+ const latest=times.length?Math.max(...times):null;
+ if(latest===null||latest<cutoff)return {latest,warning:'Job data may be stale. A successful check within the past 36 hours could not be verified.'};
+ const partial=[...represented].filter(id=>success(sources[id])===null||success(sources[id])<cutoff||sources[id]?.errors?.length).length;
+ return {latest,warning:partial?`Some job data may be stale. ${partial} of the employers shown have missing, older, or failed checks.`:''};
 }

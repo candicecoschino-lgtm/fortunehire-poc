@@ -4,39 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find individual jobs by state, on-site, hybrid or remote work, pay and employer. Apply directly on the official company website.">
-  <title>FortuneHire — Find your next possibility</title>
+  <title>Find jobs | FortuneHire</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=mobile-brand">
   <link rel="stylesheet" href="./job-list.css">
   <link rel="stylesheet" href="./company-logos.css">
-  <link rel="stylesheet" href="./search-layout.css">
+  <link rel="stylesheet" href="./search-layout.css?v=filter-labels">
   <link rel="stylesheet" href="./saved-searches.css">
   <link rel="stylesheet" href="./job-tools.css">
   <script type="module" src="./jobs-app.js"></script>
 </head>
 <body class="compact-page">
-<a class="skip" href="#directory">Skip to directory</a>
+<a class="skip" href="#directory">Skip to job search</a>
 <header class="topbar wrap">
   <a class="brand" href="./" aria-label="FortuneHire home"><span class="brand-mark" aria-hidden="true">f<span>↗</span></span>Fortune<span>Hire</span></a>
-  <nav aria-label="Main navigation"><a href="./" aria-current="page">Find jobs</a><a href="./resume-match.html">Match my résumé</a><a href="./companies.html">Explore companies</a></nav>
-  <span class="prototype">PROOF OF CONCEPT</span>
+  <nav aria-label="Main navigation"><a href="./" aria-current="page">Find jobs</a><a href="./resume-match.html">Résumé matcher (beta)</a><a href="./companies.html">Explore companies</a></nav>
+
 </header>
 <main>
-<section class="page-intro wrap" aria-labelledby="headline"><p class="eyebrow"><span class="dot"></span> YOUR NEXT MOVE.</p><h1 id="headline">Find Your <em>Why</em></h1><p class="intro">Real roles, from real companies.</p><span id="coverage" class="sr-only">Loading reviewed coverage...</span></section>
+<section class="page-intro wrap" aria-labelledby="headline">
+  <h1 id="headline">Find jobs</h1>
+  <p class="intro">Search for roles you can work from your state, save the ones you want to revisit, and open the employer’s exact posting.</p>
+  <p id="coverage" class="scope-note">Loading recent job coverage…</p>
+  <p id="scope-note" class="scope-note">Loading the last successful check…</p>
+  <p id="freshness-warning" class="freshness-warning" role="status" hidden></p>
+</section>
 <section id="directory" class="directory wrap" aria-labelledby="directory-title">
   <h2 id="directory-title" class="sr-only">Find jobs</h2>
   <form id="filters" role="search" aria-label="Filter jobs">
-    <div class="search-controls">
-      <label class="keyword-control" for="q">Role or company<span class="search-field"><span aria-hidden="true">&#8981;</span><input id="q" name="q" type="search" placeholder="Job title, keyword, or company" autocomplete="off" maxlength="160"></span></label>
+    <div class="search-controls job-search-controls">
       <div class="multi-filter-field"><span class="field-label">State</span><details class="multi-filter"><summary id="state-summary">Any state</summary><div id="state" class="multi-filter-options" role="group" aria-label="Select states"></div></details><span id="location-help" class="sr-only">Select one or more states. States refer to job locations or employer-confirmed remote eligibility, not company headquarters. Remote jobs appear only when eligibility is confirmed for at least one selected state.</span></div>
       <div class="multi-filter-field"><span class="field-label">Work arrangement</span><details class="multi-filter"><summary id="arrangement-summary">Any arrangement</summary><div id="arrangement" class="multi-filter-options" role="group" aria-label="Select work arrangements"></div></details></div>
+      <label class="published-pay-control">Minimum published pay<select id="pay"><option value="">Any pay</option><option value="year:50000">$50,000+ / year</option><option value="year:75000">$75,000+ / year</option><option value="year:100000">$100,000+ / year</option><option value="year:150000">$150,000+ / year</option><option value="year:200000">$200,000+ / year</option><option value="hour:15">$15+ / hour</option><option value="hour:20">$20+ / hour</option><option value="hour:25">$25+ / hour</option></select></label>
+      <label class="keyword-control" for="q">Role or company<span class="search-field"><span aria-hidden="true">&#8981;</span><input id="q" name="q" type="search" placeholder="Job title, keyword, or company" autocomplete="off" maxlength="160"></span></label>
     </div>
-    <p class="filter-help filter-logic-help">Choose more than one value in a filter to match any of them. Different filters narrow results together.</p>
+    <p class="filter-help filter-logic-help">A state filter includes remote roles when the employer gives an eligible location for that state. Select multiple values to broaden a filter.</p>
     <div class="filter-tools">
       <details class="more-filters"><summary>More filters <span id="more-filter-count" class="filter-count" hidden></span></summary>
         <div class="filter-row">
           <div class="multi-filter-field"><span class="field-label">Company</span><details class="multi-filter"><summary id="company-summary">All companies</summary><div class="company-filter-panel"><input id="company-search" type="search" placeholder="Find a company" aria-label="Find a company"><div class="company-filter-head" aria-hidden="true"><span>Include</span><span>Company</span><span>Exclude</span></div><div id="company-rows" class="multi-filter-options"></div><div id="company" hidden></div><div id="companyExclude" hidden></div></div></details></div>
-          <label>Minimum published pay<select id="pay"><option value="">Any pay</option><option value="year:50000">$50,000+ / year</option><option value="year:75000">$75,000+ / year</option><option value="year:100000">$100,000+ / year</option><option value="year:150000">$150,000+ / year</option><option value="year:200000">$200,000+ / year</option><option value="hour:15">$15+ / hour</option><option value="hour:20">$20+ / hour</option><option value="hour:25">$25+ / hour</option></select></label>
           <label>Employment type<select id="type"><option value="">All employment types</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Temporary</option><option>Internship</option><option value="Not specified">Not specified by employer</option></select></label>
           <label>Industry<select id="industry" disabled><option value="">All industries</option></select></label>
           <div class="multi-filter-field"><span class="field-label">Job function</span><details class="multi-filter"><summary id="function-summary">Any function</summary><div id="function" class="multi-filter-options" role="group" aria-label="Select job functions"></div></details></div>
@@ -46,7 +52,7 @@
         <div class="travel-control"><label><input type="checkbox" id="include-travel" checked> Include roles that require travel</label><p class="small">Unknown travel requirements stay included.</p></div>
         <div class="travel-control"><label><input type="checkbox" id="pay-posted"> Pay posted</label><p class="small">Includes published ranges without a verified pay period; state-specific pay must apply to your selected state.</p></div>
         <p class="filter-help">Pay filters use the employer's verified minimum USD base-pay range. Hourly and annual pay are separate. Location-specific pay may not apply to every state.</p>
-        <p class="filter-help">Posting-date filters use the employer’s calendar date, not our check date. All jobs covers the past 14 days; saved lists can retain older jobs.</p>
+        <p class="filter-help">Posting-date filters use the employer’s calendar date, not our check date. Recent jobs covers the past 14 days; saved lists can retain older jobs.</p>
       </details>
       <button id="reset" type="button" hidden>Clear all filters</button>
     </div>
@@ -63,21 +69,20 @@
     </form>
     <p id="saved-search-status" class="small" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
-  <p id="scope-note" class="scope-note">Loading coverage and successful check dates...</p>
-  <div class="results-bar"><p id="count" role="status" aria-live="polite" aria-atomic="true">Loading jobs…</p><div class="result-controls"><label>View <select id="view"><option value="">All jobs</option><option value="saved">Saved jobs</option><option value="applied">Applied jobs</option><option value="hidden">Hidden jobs</option></select></label><label>Sort by <select id="sort"><option value="newest">Newest posted</option><option value="title">Role A–Z</option><option value="company">Company A–Z</option></select></label></div></div>
+  <div class="results-bar"><p id="count" role="status" aria-live="polite" aria-atomic="true">Loading jobs…</p><div class="result-controls"><label>View <select id="view"><option value="">Recent jobs</option><option value="saved">Saved jobs</option><option value="applied">Applied jobs</option><option value="hidden">Hidden jobs</option></select></label><label>Sort by <select id="sort"><option value="newest">Newest posted</option><option value="title">Role A–Z</option><option value="company">Company A–Z</option></select></label></div></div>
   <p id="view-help" class="list-help small"></p>
   <div class="job-feedback"><p id="job-action-status" role="status" aria-live="polite" aria-atomic="true" class="small"></p><button id="undo-job-action" type="button" hidden>Undo</button></div>
   <div id="active-filters" class="small" hidden></div>
   <div id="results" class="cards job-cards" aria-label="Job results" aria-busy="true"></div>
   <nav id="pagination" class="pagination" aria-label="Job result pages" hidden><button id="previous-page" type="button">← Previous</button><span id="page-label"></span><button id="next-page" type="button">Next →</button></nav>
-  <div id="empty" class="message" hidden><h3 id="empty-title">No jobs in our collection match yet.</h3><p id="empty-note">Broaden your selection. This curated collection does not cover every employer or opening.</p><button id="empty-reset" type="button">Clear all filters</button> <button id="all-jobs" type="button" hidden>Browse all jobs</button></div>
+  <div id="empty" class="message" hidden><h3 id="empty-title">No jobs in our collection match yet.</h3><p id="empty-note">Broaden your selection. This curated collection does not cover every employer or opening.</p><button id="empty-reset" type="button">Clear all filters</button> <button id="all-jobs" type="button" hidden>Browse recent jobs</button></div>
   <div id="error" class="message" role="alert" hidden><h3>The job list couldn’t load.</h3><p>Please check your connection and try again.</p><button id="retry" type="button">Try again</button></div>
-  <p id="freshness" class="small">All jobs shows postings with employer dates within the past 14 days. Closed jobs, jobs past their deadline, and jobs more than seven days past their last successful check are excluded. Your personal lists can retain older jobs with availability notices. <a href="./data/collection-status.json">View automated check status</a>.</p>
+  <p id="freshness" class="small">Recent jobs shows postings with employer dates within the past 14 days. Closed jobs, jobs past their deadline, and jobs more than seven days past their last successful check are excluded. Your personal lists can retain older jobs with availability notices. <a href="./data/collection-status.json">View automated check status</a>.</p>
   <noscript><p class="message">Enable JavaScript to filter jobs. You can also <a href="./data/jobs.json">view the sourced job data</a> or <a href="./companies.html">browse employers</a>.</p></noscript>
 </section>
 <section id="about" class="about wrap"><div><p class="eyebrow">DIRECT FROM THE SOURCE</p><h2>Find a role here.<br>Apply at the source.</h2></div><div><p>Choose one or more states and work arrangements, then narrow your results. Every role title and application button opens that specific posting on the employer’s official career site.</p><p class="small">Automated collection is expanding across selected employers in our directory, with up to 100 tracked active U.S. postings per connected employer. The coverage note above shows how many employers are connected; the directory also includes companies whose jobs are not connected yet. Checks are scheduled twice daily; successful check dates are shown and openings can close between checks. Only a sample of each employer is collected. No matching results can mean that matching openings have not been collected yet. Missing pay, work arrangement, remote eligibility, employment type, or travel details remain unknown. Industry describes the employer. Each job has one primary function based mainly on its job title, with responsibilities and skills used when available. Unclear cases remain Other / Unclassified.</p><a href="./companies.html">Explore the company directory <span aria-hidden="true">↗</span></a> · <a href="./data/jobs.json">View job sources</a></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="./">Fortune<span>Hire</span></a><p>Independent proof of concept. Not affiliated with Fortune or the listed employers.<br>Company names belong to their respective owners. No personal data collected.</p><a href="#directory">Back to directory ↑</a></footer>
+<footer class="wrap"><a class="brand" href="./">Fortune<span>Hire</span></a><p>Independent proof of concept. Not affiliated with Fortune or the listed employers.<br>Company names belong to their respective owners. No personal data collected.</p><a href="#directory">Back to job search ↑</a></footer>
 </body></html>
 
 

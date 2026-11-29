@@ -17731,7 +17731,7 @@
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: San Francisco, California",
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: San Francisco, California · Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time.",
       "employmentType": "Not specified",
       "salary": null,
       "publishedPay": {
@@ -17789,7 +17789,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time."
       },
       "primaryJobFunction": "it",
       "jobFunctionBasis": "job title",
@@ -53165,12 +53166,8 @@
       "identifierType": "requisition",
       "title": "RN, Senior LTSS Service Care Manager",
       "url": "https://jobs.centene.com/us/en/jobs/1666354/rn-senior-ltss-service-care-manager",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
-        {
-          "city": "Remote-TX",
-          "state": "Texas"
-        },
         {
           "city": "Donna",
           "state": "Texas"
@@ -53204,11 +53201,9 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Texas"
-      ],
-      "locationNote": "Remote-TX, Texas; Donna, Texas; Edinburg, Texas; Hidalgo, Texas; Mcallen, Texas; Mission, Texas; Pharr, Texas; San Juan, Texas; Weslaco, Texas",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Donna, Texas; Edinburg, Texas; Hidalgo, Texas; Mcallen, Texas; Mission, Texas; Pharr, Texas; San Juan, Texas; Weslaco, Texas",
       "employmentType": "Full-time",
       "salary": {
         "min": 36.21,
@@ -53244,9 +53239,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "b9f9c16b96af9e5315cc38be04ce15c2cf140f85b36a117c39ab83e1b81b03c5",
+      "sourceHash": "02a051d1e7bfb8ff8bc1d37ac5da0c4d66ccb0e53df48e864a09a0e7fb70ff77",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Key Details: This is a hybrid RN Care Manager position that includes conducting Medicaid/Medicare health assessments with adult members via home visits and coordinating their healthcare service plans remotely from home.",
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
@@ -53509,7 +53504,7 @@
       "eligibleStates": [
         "Kansas"
       ],
-      "locationNote": "Remote-KS, Kansas",
+      "locationNote": "Remote-KS, Kansas · Be local to Kansas market for hybrid approach to team engagement.",
       "employmentType": "Internship",
       "salary": null,
       "publishedPay": {
@@ -53543,7 +53538,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer job title explicitly states Intern."
+        "employmentType": "Employer job title explicitly states Intern.",
+        "officeCondition": "Be local to Kansas market for hybrid approach to team engagement."
       },
       "primaryJobFunction": "other",
       "jobFunctionBasis": "job title",
@@ -60614,12 +60610,8 @@
       "identifierType": "requisition",
       "title": "Senior LTSS Service Care Manager (RN)",
       "url": "https://jobs.centene.com/us/en/jobs/1677851/senior-ltss-service-care-manager-rn",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
-        {
-          "city": "Remote-TX",
-          "state": "Texas"
-        },
         {
           "city": "Edinburg",
           "state": "Texas"
@@ -60637,11 +60629,9 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Texas"
-      ],
-      "locationNote": "Remote-TX, Texas; Edinburg, Texas; Mission, Texas; Pharr, Texas; Weslaco, Texas",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Edinburg, Texas; Mission, Texas; Pharr, Texas; Weslaco, Texas",
       "employmentType": "Full-time",
       "salary": {
         "min": 36.21,
@@ -60692,9 +60682,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "50c8b758b08cccfbe215372cd980516b6c5fa1fe2347067feb8f91920210d66b",
+      "sourceHash": "75c371a5e9bf1ed3a6e70632d1a3f9e3fd31f9199fc7da6f91f573f2249379ab",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Key Details: This is a hybrid RN Care Manager position that supports Duals AIP adult members with complex medical needs. Requires home visits to conduct the clinical health assessments with members and offers the flexibility and autonomy to coordinate LTSS needs and self-schedule member visits from your home office.",
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
@@ -61785,9 +61775,9 @@
       "postedAt": "2026-11-25",
       "closesAt": null,
       "reviewedAt": "2026-11-28",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Health Care",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. The exact posting returned HTTP 404, including on a separate check of its canonical URL.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
       "sourceHash": "a0aa2b4cf73f361de1ca69583ddc23a22a153580c6d924ba296ee013624c8e08",
@@ -62560,18 +62550,16 @@
       "identifierType": "requisition",
       "title": "Senior LTSS Service Care Manager (RN)",
       "url": "https://jobs.centene.com/us/en/jobs/1678113/senior-ltss-service-care-manager-rn",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
-          "city": "Remote-TX",
+          "city": "Dallas County",
           "state": "Texas"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Texas"
-      ],
-      "locationNote": "Remote-TX, Texas",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Dallas County, Texas",
       "employmentType": "Full-time",
       "salary": {
         "min": 36.21,
@@ -62607,9 +62595,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "95074f15fc73d7f672654f1e747cffd6e36945471f1113fac8697cc1ce3178b1",
+      "sourceHash": "6e29e603268258c2142c2fef1188d4b1ed2f9e4d931adb17c28430697661a532",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Key Details: Hybrid role working 3 days in the field and 2 days remotely from home. Dallas County is the Service Delivery Area.",
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
@@ -75309,9 +75297,9 @@
       "postedAt": "2026-11-19",
       "closesAt": null,
       "reviewedAt": "2026-11-28",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Technology",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. Cisco returned HTTP 410 (Gone) for the original URL and the same requisition’s numeric URL.",
       "checkedAt": "2026-11-28T18:15:48.703750+00:00",
       "collectionMethod": "official-jobposting-jsonld",
       "sourceHash": "0d322247ee9fb5eb2484a05443e9ab74c2d82d6f6b4c84641b7aa278d896e7b5",
@@ -75670,9 +75658,9 @@
       "postedAt": "2026-11-24",
       "closesAt": null,
       "reviewedAt": "2026-11-24",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Technology",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. Cisco returned HTTP 410 (Gone) for the original URL and the same requisition’s numeric URL.",
       "checkedAt": "2026-11-25T04:54:36.646401+00:00",
       "collectionMethod": "official-jobposting-jsonld",
       "sourceHash": "5295aef766138ed82e91a717126b63019ed397da479a210fdc016d8a859bcdc3",
@@ -75759,9 +75747,9 @@
       "postedAt": "2026-11-17",
       "closesAt": null,
       "reviewedAt": "2026-11-22",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Technology",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. Cisco returned HTTP 410 (Gone) for the original URL and the same requisition’s numeric URL.",
       "checkedAt": "2026-11-23T02:50:00.740802+00:00",
       "collectionMethod": "official-jobposting-jsonld",
       "sourceHash": "45b7c3e452f80e5b2fb39a86fbb9c316b74c012fac8ca6a394e3c84cb353d4f5",
@@ -77823,9 +77811,9 @@
       "postedAt": "2026-11-17",
       "closesAt": null,
       "reviewedAt": "2026-11-22",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Technology",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. Cisco returned HTTP 410 (Gone) for the original URL and the same requisition’s numeric URL.",
       "checkedAt": "2026-11-23T02:50:00.740802+00:00",
       "collectionMethod": "official-jobposting-jsonld",
       "sourceHash": "4adfd205d880bb83e304e63d83d2e8a9150653154fefb51d29f9bb3c183ea035",
@@ -93961,109 +93949,6 @@
       "jobFunctionEvidence": [
         "Xfinity Sales Professional"
       ]
-    },
-    {
-      "id": "comcast-r449420",
-      "companyId": "comcast",
-      "requisitionId": "R449420",
-      "identifierType": "requisition",
-      "title": "Analyst 4, Subscriber Data Analytics",
-      "url": "https://jobs.comcast.com/job/philadelphia/analyst-4-subscriber-data-analytics/45483/103581404000",
-      "arrangement": "on-site",
-      "locations": [
-        {
-          "city": "Philadelphia",
-          "state": "Pennsylvania"
-        },
-        {
-          "city": "Dacula",
-          "state": "Georgia"
-        },
-        {
-          "city": "Englewood",
-          "state": "Colorado"
-        }
-      ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Philadelphia, Pennsylvania; Dacula, Georgia; Englewood, Colorado",
-      "employmentType": "Full-time",
-      "salary": null,
-      "publishedPay": {
-        "text": "Salary: Pay Range: This job can be performed in Denver Campus with a Pay Range of $95,111.31 - $156,933.65 | Pay Range: This job can be performed in Denver Campus with a Pay Range of $95,111.31 - $156,933.65",
-        "scopeStates": [
-          "Colorado",
-          "Georgia",
-          "Pennsylvania"
-        ],
-        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
-      },
-      "functionContext": {
-        "version": 2,
-        "duties": [
-          "Prepare and maintain daily, weekly, and monthly national Units Cabled reporting, including actuals, forecasted activity, variances, and performance trends.",
-          "Maintain and analyze rolling 120-day Units Cabled forecast data, identifying discrepancies, potential risks, and opportunities for improved accuracy.",
-          "Perform detailed reconciliations across Salesforce, deployment trackers, billing systems, and other operational data sources to validate reporting accuracy.",
-          "Analyze the impact of bulk master activations, deployments, de-bulks, disconnections, and other operational changes on Units Cabled results.",
-          "Prepare dashboards, scorecards, executive summaries, and recurring reporting materials to support operational reviews and leadership discussions.",
-          "Partner with Finance, Deployment, Revenue Operations, Tools & Data Integrity, and regional teams to validate information and resolve reporting discrepancies.",
-          "Identify opportunities to improve reporting accuracy, streamline recurring analysis, and reduce manual reporting processes.",
-          "Provide analytical insights and recommendations to support national Units Cabled performance and business decisions."
-        ],
-        "requiredSkills": [
-          "Customer Experience (CX);",
-          "Business Decisions;",
-          "Actionable Insights"
-        ],
-        "preferredSkills": [
-          "Advanced Excel skills and experience with operational reporting",
-          "data reconciliation",
-          "and variance analysis.",
-          "Experience with Salesforce reporting",
-          "and business intelligence tools preferred.",
-          "Strong analytical and problem-solving abilities with exceptional attention to detail.",
-          "Understanding of Xfinity Communities products",
-          "bulk masters",
-          "and subscriber reporting preferred.",
-          "Ability to independently analyze complex information and communicate findings effectively to business leaders.",
-          "Strong organizational skills and ability to manage recurring deliverables and reporting deadlines.",
-          "Employees at all levels are expected to:",
-          "Understand our Operating Principles;",
-          "make them the guidelines for how you do your job.",
-          "Own the customer experience think and act in ways that put our customers first",
-          "give them seamless digital options at every touchpoint"
-        ],
-        "category": ""
-      },
-      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
-      "travelRequired": null,
-      "travelNote": "Travel not verified automatically.",
-      "postedAt": "2026-11-20",
-      "closesAt": null,
-      "reviewedAt": "2026-11-27",
-      "status": "closed",
-      "sector": "Communication Services",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
-      "checkedAt": "2026-11-27T19:29:26.379275+00:00",
-      "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "cddd7b1174db743129791a80cd39334413654ef69cabe4a9177a924042ebf671",
-      "evidence": {
-        "arrangement": "",
-        "travel": "",
-        "salary": "",
-        "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full time."
-      },
-      "arrangementBasis": "listed-location",
-      "arrangementNote": "On-site classification based on the employer-listed city/state; the employer did not state a work arrangement.",
-      "primaryJobFunction": "other",
-      "jobFunctionBasis": "job title",
-      "jobFunctionConfidence": "low",
-      "jobFunctionReviewRequired": true,
-      "jobFunctionEvidence": [
-        "Analyst 4, Subscriber Data Analytics"
-      ],
-      "closedAt": "2026-11-28T18:15:48.703750+00:00"
     },
     {
       "id": "comcast-r449422",
@@ -113085,18 +112970,16 @@
       "identifierType": "requisition",
       "title": "SOC Operator - Federal Customer (Chantilly, VA)",
       "url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/299998",
-      "arrangement": "remote",
+      "arrangement": "on-site",
       "locations": [
         {
-          "city": "Remote",
+          "city": "Chantilly",
           "state": "Virginia"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Virginia"
-      ],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Remote, Virginia",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Chantilly, Virginia",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -113149,9 +113032,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "oracle-public-requisition-details",
-      "sourceHash": "c20a6dcf14b021953dd5021cba60cf538e15cea6868163e00f554691a10f57a0",
+      "sourceHash": "3d90c833a35ecd077fe7be887aa5621cd65b80449a72228ff2695e3e581fdcf1",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=REMOTE",
+        "arrangement": "(On-site 5 days per week: TS/SCI Clearance Required)",
         "travel": "",
         "salary": "",
         "deadline": "",
@@ -113380,18 +113263,16 @@
       "identifierType": "requisition",
       "title": "Deployment Engineer - Federal Customer",
       "url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/300006",
-      "arrangement": "remote",
+      "arrangement": "on-site",
       "locations": [
         {
-          "city": "Remote",
+          "city": "Chantilly",
           "state": "Virginia"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Virginia"
-      ],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Remote, Virginia",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Chantilly, Virginia",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -113437,9 +113318,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "oracle-public-requisition-details",
-      "sourceHash": "1493758d7c404c1f238d0a1ca96589fb73a662c5fd90a85b7dd3e726f236e08f",
+      "sourceHash": "3894ee9beba8a7da556f373a3954044115c852bf8de71c7329bf178de2f2d791",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=REMOTE",
+        "arrangement": "(On-site 5 days per week, Chantilly, VA. Active TS/SCI Required)",
         "travel": "Ability to travel up to 50% of the time, as required",
         "salary": "",
         "deadline": "",
@@ -203597,7 +203478,7 @@
       "locations": [],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "locationNote": "Remote within the U.S. subject to location conditions · If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -203654,7 +203535,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -204447,7 +204329,7 @@
       "locations": [],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "locationNote": "Remote within the U.S. subject to location conditions · If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -204499,7 +204381,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206126,7 +206009,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Irving, Texas",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Irving, Texas · Candidates based in the Dallas/Fort Worth area will also be considered and would work a hybrid schedule from our Las Colinas office, with a minimum of two (2) days per week on-site.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206168,7 +206051,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer role description: This is a full-time position."
+        "employmentType": "Employer role description: This is a full-time position.",
+        "officeCondition": "Candidates based in the Dallas/Fort Worth area will also be considered and would work a hybrid schedule from our Las Colinas office, with a minimum of two (2) days per week on-site."
       },
       "primaryJobFunction": "other",
       "jobFunctionBasis": "job title",
@@ -210071,9 +209955,9 @@
       "postedAt": "2026-11-17",
       "closesAt": null,
       "reviewedAt": "2026-11-24",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Communication Services",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. Meta displays its page-not-found message at the exact posting URL. The posting ID is absent from its job sitemap.",
       "checkedAt": "2026-11-25T04:54:36.646401+00:00",
       "collectionMethod": "meta-public-jobposting-and-matched-details",
       "sourceHash": "a6c0fe0b3dbaf2dcb0f6e630037c2fea300dbfbb0b3d6ce0fd0222cf76ca4e64",
@@ -210131,9 +210015,9 @@
       "postedAt": "2026-11-17",
       "closesAt": null,
       "reviewedAt": "2026-11-22",
-      "status": "reviewed",
+      "status": "not-listed",
       "sector": "Communication Services",
-      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited. Meta displays its page-not-found message at the exact posting URL. The posting ID is absent from its job sitemap.",
       "checkedAt": "2026-11-22T17:51:28.877543+00:00",
       "collectionMethod": "meta-public-jobposting-and-matched-details",
       "sourceHash": "b1c30cf98c1cc023e6855e578e52703372f3cc7225418c4e6c8e8f14d271602e",
@@ -221682,7 +221566,7 @@
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Columbus, Ohio; Scottsdale, Arizona",
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Columbus, Ohio; Scottsdale, Arizona · Within 35 miles of our offices? Hybrid schedule with 2 days/week onsite is required.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -221740,7 +221624,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "officeCondition": "Within 35 miles of our offices? Hybrid schedule with 2 days/week onsite is required."
       },
       "originalPostedAt": "2026-11-17",
       "primaryJobFunction": "service",
@@ -237309,16 +237194,16 @@
       "identifierType": "posting-id",
       "title": "Advanced User Education Lead",
       "url": "https://jobs.ashbyhq.com/openai/04050b95-dde6-48c4-a5a2-1a9691560e82",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 207000,
@@ -237351,9 +237236,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "296344f55cc32a895802aaeb40b0094ff034e5d991363b01f5f93a19ffa4b7c4",
+      "sourceHash": "660eb77c39cbd88df2dbbeb67cb622622305659c5f2b951d037d257538f79567",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237374,16 +237259,16 @@
       "identifierType": "posting-id",
       "title": "Global Head of Applied AI Engineering, SMB / Mid-Market",
       "url": "https://jobs.ashbyhq.com/openai/07fddd60-30a7-45fb-8564-f0ad1cd75716",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 374000,
@@ -237416,9 +237301,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "0fea4fca6a5d9e3867321cf9775c49d3c3d40c21db8cc51dc598742cfac24cc6",
+      "sourceHash": "36fd162fabd28f9b90f314aca35d2f329585d6de37a93145a7ed2a164996a5f8",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237439,16 +237324,16 @@
       "identifierType": "posting-id",
       "title": "Optical Mechanical Engineer",
       "url": "https://jobs.ashbyhq.com/openai/0cbc1196-37ee-4c41-b02b-12653309a8f7",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 287000,
@@ -237485,9 +237370,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "3066f7940104381a303f77c1fe563259b217c5ce154f86a8f3e3ad27e302b85f",
+      "sourceHash": "bedc5067c0ee76789680c806c787122f145e1bac9a1ddae042666a6d8ce8b238",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237508,16 +237393,16 @@
       "identifierType": "posting-id",
       "title": "Software Engineer, Full Stack — ChatGPT Voice",
       "url": "https://jobs.ashbyhq.com/openai/0d06daee-298b-4594-a67b-8955d07adb22",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 347000,
@@ -237551,9 +237436,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "34e255c8470b95227790fed260aa08dac3fdcf501dbe6169faaa0c4af6cbf957",
+      "sourceHash": "dc61bf5cf4b3a277e62ade1a7331b2032894a0ad6a60e1d0fd5f66b041a28911",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237574,26 +237459,22 @@
       "identifierType": "posting-id",
       "title": "B2B Partnerships, Business Development",
       "url": "https://jobs.ashbyhq.com/openai/1566f1cb-dd46-4753-a8e3-7890c55882a3",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 221000,
-        "max": 295000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -237607,7 +237488,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-20",
@@ -237618,11 +237499,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "d38d0ee32968919065f2000a599a5b65a52111e495ae265229f4bbd368857544",
+      "sourceHash": "f7568518d8c0a492cb7fd5b76f6ff9cfd17b412f77f74729136357c0ecfea533",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -237644,26 +237525,22 @@
       "identifierType": "posting-id",
       "title": "Applied AI Engineer, Mid-Market Enterprise",
       "url": "https://jobs.ashbyhq.com/openai/1af2996f-046c-466f-bf35-4b13da116af4",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 211000,
-        "max": 278000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -237679,7 +237556,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-24",
@@ -237690,11 +237567,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "209fa77e527dc640640051321605265787929bb53293a9cb0247bf9f8476cc81",
+      "sourceHash": "c19f538471c33630da439aa332d6213299caa621f50c5c54dfcba0bb0f09ac2f",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -237788,26 +237665,22 @@
       "identifierType": "posting-id",
       "title": "Program Manager, Recruiting Events",
       "url": "https://jobs.ashbyhq.com/openai/1f1ea997-283b-4d49-b25b-e8dbe2491938",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 170000,
-        "max": 190000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -237824,7 +237697,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-27",
@@ -237835,11 +237708,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "ae68d3e1671d22ab6d7ea17cfe47c4b42cac22681b99e02c10318bcc479ea9c0",
+      "sourceHash": "ef24f558d6c45b2068cb4b6fae9d07dd74a09ad084c27f8bb38dbd17f449a195",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -237858,16 +237731,16 @@
       "identifierType": "posting-id",
       "title": "Art Director, Business Marketing",
       "url": "https://jobs.ashbyhq.com/openai/2b5587bf-9df9-4606-920b-a988e392a2d2",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 223000,
@@ -237902,9 +237775,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "6cd68e31cc29012d3deb5e723701a90943746002c4fc57b266728edf48fcb620",
+      "sourceHash": "5decc2a7c9b2a905b750cb562d05ef62a1f89f06c86fab9a6579a360de8bffca",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237925,16 +237798,16 @@
       "identifierType": "posting-id",
       "title": "Organizational Design Lead",
       "url": "https://jobs.ashbyhq.com/openai/2c4516ae-b440-40b3-8068-8131772f36ae",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 347000,
@@ -237972,9 +237845,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "0bc8f0e8dfd07cb12ace10d35447c4891e1536a7eda75761ddc40927e3cc4ac9",
+      "sourceHash": "929c54fff507125eea386d0677d59f558b65bdb7e604b0b4de31e612c8be3285",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237995,26 +237868,22 @@
       "identifierType": "posting-id",
       "title": "Partner Director, BCG AMER",
       "url": "https://jobs.ashbyhq.com/openai/2ff3536b-633d-4d02-b492-f6ed92b823b4",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 378000,
-        "max": 420000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -238035,7 +237904,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-24",
@@ -238046,11 +237915,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "8ffa0ce17e4d682c4040072f7090d7746dcc9ed5ed11b7087f83c00c35c71c40",
+      "sourceHash": "72acf3198412d3d8dcb89db202cef7762c9e8d255689954129282b85f3812db2",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -238069,16 +237938,16 @@
       "identifierType": "posting-id",
       "title": "Deal Lead, Special Situations",
       "url": "https://jobs.ashbyhq.com/openai/3359a138-2a17-4f9f-be79-f17268f5c8c1",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 333000,
@@ -238115,9 +237984,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "39a424c335f8fb50477e36b41a929282060af8ad14fd1141ccd16ee6f17be00c",
+      "sourceHash": "ab4b6e97e4a42dc8ac80e0ad2a27c6788fe1b375019e7d3269af6df6768c1e7c",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238138,16 +238007,16 @@
       "identifierType": "posting-id",
       "title": "Brand Data Infrastructure Lead",
       "url": "https://jobs.ashbyhq.com/openai/3ae2f8d2-b687-493e-a963-e175fdbd17b9",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 239000,
@@ -238189,9 +238058,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "b90946486fd1f68c2f70ffb0a59669a4f2c0d63724541c98f6ac919e82ac8fa8",
+      "sourceHash": "8ba880af5e44b57b37547cbcd98a8231d7ddff74728721650b7fe0403219c22d",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238287,16 +238156,16 @@
       "identifierType": "posting-id",
       "title": "GTM Strategy & Operations, Enterprise",
       "url": "https://jobs.ashbyhq.com/openai/490c443e-d555-4fd0-a5c8-d754f6ba6d23",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "New York",
           "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York",
+      "locationNote": "New York, New York",
       "employmentType": "Full-time",
       "salary": {
         "min": 239000,
@@ -238334,9 +238203,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "5a8dd5cea78898b65ce249985dac79da08200c687ef15077db9cb307b9d3bcdf",
+      "sourceHash": "d7d1e9ab60ceecf9b0ccead768a9db2c5a4892637adf54478955a4f8f05de000",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238360,16 +238229,16 @@
       "identifierType": "posting-id",
       "title": "Channel Lead, Hardware",
       "url": "https://jobs.ashbyhq.com/openai/544f33f5-c3f1-47db-b4c0-ef5f82ac618e",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 381000,
@@ -238406,9 +238275,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "9cea4d95db3d3aa683b7ac6f661063a0a36f5442d2ff534c8ba575e5c0c53dba",
+      "sourceHash": "7e4c4c9fadd4d92d4ada89c5afc0870469559d16f431ff2571ce57e66bcca6bc",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238538,16 +238407,16 @@
       "identifierType": "posting-id",
       "title": "Transformation Leads Regional Manager",
       "url": "https://jobs.ashbyhq.com/openai/69da58b8-4d52-4e67-b1a7-d12326910c68",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "New York",
           "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York",
+      "locationNote": "New York, New York",
       "employmentType": "Full-time",
       "salary": {
         "min": 302000,
@@ -238583,9 +238452,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "b4d5451f0e46032bc3e1fe7d7ca4ea6fd67d3645dfb3599ac621186eb41191e5",
+      "sourceHash": "ff7d91e745f535ae2ae736f3fb00485457dbeeeabed5b85df1e5c197ded50748",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238606,26 +238475,22 @@
       "identifierType": "posting-id",
       "title": "B2B Ecosystem Lead, Partner Growth",
       "url": "https://jobs.ashbyhq.com/openai/6e9ac42a-c42a-46e0-98fe-ba00c9cb5455",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "New York",
           "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York",
+      "locationNote": "New York, New York; San Francisco, California",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 333000,
-        "max": 445000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "New York"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -238643,7 +238508,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-18",
@@ -238654,11 +238519,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "a17c1374f4524bb6f8f0373b84ce586f862c5f989df7d1d6ee53a3656a3bfefc",
+      "sourceHash": "b8916d43779a373c4d06f718ed5399f801256d4eba3e14112e14d9f7fdb7d279",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -238680,16 +238545,16 @@
       "identifierType": "posting-id",
       "title": "Applied Scientist, Product Policy Research & Measurement",
       "url": "https://jobs.ashbyhq.com/openai/73875295-889e-4373-b20f-654e85c66ba4",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 347000,
@@ -238727,9 +238592,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "d941108e187246d8d2e05e72e3e41112343dcb928320c68e53f62d8182af359f",
+      "sourceHash": "b82da2b1d88d94bf887233649dc65d2ad558bdc3a1728b5ac72607d68ca7bcb5",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238750,16 +238615,16 @@
       "identifierType": "posting-id",
       "title": "Cloud GTM Program Lead",
       "url": "https://jobs.ashbyhq.com/openai/76709e27-2fe8-4930-ac87-76a8ef484a67",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 239000,
@@ -238798,9 +238663,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "d82a0092b1e1136043ddb93125e297b6d5ed8a9326ece824afbccb746ac5ce34",
+      "sourceHash": "e3dd0bd6618b13cfaf959aac654e0b37f547b0930eea623270c37792a7d4c6a7",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238821,16 +238686,16 @@
       "identifierType": "posting-id",
       "title": "Global Events Strategy & Operations Lead",
       "url": "https://jobs.ashbyhq.com/openai/811d3085-41fb-4e6d-8003-617fbde96818",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 272000,
@@ -238871,9 +238736,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "a572658399e78eb0e7444b9c8f816445ef4cb6e7f5c7e19d582aade2a4d6eaae",
+      "sourceHash": "4d95d10fc26d3ea327cf827a5afdd77da668aeda6f18be4a4e0b079e14ffa789",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -238894,26 +238759,22 @@
       "identifierType": "posting-id",
       "title": "AI Deployment Manager (Spanish- and Portuguese-Speaking)",
       "url": "https://jobs.ashbyhq.com/openai/88db99b3-9689-43d1-9223-215be81a0c02",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 162000,
-        "max": 230000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -238930,7 +238791,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-17",
@@ -238941,11 +238802,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "a2c8f8f2ddb5c6a8ede5f30f91356375d622558f23053a5f054390310fd18a91",
+      "sourceHash": "bcfa85eecd9e00e96e06cd50318548170f4c3cb49bc3bc4fc2cd505996200fc9",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -238964,26 +238825,26 @@
       "identifierType": "posting-id",
       "title": "Learning & Instruction Lead, Academy",
       "url": "https://jobs.ashbyhq.com/openai/97493ce9-9491-4384-9be9-8069625cd766",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
+        },
+        {
+          "city": "Washington, DC",
+          "state": "District of Columbia"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York; Washington, DC, District of Columbia",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 171000,
-        "max": 252000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -239005,7 +238866,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-24",
@@ -239016,11 +238877,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "bc698a7243cb0a130c875c093985e0fc90627a1ae9f168e041b583cc61d9693a",
+      "sourceHash": "59190285c2e47845fb69000d2bfc0f50ab66f8c62201b5f65d87a42db9f8dcaa",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -239039,16 +238900,16 @@
       "identifierType": "posting-id",
       "title": "Sr Structured Finance Execution Lead",
       "url": "https://jobs.ashbyhq.com/openai/b57d8763-c8aa-47db-b8c5-9f1807499372",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 325000,
@@ -239084,9 +238945,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "ae44cf5508c05f475474783e05807990a3ba1b22da466b76dca5191ab3f2435b",
+      "sourceHash": "8592b59fb713a33c7ac6da3ee7ffb6136dc04d21ab76d57c7b94594a75daafeb",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239107,26 +238968,22 @@
       "identifierType": "posting-id",
       "title": "B2B Partnerships Lead, Business Development",
       "url": "https://jobs.ashbyhq.com/openai/c717b98e-5394-4ad1-ae3f-e036717ad9b5",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 333000,
-        "max": 445000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -239157,7 +239014,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-24",
@@ -239168,11 +239025,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "a9df6cd9e46f5b5ff1581507630b32493dafaedab7247da5b5282fb3e50d555a",
+      "sourceHash": "5b57dceda0a72ae6e55aabb1bc4f59b1d369dcb86fe82e8b83584654aa4bcc93",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -239194,16 +239051,16 @@
       "identifierType": "posting-id",
       "title": "Software Engineer, Backend — ChatGPT Voice",
       "url": "https://jobs.ashbyhq.com/openai/d22b6934-3bdc-459f-b801-87195d79be8a",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 347000,
@@ -239238,9 +239095,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "d26e6fc546765065e57dbc18d572a4bcb696d87cd8b12e8aceb5e238b87e7932",
+      "sourceHash": "d229232d5f119b5003aac75502868bf005d8e51742e9ef0138669e2f86d0ab63",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239262,16 +239119,16 @@
       "identifierType": "posting-id",
       "title": "Builder Education Lead",
       "url": "https://jobs.ashbyhq.com/openai/d6fac6f4-0b96-4c09-9349-9b7fc99a6547",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 207000,
@@ -239313,9 +239170,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "dd42499e5dd6ea296b845c124ebfddab704d99709dbf2983521262b88a3a50bb",
+      "sourceHash": "1bf2acba1aa2694e7952c15cbd4fe3b4c68aebe9e0551767fba057ff2f5c8b95",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239336,16 +239193,16 @@
       "identifierType": "posting-id",
       "title": "Visual Merchant, Hardware",
       "url": "https://jobs.ashbyhq.com/openai/d7a54e99-137c-4608-af98-5ff88df54685",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 287000,
@@ -239381,9 +239238,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "ac86b8a25013bbfad4160d9120f90fc0feb7cedadbc89a03429b24846a550acc",
+      "sourceHash": "33fd4c6fac28a830ee2ead77e403d7f669ba4220ab03d06174b7c468153562a5",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239404,16 +239261,16 @@
       "identifierType": "posting-id",
       "title": "Software Engineer, Space Foundations — Real-Time Systems",
       "url": "https://jobs.ashbyhq.com/openai/e1823ba3-a94c-410f-b064-217a1d71c866",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "Seattle",
           "state": "Washington"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Seattle, Washington",
+      "locationNote": "Seattle, Washington",
       "employmentType": "Full-time",
       "salary": {
         "min": 347000,
@@ -239447,9 +239304,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "b772957f4b2a84671d54634994096dcd3febd92adbc860a97efe0f604c976312",
+      "sourceHash": "9ffca98a5448cec792acf3261242312df19e1deba1a75f3f9ab9020dd026c985",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239470,16 +239327,16 @@
       "identifierType": "posting-id",
       "title": "Account Director, Mid-Market Enterprise",
       "url": "https://jobs.ashbyhq.com/openai/e586578c-2489-4214-92c4-d9639339fe59",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 365000,
@@ -239521,9 +239378,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "25da82a35eb3891e1896eda190ccec1b426d2742322d25088016a6093db83843",
+      "sourceHash": "15163e9d9a01314206bd4ebd72548049049dc24e854c6374de34e669dfb1b5a7",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239615,16 +239472,16 @@
       "identifierType": "posting-id",
       "title": "Program Manager, Critical Harm Operations",
       "url": "https://jobs.ashbyhq.com/openai/eecf56df-1a74-4497-a8cd-ea3890d4155a",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 252000,
@@ -239662,9 +239519,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "c420fe69a4c10e99d6b5f4f6b92d58bd1e017c6bb634830eb4e57e03387494a9",
+      "sourceHash": "765545f83f345bdda3a9d45917a002c8752ffe94f1ad530ad01884599ed6ce70",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239685,16 +239542,16 @@
       "identifierType": "posting-id",
       "title": "Software Engineer, Space Foundations — Search & Databases",
       "url": "https://jobs.ashbyhq.com/openai/f3f3ba4c-cc37-44fe-a8b1-5aa4553c3092",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "Seattle",
           "state": "Washington"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Seattle, Washington",
+      "locationNote": "Seattle, Washington",
       "employmentType": "Full-time",
       "salary": {
         "min": 347000,
@@ -239726,9 +239583,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "d3ce60bd093ac72bdc4d9f90af48dc76e6d3350a64a0dd7f0503c3ec3a3f53b9",
+      "sourceHash": "4be173b5c001c3c1e7b15d0ed408ec01fb0b80dc40e0deb3b80f69f6df5d6d58",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239749,26 +239606,22 @@
       "identifierType": "posting-id",
       "title": "Applied AI Engineer, Mid-Market Enterprise",
       "url": "https://jobs.ashbyhq.com/openai/f568de05-d557-4e70-aa12-256c637c7ef5",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 211000,
-        "max": 278000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -239784,7 +239637,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-24",
@@ -239795,11 +239648,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "94955b1f3f6b7b6127bc8b267a80be70a467316c643da503a2d381c348ea71a5",
+      "sourceHash": "da4638de5ef4dbfb5da08994855d0bd20513b5e27515721f5cd1d94f3e31b8d1",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -239818,16 +239671,16 @@
       "identifierType": "posting-id",
       "title": "Integrations Architect - Enterprise Systems",
       "url": "https://jobs.ashbyhq.com/openai/f772d873-6bfb-4ed1-bfae-af9fafc3e561",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 272000,
@@ -239874,9 +239727,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "f59566742e7fafa770034a84016fc814f1d57abeb001d491042cd376e6fa3e9a",
+      "sourceHash": "fef7ff6cdf211c664670e3f5f4283ed9d845d35ff0ec54cb7893be9bf6586144",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -239897,16 +239750,16 @@
       "identifierType": "posting-id",
       "title": "Associate General Counsel, Security & National Security",
       "url": "https://jobs.ashbyhq.com/openai/faaf4418-8fea-4781-95b7-8cfc40f8c818",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 381000,
@@ -239936,9 +239789,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "5f4e506318b4782b6b47b28388b4984a7107bbdacff22afa06c9af4732a13571",
+      "sourceHash": "5f09d9a471b704145c9e24c4ef85200761c0c09ad0b7ad844aa7bbe862f8751e",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -249579,26 +249432,26 @@
       "identifierType": "posting-id",
       "title": "Enterprise Account Executive, Legal",
       "url": "https://jobs.ashbyhq.com/Perplexity/15829848-2f10-4130-9409-415bafe0a028",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "Austin",
+          "state": "Texas"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; Austin, Texas; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 240000,
-        "max": 400000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -249631,7 +249484,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-17",
@@ -249642,11 +249495,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "69e33619f91975570877e32bb129c52e650f5325876588d8ae20b705c641aeba",
+      "sourceHash": "f64f2e9a82393da1ed1f36f4e7e36733b1c0ef2191509d991c8a5bada32746a0",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -249665,26 +249518,26 @@
       "identifierType": "posting-id",
       "title": "Regional Sales Director, Legal",
       "url": "https://jobs.ashbyhq.com/Perplexity/179dfb70-1190-4e92-9f9a-a63218d36ca4",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "Austin",
+          "state": "Texas"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; Austin, Texas; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 380000,
-        "max": 450000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -249717,7 +249570,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-20",
@@ -249728,11 +249581,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "c0db65b9e3a518d9133ec38b99175a1f6bf33d9ad843a1a7a033bd883e59690e",
+      "sourceHash": "f220f516cc848221d7afde35fd0f14a8b1c34ee8564a79c226f6a73b2009194b",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -249985,26 +249838,22 @@
       "identifierType": "posting-id",
       "title": "Member of Technical Staff (Enterprise Security Engineer)",
       "url": "https://jobs.ashbyhq.com/Perplexity/4c316774-abea-47d9-b681-5fdc005e4229",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 250000,
-        "max": 350000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -250036,7 +249885,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-16",
@@ -250047,11 +249896,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "230c830036038db85bcb51664f5d0d20c247ca19809a9c80eeadaa75bb5cc8f0",
+      "sourceHash": "620f42e55b0c47f175a37fb13b41e52e433f4339b0da4ef1e2661060c22a13e3",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -250070,26 +249919,22 @@
       "identifierType": "posting-id",
       "title": "Member of Technical Staff (Cybersecurity Solutions Architect)",
       "url": "https://jobs.ashbyhq.com/Perplexity/5149f625-1c76-4ca1-b076-7b81ed23c758",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 250000,
-        "max": 350000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -250121,7 +249966,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-16",
@@ -250132,11 +249977,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "bfff6d8399ddf6bcc0b9cc55193914c655615ce90aee4b4f57de0002b7f29fcb",
+      "sourceHash": "f961c78469dcffec80c1f3c9255fb92e682e4dd28b09818b9168f0be7f156c15",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -250155,29 +250000,30 @@
       "identifierType": "posting-id",
       "title": "Member of Technical Staff (Perplexity Frontier Research)",
       "url": "https://jobs.ashbyhq.com/Perplexity/849874fd-ccb4-4d7e-8551-29c5a418e2c7",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "New York City",
           "state": "New York"
+        },
+        {
+          "city": "Palo Alto",
+          "state": "California"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: New York City, New York",
+      "locationNote": "New York City, New York; Palo Alto, California; San Francisco, California",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 250000,
-        "max": 550000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "New York"
-        ]
-      },
+      "salary": null,
       "publishedPay": {
         "text": "The anticipated annual base salary range for U.S.-based positions is $250,000–$550,000, plus equity. This range is a guideline; we offer competitive salary and equity based on experience, expertise, and the scope of the role.",
         "scopeStates": [
+          "California",
           "New York"
         ],
         "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
@@ -250217,11 +250063,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "706ad038dc9eabb36df5ffc0759d8f48e1aa45a219e9bedc87ee5f52139c2ddb",
+      "sourceHash": "78cb883e7701cddcecc44b463664024e10cd4384aefb61115183e22f8e9af004",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -250240,26 +250086,22 @@
       "identifierType": "posting-id",
       "title": "Creator & Influencer Marketing Lead",
       "url": "https://jobs.ashbyhq.com/Perplexity/9dfec7e8-33eb-490a-af21-263602426826",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 175000,
-        "max": 225000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -250289,7 +250131,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-26",
@@ -250300,11 +250142,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "5861ccce42f5c529fa367efe07b2b7d1466108b89b4e48e3332d686fc0e236d5",
+      "sourceHash": "0226610f8c7e0f896f83d7c1d3178f4e8623802c3c4c5a2b6d89a70c55d797ef",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -250403,16 +250245,16 @@
       "identifierType": "posting-id",
       "title": "Customer Marketing Manager",
       "url": "https://jobs.ashbyhq.com/Perplexity/9f9f7f1a-df07-4b40-8e2b-bcf453af6c85",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 200000,
@@ -250465,9 +250307,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "9d197bc79ae578e1b592565832c694ea495eaee0ff03755c254c04ff6158a19a",
+      "sourceHash": "552bb11c13ae29443ea588c45eb1dac451fb9d1cc53a73d87bfe4c8bd7904b39",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -250566,16 +250408,16 @@
       "identifierType": "posting-id",
       "title": "Strategic Sourcing Lead",
       "url": "https://jobs.ashbyhq.com/Perplexity/ba95ea8c-9aad-4152-925c-df08d6a90c0f",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California",
       "employmentType": "Full-time",
       "salary": {
         "min": 190000,
@@ -250611,9 +250453,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "6ca0b68e5642a6bc97e0ed7c19c0f1ccf505ca0f76c566714ef3144436d912a1",
+      "sourceHash": "7664d6ee3e0cf8b82575c76d7c208e5c76f6e9ee2c7baf4ba24e85c8a281dad4",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -250714,26 +250556,26 @@
       "identifierType": "posting-id",
       "title": "Enterprise Account Manager",
       "url": "https://jobs.ashbyhq.com/Perplexity/e148b984-eafe-48fa-a679-78a55d371f37",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
           "state": "California"
+        },
+        {
+          "city": "Austin",
+          "state": "Texas"
+        },
+        {
+          "city": "New York City",
+          "state": "New York"
         }
       ],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California",
+      "locationNote": "San Francisco, California; Austin, Texas; New York City, New York",
       "employmentType": "Full-time",
-      "salary": {
-        "min": 240000,
-        "max": 400000,
-        "period": "year",
-        "currency": "USD",
-        "scopeStates": [
-          "California"
-        ]
-      },
+      "salary": null,
       "publishedPay": null,
       "functionContext": {
         "version": 2,
@@ -250765,7 +250607,7 @@
         "preferredSkills": [],
         "category": ""
       },
-      "salaryNote": "Structured employer pay for the listed state.",
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
       "travelRequired": null,
       "travelNote": "Travel not verified automatically.",
       "postedAt": "2026-11-17",
@@ -250776,11 +250618,11 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "a204275cd1f3baab29c41cb50c69da3f188f8c4442ce573a35121a7f4a07e2b8",
+      "sourceHash": "5359a6cc9374caeb566a8a48b487032db6043379b3f4d831ba5f0e5f43ed3222",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Employer Ashby Location Type: Hybrid",
         "travel": "",
-        "salary": "JobPosting.baseSalary; single published state",
+        "salary": "",
         "deadline": "",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
@@ -283484,7 +283326,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: New York, New York · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -283566,7 +283408,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -283745,7 +283588,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -283799,7 +283642,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -283827,7 +283671,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -283878,7 +283722,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284000,7 +283845,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Plymouth, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Plymouth, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -284072,7 +283917,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 10 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284100,7 +283946,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 29,
@@ -284176,7 +284022,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284753,7 +284600,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -284809,7 +284656,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284924,7 +284772,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Minnetonka, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Minnetonka, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -284998,7 +284846,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely* from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -285893,7 +285742,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Washington, District of Columbia",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Washington, District of Columbia · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -285938,7 +285787,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 10 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288391,7 +288241,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 24,
@@ -288465,7 +288315,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288493,7 +288344,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -288569,7 +288420,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288597,7 +288449,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -288670,7 +288522,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288701,7 +288554,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 72800,
@@ -288764,7 +288617,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -289133,7 +288987,7 @@
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 200400,
@@ -289217,7 +289071,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n Yes, 50 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -289635,7 +289490,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Minnetonka, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Minnetonka, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -289707,7 +289562,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -290176,7 +290032,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 134600,
@@ -290235,7 +290091,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292493,7 +292350,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Boston, Massachusetts; Indianapolis, Indiana; Houston, Texas; Los Angeles, California",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Boston, Massachusetts; Indianapolis, Indiana; Houston, Texas; Los Angeles, California · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 159300,
@@ -292574,7 +292431,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -293361,7 +293219,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -293437,7 +293295,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -312004,5 +311863,15 @@
         "lastSuccessfulAt": "2026-11-29T03:03:57.357787+00:00"
       }
     }
+  },
+  "unlistedPostings": {
+    "comcast-r449420": "https://jobs.comcast.com/job/philadelphia/analyst-4-subscriber-data-analytics/45483/103581404000",
+    "centene-1677971": "https://jobs.centene.com/us/en/jobs/1677971/quality-improvement-coordinator-i",
+    "cisco-2028434": "https://careers.cisco.com/global/en/job/CISCISGLOBAL2028434EXTERNALENGLOBAL/Communications-Manager-Remote",
+    "cisco-2028773": "https://careers.cisco.com/global/en/job/CISCISGLOBAL2028773EXTERNALENGLOBAL/Senior-Solutions-Engineer-FDSE-Splunk-Remote",
+    "cisco-2028774": "https://careers.cisco.com/global/en/job/CISCISGLOBAL2028774EXTERNALENGLOBAL/Senior-Solutions-Engineer-FDSE-Public-Sector-Splunk-Remote",
+    "cisco-2029833": "https://careers.cisco.com/global/en/job/CISCISGLOBAL2029833EXTERNALENGLOBAL/Account-Executive-Architecture",
+    "meta-a1kie0000004yixuay": "https://www.metacareers.com/profile/job_details/1664082508590840",
+    "meta-a1kie0000004yk9uai": "https://www.metacareers.com/profile/job_details/1496123412616078"
   }
 }

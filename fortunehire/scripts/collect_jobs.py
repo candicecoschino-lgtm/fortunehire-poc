@@ -330,6 +330,15 @@ def cencora_posting_date(body, requisition):
     return timestamp.astimezone(ZoneInfo('America/New_York')).date().isoformat() if timestamp.tzinfo else None
 
 
+OFFICE_CONDITIONS = {
+    'anthropic': r'^Location-based hybrid policy:.*?\bat least 25% of the time\.',
+    'centene': r'^Be local to Kansas market for hybrid approach to team engagement\b',
+    'mckesson': r'(?:If located in DFW area|Candidates based in the Dallas/Fort Worth area)[^\n]{0,250}?minimum of two \(2\) days per week(?: on-site)?',
+    'nationwide': r'Within 35 miles of our offices\? Hybrid schedule with 2 days/week onsite is required\.',
+    'unitedhealth-group': r'For all hires in the Minneapolis or Washington, D\.C\. area, you will be required to work in the office a minimum of four days per week\.',
+}
+
+
 def normalize_posting(body, url, company, now, *, include_source=False):
     """Only explicit evidence populates filters; uncertainty is preserved."""
     host, sector = SOURCES[company]
@@ -448,7 +457,11 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     if not national_remote:
         national_remote=re.search(r'\b(?:remote|virtual)\s+(?:role|position|job)\s+open to candidates (?:located |residing )?anywhere (?:in|within) (?:the )?(?:United States|U\.?S\.?)\b',description,re.I)
     labeled = re.search(r'(?:Remote\s+(?:Job|Type)|Job\s+Type|Workplace\s+Type|Work\s+(?:Arrangement|Location|Type)|Location\s+Type|Role\s+Type)\s*:?\s*(Hybrid|On[- ]?site|Remote)\b', description+'\n'+page.text, re.I)
-    if labeled:
+    ashby_workplace = source.get('_ashbyWorkplaceType')
+    if host == ats.ASHBY and ashby_workplace in ('Hybrid', 'OnSite', 'Remote'):
+        arrangement = {'Hybrid':'hybrid', 'OnSite':'on-site', 'Remote':'remote'}[ashby_workplace]
+        arrangement_evidence = 'Employer Ashby Location Type: ' + ashby_workplace
+    elif labeled:
         arrangement = {'hybrid':'hybrid','onsite':'on-site','remote':'remote'}[re.sub(r'[- ]','',labeled[1].lower())]
         arrangement_evidence = labeled[0]
     elif company not in ('fannie-mae','salesforce') and str(source.get('jobLocationType','')).upper() in ('TELECOMMUTE','REMOTE','HYBRID','ON_SITE','ONSITE'):
@@ -526,6 +539,27 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         arrangement_evidence = 'Employer lists more than one work persona: '+source['_ambiguousWorksite']
     elif source.get('_verifiedWorksiteLabel') and arrangement!='unknown':
         arrangement_evidence = 'Employer work persona: '+source['_verifiedWorksiteLabel']
+    # Role-specific schedules outrank conflicting search metadata.
+    if company=='centene':
+        hybrid = re.search(r'^\s*Key Details:\s*(?:This is a hybrid RN Care Manager position|Hybrid role working)\b[^\n]*', description, re.I|re.M)
+        if hybrid:
+            arrangement,arrangement_evidence='hybrid',hybrid[0].strip()
+            locations=[loc for loc in locations if not loc['city'].startswith('Remote-')]
+            if 'Texas' in remote_location_states and 'Dallas County is the Service Delivery Area' in hybrid[0]:
+                locations.append({'city':'Dallas County','state':'Texas'})
+    if company=='dell':
+        onsite = re.search(r'^\s*\(On-site(?: role\s*-)?\s+5 days per week[^\n)]*\)', description, re.I|re.M)
+        if onsite:
+            arrangement,arrangement_evidence='on-site',onsite[0].strip()
+            # The published role names Chantilly in the schedule or title.
+            if 'Virginia' in {loc['state'] for loc in locations} and re.search(r'\bChantilly, VA\b', title+' '+onsite[0], re.I):
+                locations=[loc for loc in locations if loc['state']!='Virginia' or loc['city'] not in ('Remote','Chantilly')]
+                locations.append({'city':'Chantilly','state':'Virginia'})
+    office_condition = ''
+    if arrangement=='remote' and company in OFFICE_CONDITIONS:
+        condition = re.search(OFFICE_CONDITIONS[company], description, re.I|re.M)
+        if condition:
+            office_condition = condition[0].strip().rstrip('.')+'.'
     if arrangement=='remote' and remote_location_states:
         eligible=sorted(set(eligible+remote_location_states))
     if company in ('microsoft','nvidia') and source.get('_pcsxWorksite') and arrangement!='unknown':arrangement_evidence='Employer role work setting: '+source['_pcsxWorksite']
@@ -608,9 +642,10 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         deadline = None
     key = re.sub(r'[^a-z0-9]+','-',req.lower()).strip('-')
     listed_locations='; '.join(l['city']+', '+l['state'] for l in locations)
-    if remote_scope=='nationwide':location_note='Remote within the U.S.'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
+    if remote_scope=='nationwide':location_note=('Remote within the U.S. subject to location conditions' if office_condition else 'Remote within the U.S.')+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     elif arrangement=='remote' and remote_scope=='unknown':location_note='Remote · Eligible states not verified'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     else:location_note=listed_locations or 'Employer specifies eligible states: '+', '.join(eligible)
+    if office_condition: location_note += ' · '+office_condition
     job = {
         'id':company+'-'+key, 'companyId':company, 'requisitionId':req, 'identifierType':identifier_type, 'title':title, 'url':url,
         'arrangement':arrangement, 'locations':locations,
@@ -627,7 +662,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         'sourceNote':'Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.'+(' Employer requisition reference: '+employer_identifier[:100]+'.' if company=='home-depot' and employer_identifier else '')+(' '+source['_homeDepotWorksite'] if company=='home-depot' and source.get('_homeDepotWorksite') else '')+(' Employer work setting: '+source['_salesforceRemoteType']+'. Location labels containing Remote do not override this setting.' if company=='salesforce' and source.get('_salesforceRemoteType') else '')+(' '+deadline_note if deadline_note else ''),
         'checkedAt':now.isoformat(), 'collectionMethod':source.get('_adapter') or 'official-jobposting-jsonld',
         'sourceHash':hashlib.sha256(json.dumps({'structured':source,'locations':locations,'arrangement':arrangement_evidence,'remoteScope':remote_scope,'travel':travel_evidence,'employmentType':employment,'deadline':deadline,'publishedPay':published_pay},sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
-        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
+        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'officeCondition':office_condition} if office_condition else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
     }
     return (job, source) if include_source else job
 
@@ -671,6 +706,7 @@ class Client:
         self.delay = max(delay, self.robots.crawl_delay(UA) or self.robots.crawl_delay('*') or 0)
 
     def get(self, url, check=True):
+        self.exact_not_found = None
         safe_url(url, self.host)
         if check and not self.robots.can_fetch(UA, url): raise SourceError('Crawler rules exclude requested URL')
         time.sleep(max(0, self.last+self.delay-time.monotonic()))
@@ -684,7 +720,13 @@ class Client:
                     if len(raw)>limit: raise SourceError('Response exceeds size limit')
                     return response.status, raw.decode('utf-8-sig')
             except urllib.error.HTTPError as error:
-                if error.code in (404,410): return error.code, ''
+                if error.code in (404,410):
+                    requested = urllib.parse.urlsplit(url)
+                    received = urllib.parse.urlsplit(error.geturl())
+                    if requested._replace(path=requested.path.rstrip('/')) != received._replace(path=received.path.rstrip('/')):
+                        raise SourceError('Missing response after redirect away from the exact posting') from error
+                    if error.code == 404: self.exact_not_found = url
+                    return error.code, ''
                 # Brief gateway/service failures may recover. Denials, rate limits
                 # and challenges are never retried, including challenges with 5xx.
                 headers=error.headers or {}
@@ -795,7 +837,7 @@ def same_abbott_posting_in_another_locale(previous, job):
 
 
 def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=100, discovery_dates=None,
-              *, capture_qualification=None):
+              *, capture_qualification=None, exact_not_found=None):
     """Never close by absence from a sitemap or partial crawl."""
     host = SOURCES[company][0]
     previous = [j for j in old_jobs if j['companyId']==company]
@@ -806,10 +848,10 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
     quarantined = {k:v for k,v in source_state.setdefault('quarantined',{}).items() if (now-datetime.fromisoformat(v)).total_seconds()<86400}
     source_state['quarantined']=quarantined
     missing = source_state.setdefault('missing', {})
-    report = {'discovered':len(discovered),'checked':0,'added':0,'changed':0,'closed':0,'skipped':0,'outsidePostingWindow':len(previous)-len(by_id),'warnings':[],'errors':[]}
-    active = [j for j in previous if j['status']!='closed' and recent_posting(j,now)]
+    report = {'discovered':len(discovered),'checked':0,'added':0,'changed':0,'closed':0,'notListed':0,'skipped':0,'outsidePostingWindow':len(previous)-len(by_id),'warnings':[],'errors':[]}
+    active = [j for j in previous if j['status'] not in ('closed','not-listed') and recent_posting(j,now)]
     # Existing records are checked even when sitemap discovery stops mentioning them.
-    queue = [(discovered.get(k,j['url']),j) for k,j in old_urls.items() if j['status']!='closed' and recent_posting(j,now)]
+    queue = [(j['url'],j) for j in old_urls.values() if j['status'] not in ('closed','not-listed') and recent_posting(j,now)]
     room = max(0, cap-len(active))
     candidates = [(k,u) for k,u in discovered.items() if k not in old_urls and k not in rejected and k not in quarantined]
     candidates.sort(key=lambda pair:((discovery_dates or {}).get(pair[0],''),discovery_priority(pair[0])), reverse=True)
@@ -820,7 +862,7 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
     hinted=[pair for pair in candidates if re.search(r'(?:/|[-_])remote(?:/|[-_]|$)',urllib.parse.urlsplit(pair[1]).path,re.I)][:hint_count]
     hinted_keys={pair[0] for pair in hinted}
     candidates=hinted+[pair for pair in candidates if pair[0] not in hinted_keys]
-    reopen = [(discovered[k],j) for k,j in old_urls.items() if j['status']=='closed' and k in discovered and recent_posting(j,now)]
+    reopen = [(discovered[k],j) for k,j in old_urls.items() if j['status'] in ('closed','not-listed') and k in discovered and recent_posting(j,now)]
     queue += (reopen+[(u,None) for k,u in candidates])[:min(max_new,room)]
     closures = []
     for url, old in queue:
@@ -829,8 +871,14 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
         try:
             status, body = fetch(url)
             report['checked'] += 1
+            if status == 404 and old and url == old['url'] and exact_not_found is not None and exact_not_found(url):
+                if by_id[old['id']]['status'] != 'not-listed':
+                    by_id[old['id']]['status'] = 'not-listed'
+                    report['notListed'] += 1
+                missing.pop(old['id'],None)
+                continue
             if status in (404,410):
-                if old:
+                if old and old['status'] != 'not-listed':
                     first = missing.get(old['id'])
                     if first and (now-datetime.fromisoformat(first)).total_seconds()>=21600:
                         closures.append(old['id'])
@@ -890,8 +938,8 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
             by_id[key]['status']='closed'; by_id[key]['closedAt']=now.isoformat(); report['closed'] += 1
     # Retry out-of-scope locations after a week; retain no full descriptions.
     source_state['rejected'] = {k:v for k,v in rejected.items() if (now-datetime.fromisoformat(v)).days<7}
-    source_state['missing'] = {k:v for k,v in missing.items() if k in by_id and by_id[k]['status']!='closed'}
-    report['activeTracked'] = sum(j['status']!='closed' for j in by_id.values())
+    source_state['missing'] = {k:v for k,v in missing.items() if k in by_id and by_id[k]['status'] not in ('closed','not-listed')}
+    report['activeTracked'] = sum(j['status'] not in ('closed','not-listed') for j in by_id.values())
     report['pendingClosureChecks']=len(source_state['missing'])
     return list(by_id.values()), source_state, report
 
@@ -933,6 +981,7 @@ def run(root=ROOT, now=None, max_new=20):
     report = {'schemaVersion':1,'attemptedAt':now.isoformat(),'postingWindowDays':POSTING_MAX_AGE_DAYS,'coverage':'U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.','sources':{}}
     jobs = data['jobs']
     successes = 0
+    unlisted = data.setdefault('unlistedPostings', {})
     ashby_lock = Lock()
     ashby_client = None
     ashby_denied = None
@@ -966,7 +1015,8 @@ def run(root=ROOT, now=None, max_new=20):
                 client.discovery_dates=discovery_order(discovered,state.get(company,{}).get('discoveryFirstSeen',{}),now)
             refreshed, source_state, result = reconcile(company,data['jobs'],state.get(company,{}),discovered,
                 lambda url:public_fetch(client,url,Client),now,max_new=source_max_new,cap=source_cap,
-                discovery_dates=client.discovery_dates,capture_qualification=capture_qualification)
+                discovery_dates=client.discovery_dates,capture_qualification=capture_qualification,
+                exact_not_found=lambda url:client.exact_not_found==url)
             if company=='meta' or host==ats.ASHBY:source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings
@@ -995,6 +1045,11 @@ def run(root=ROOT, now=None, max_new=20):
             if refreshed is not None:
                 jobs=[j for j in jobs if j['companyId']!=company]+refreshed
                 state[company]=source_state
+                for job in refreshed:
+                    if job['status']=='not-listed':
+                        unlisted[job['id']]=job['url']
+                    elif job['status']=='reviewed':
+                        unlisted.pop(job['id'],None)
             if not result['errors']: successes+=1
             report['sources'][company]=result
             print(company+': '+str(result.get('activeTracked','retained'))+' tracked; '+str(len(result['errors']))+' errors',flush=True)

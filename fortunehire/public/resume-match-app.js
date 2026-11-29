@@ -134,7 +134,7 @@ function matchCard({job, category, duties, requirements, preferred}) {
       evidenceList(preferred, (item, li) => li.append(item.posting, create('span', `Your profile — ${item.fact}`))));
   }
   details.append(create('p', 'Review the official posting for the full requirements.'));
-  const apply = create('a', 'View posting and apply at employer ↗');
+  const apply = create('a', 'Verify at employer ↗');
   apply.href = job.url;
   apply.target = '_blank';
   apply.rel = 'noopener noreferrer';
@@ -209,7 +209,7 @@ findButton.addEventListener('click', async () => {
   const current = ++run;
   clearResults();
   findButton.disabled = true;
-  get('match-status').textContent = 'Checking the verified job catalog…';
+  get('match-status').textContent = 'Checking the job catalog for leads…';
   try {
     const {jobs, qualifications} = await loadCatalog();
     if (current !== run) return;
@@ -220,8 +220,7 @@ findButton.addEventListener('click', async () => {
       get('match-status').textContent = 'No current jobs with available qualification evidence matched your résumé and filters.';
       return;
     }
-    get('match-status').textContent = matches.length < 20
-      ? `Only ${matches.length} current jobs had enough evidence to recommend.` : 'Found 20 evidence-based recommendations.';
+    get('match-status').textContent = `Found ${matches.length} job leads to verify.`;
     get('match-list').append(...matches.map(matchCard));
     updateSummary();
     get('match-results').hidden = false;
