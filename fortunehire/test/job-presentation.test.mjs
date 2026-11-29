@@ -13,6 +13,7 @@ test('location summaries prioritize the selected state without inventing remote 
  assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'unknown'}),'Remote - eligible states not specified');
  assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'states',eligibleStates:['Florida','Georgia','Texas']},'Texas'),'Remote in Texas, Florida + 1 more state');
  assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'nationwide'}),'Remote across the United States');
+ assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'nationwide',evidence:{officeCondition:'In-person work required near the office.'}}),'U.S. remote with in-person conditions');
 });
 test('unstructured pay is disclosed without guessing a numeric range or dropping qualifications',()=>{
  const text='Annual base salary is $90,000 to $140,000 in the listed locations. The package also includes commission and location-specific terms.';

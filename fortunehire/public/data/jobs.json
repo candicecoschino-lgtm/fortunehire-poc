@@ -17731,7 +17731,7 @@
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: San Francisco, California",
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: San Francisco, California · Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time.",
       "employmentType": "Not specified",
       "salary": null,
       "publishedPay": {
@@ -17789,7 +17789,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time."
       },
       "primaryJobFunction": "it",
       "jobFunctionBasis": "job title",
@@ -53165,12 +53166,8 @@
       "identifierType": "requisition",
       "title": "RN, Senior LTSS Service Care Manager",
       "url": "https://jobs.centene.com/us/en/jobs/1666354/rn-senior-ltss-service-care-manager",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
-        {
-          "city": "Remote-TX",
-          "state": "Texas"
-        },
         {
           "city": "Donna",
           "state": "Texas"
@@ -53204,11 +53201,9 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Texas"
-      ],
-      "locationNote": "Remote-TX, Texas; Donna, Texas; Edinburg, Texas; Hidalgo, Texas; Mcallen, Texas; Mission, Texas; Pharr, Texas; San Juan, Texas; Weslaco, Texas",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Donna, Texas; Edinburg, Texas; Hidalgo, Texas; Mcallen, Texas; Mission, Texas; Pharr, Texas; San Juan, Texas; Weslaco, Texas",
       "employmentType": "Full-time",
       "salary": {
         "min": 36.21,
@@ -53244,9 +53239,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "b9f9c16b96af9e5315cc38be04ce15c2cf140f85b36a117c39ab83e1b81b03c5",
+      "sourceHash": "02a051d1e7bfb8ff8bc1d37ac5da0c4d66ccb0e53df48e864a09a0e7fb70ff77",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Key Details: This is a hybrid RN Care Manager position that includes conducting Medicaid/Medicare health assessments with adult members via home visits and coordinating their healthcare service plans remotely from home.",
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
@@ -53509,7 +53504,7 @@
       "eligibleStates": [
         "Kansas"
       ],
-      "locationNote": "Remote-KS, Kansas",
+      "locationNote": "Remote-KS, Kansas · Be local to Kansas market for hybrid approach to team engagement.",
       "employmentType": "Internship",
       "salary": null,
       "publishedPay": {
@@ -53543,7 +53538,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer job title explicitly states Intern."
+        "employmentType": "Employer job title explicitly states Intern.",
+        "officeCondition": "Be local to Kansas market for hybrid approach to team engagement."
       },
       "primaryJobFunction": "other",
       "jobFunctionBasis": "job title",
@@ -60614,12 +60610,8 @@
       "identifierType": "requisition",
       "title": "Senior LTSS Service Care Manager (RN)",
       "url": "https://jobs.centene.com/us/en/jobs/1677851/senior-ltss-service-care-manager-rn",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
-        {
-          "city": "Remote-TX",
-          "state": "Texas"
-        },
         {
           "city": "Edinburg",
           "state": "Texas"
@@ -60637,11 +60629,9 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Texas"
-      ],
-      "locationNote": "Remote-TX, Texas; Edinburg, Texas; Mission, Texas; Pharr, Texas; Weslaco, Texas",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Edinburg, Texas; Mission, Texas; Pharr, Texas; Weslaco, Texas",
       "employmentType": "Full-time",
       "salary": {
         "min": 36.21,
@@ -60692,9 +60682,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "50c8b758b08cccfbe215372cd980516b6c5fa1fe2347067feb8f91920210d66b",
+      "sourceHash": "75c371a5e9bf1ed3a6e70632d1a3f9e3fd31f9199fc7da6f91f573f2249379ab",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Key Details: This is a hybrid RN Care Manager position that supports Duals AIP adult members with complex medical needs. Requires home visits to conduct the clinical health assessments with members and offers the flexibility and autonomy to coordinate LTSS needs and self-schedule member visits from your home office.",
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
@@ -62560,18 +62550,16 @@
       "identifierType": "requisition",
       "title": "Senior LTSS Service Care Manager (RN)",
       "url": "https://jobs.centene.com/us/en/jobs/1678113/senior-ltss-service-care-manager-rn",
-      "arrangement": "remote",
+      "arrangement": "hybrid",
       "locations": [
         {
-          "city": "Remote-TX",
+          "city": "Dallas County",
           "state": "Texas"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Texas"
-      ],
-      "locationNote": "Remote-TX, Texas",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Dallas County, Texas",
       "employmentType": "Full-time",
       "salary": {
         "min": 36.21,
@@ -62607,9 +62595,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "official-jobposting-jsonld",
-      "sourceHash": "95074f15fc73d7f672654f1e747cffd6e36945471f1113fac8697cc1ce3178b1",
+      "sourceHash": "6e29e603268258c2142c2fef1188d4b1ed2f9e4d931adb17c28430697661a532",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "arrangement": "Key Details: Hybrid role working 3 days in the field and 2 days remotely from home. Dallas County is the Service Delivery Area.",
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
@@ -112982,18 +112970,16 @@
       "identifierType": "requisition",
       "title": "SOC Operator - Federal Customer (Chantilly, VA)",
       "url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/299998",
-      "arrangement": "remote",
+      "arrangement": "on-site",
       "locations": [
         {
-          "city": "Remote",
+          "city": "Chantilly",
           "state": "Virginia"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Virginia"
-      ],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Remote, Virginia",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Chantilly, Virginia",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -113046,9 +113032,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "oracle-public-requisition-details",
-      "sourceHash": "c20a6dcf14b021953dd5021cba60cf538e15cea6868163e00f554691a10f57a0",
+      "sourceHash": "3d90c833a35ecd077fe7be887aa5621cd65b80449a72228ff2695e3e581fdcf1",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=REMOTE",
+        "arrangement": "(On-site 5 days per week: TS/SCI Clearance Required)",
         "travel": "",
         "salary": "",
         "deadline": "",
@@ -113277,18 +113263,16 @@
       "identifierType": "requisition",
       "title": "Deployment Engineer - Federal Customer",
       "url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/300006",
-      "arrangement": "remote",
+      "arrangement": "on-site",
       "locations": [
         {
-          "city": "Remote",
+          "city": "Chantilly",
           "state": "Virginia"
         }
       ],
-      "remoteScope": "states",
-      "eligibleStates": [
-        "Virginia"
-      ],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Remote, Virginia",
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Chantilly, Virginia",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -113334,9 +113318,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "oracle-public-requisition-details",
-      "sourceHash": "1493758d7c404c1f238d0a1ca96589fb73a662c5fd90a85b7dd3e726f236e08f",
+      "sourceHash": "3894ee9beba8a7da556f373a3954044115c852bf8de71c7329bf178de2f2d791",
       "evidence": {
-        "arrangement": "JobPosting.jobLocationType=REMOTE",
+        "arrangement": "(On-site 5 days per week, Chantilly, VA. Active TS/SCI Required)",
         "travel": "Ability to travel up to 50% of the time, as required",
         "salary": "",
         "deadline": "",
@@ -203494,7 +203478,7 @@
       "locations": [],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "locationNote": "Remote within the U.S. subject to location conditions · If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -203551,7 +203535,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -204344,7 +204329,7 @@
       "locations": [],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "locationNote": "Remote within the U.S. subject to location conditions · If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -204396,7 +204381,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "If located in DFW area, the selected candidate may be expected to work on‑site at our Las Colinas office a minimum of two (2) days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206023,7 +206009,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Irving, Texas",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Irving, Texas · Candidates based in the Dallas/Fort Worth area will also be considered and would work a hybrid schedule from our Las Colinas office, with a minimum of two (2) days per week on-site.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206065,7 +206051,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer role description: This is a full-time position."
+        "employmentType": "Employer role description: This is a full-time position.",
+        "officeCondition": "Candidates based in the Dallas/Fort Worth area will also be considered and would work a hybrid schedule from our Las Colinas office, with a minimum of two (2) days per week on-site."
       },
       "primaryJobFunction": "other",
       "jobFunctionBasis": "job title",
@@ -221579,7 +221566,7 @@
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Columbus, Ohio; Scottsdale, Arizona",
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Columbus, Ohio; Scottsdale, Arizona · Within 35 miles of our offices? Hybrid schedule with 2 days/week onsite is required.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -221637,7 +221624,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "officeCondition": "Within 35 miles of our offices? Hybrid schedule with 2 days/week onsite is required."
       },
       "originalPostedAt": "2026-11-17",
       "primaryJobFunction": "service",
@@ -283338,7 +283326,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: New York, New York · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -283420,7 +283408,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -283599,7 +283588,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -283653,7 +283642,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -283681,7 +283671,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -283732,7 +283722,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -283854,7 +283845,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Plymouth, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Plymouth, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -283926,7 +283917,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 10 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -283954,7 +283946,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 29,
@@ -284030,7 +284022,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284607,7 +284600,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -284663,7 +284656,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284778,7 +284772,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Minnetonka, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Minnetonka, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -284852,7 +284846,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely* from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -285747,7 +285742,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Washington, District of Columbia",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Washington, District of Columbia · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -285792,7 +285787,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 10 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288245,7 +288241,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 24,
@@ -288319,7 +288315,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288347,7 +288344,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -288423,7 +288420,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288451,7 +288449,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -288524,7 +288522,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288555,7 +288554,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 72800,
@@ -288618,7 +288617,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -288987,7 +288987,7 @@
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 200400,
@@ -289071,7 +289071,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n Yes, 50 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -289489,7 +289490,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Minnetonka, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Minnetonka, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 91700,
@@ -289561,7 +289562,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -290030,7 +290032,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 134600,
@@ -290089,7 +290091,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292347,7 +292350,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Boston, Massachusetts; Indianapolis, Indiana; Houston, Texas; Los Angeles, California",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Boston, Massachusetts; Indianapolis, Indiana; Houston, Texas; Los Angeles, California · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 159300,
@@ -292428,7 +292431,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -293215,7 +293219,7 @@
       ],
       "remoteScope": "nationwide",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Eden Prairie, Minnesota",
+      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Eden Prairie, Minnesota · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -293291,7 +293295,8 @@
         "arrangement": "You'll enjoy the flexibility to work remotely * from anywhere within the U.S.",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",

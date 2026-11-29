@@ -59,6 +59,35 @@ class LocationWorksiteTests(unittest.TestCase):
  def test_ambiguous_remote_hybrid_options_stay_unresolved(self):
   j=apply_location_policy(c.normalize_posting(body(description='This position may be considered for a Remote or Hybrid work arrangement.'),URL,'boeing',NOW))
   self.assertEqual(j['arrangement'],'unknown');self.assertTrue(j['arrangementReviewRequired'])
+
+ def test_centene_role_specific_hybrid_overrides_telecommute_metadata(self):
+  url='https://jobs.centene.com/us/en/jobs/1234567/synthetic-care-manager'
+  remote={'address':{'addressCountry':'US','addressRegion':'TX','addressLocality':'Remote-TX'}}
+  prose='Key Details: Hybrid role working 3 days in the field and 2 days remotely from home. Dallas County is the Service Delivery Area.'
+  job=c.normalize_posting(body(url=url, description=prose, jobLocationType='TELECOMMUTE', jobLocation=[remote]),url,'centene',NOW)
+  self.assertEqual((job['arrangement'],job['remoteScope'],job['eligibleStates']),('hybrid','unknown',[]))
+  self.assertEqual(job['locations'],[{'city':'Dallas County','state':'Texas'}])
+  self.assertEqual(job['evidence']['arrangement'],prose)
+  prose='Centene offers flexible remote, hybrid, field or office work schedules.'
+  job=c.normalize_posting(body(url=url, description=prose, jobLocationType='TELECOMMUTE', jobLocation=[remote]),url,'centene',NOW)
+  self.assertEqual((job['arrangement'],job['eligibleStates']),('remote',['Texas']))
+
+ def test_dell_five_day_office_requirement_overrides_remote_metadata(self):
+  url='https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/123456'
+  remote={'address':{'addressCountry':'US','addressRegion':'VA','addressLocality':'Remote'}}
+  job=c.normalize_posting(body(url=url, title='Synthetic analyst (Chantilly, VA)', description='(On-site 5 days per week: clearance required)', jobLocationType='REMOTE', jobLocation=[remote]),url,'dell',NOW)
+  self.assertEqual((job['arrangement'],job['remoteScope'],job['eligibleStates']),('on-site','unknown',[]))
+  self.assertEqual(job['locations'],[{'city':'Chantilly','state':'Virginia'}])
+
+ def test_conditional_office_schedule_preserves_remote_option(self):
+  url='https://careers.unitedhealthgroup.com/job/test-city/synthetic-role/34088/123456789'
+  office='For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.'
+  prose="You'll enjoy the flexibility to work remotely from anywhere within the U.S. "+office
+  job=c.normalize_posting(body(url=url, description=prose),url,'unitedhealth-group',NOW)
+  self.assertEqual((job['arrangement'],job['remoteScope']),('remote','nationwide'))
+  self.assertEqual(job['evidence']['officeCondition'],office)
+  self.assertIn(office,job['locationNote'])
+
  def test_refresh_applies_policy_without_changing_employer_source_evidence(self):
   old=c.normalize_posting(body(description='Role duties.'),URL,'boeing',NOW)
   jobs,state,report=c.reconcile('boeing',[old],{}, {},lambda u:(200,body(description='Role duties.')),NOW,max_new=0)

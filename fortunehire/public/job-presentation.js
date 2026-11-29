@@ -28,7 +28,7 @@ export function postedLabel(postedAt,today){
 export function locationSummary(job,state=''){
   const selected=Array.isArray(state)?state:state?[state]:[];
   if(job.arrangement==='remote'){
-    if(job.remoteScope==='nationwide')return 'Remote across the United States';
+    if(job.remoteScope==='nationwide')return job.evidence?.officeCondition?'U.S. remote with in-person conditions':'Remote across the United States';
     if(job.remoteScope==='states'){
       const preferred=selected.find(value=>job.eligibleStates.includes(value))||state;
       const states=preferred&&job.eligibleStates.includes(preferred)?[preferred,...job.eligibleStates.filter(s=>s!==preferred)]:job.eligibleStates;
