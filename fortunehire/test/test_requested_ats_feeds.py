@@ -20,7 +20,7 @@ GREENHOUSE_ROLE = "https://job-boards.greenhouse.io/anthropic/jobs/12345"
 ASHBY_ROLE = f"https://jobs.ashbyhq.com/openai/{ASHBY_ID}"
 
 
-def ashby_page(company, *, include_posting=True, **fields):
+def ashby_page(company, *, include_posting=True, schema_fields=None, **fields):
     _, board, name, corporate = ats.BOARDS[company]
     posting = {
         "id": ASHBY_ID, "title": "Synthetic role", "isListed": True,
@@ -42,6 +42,7 @@ def ashby_page(company, *, include_posting=True, **fields):
             "addressCountry": "US", "addressLocality": "San Francisco", "addressRegion": "CA",
         }},
     }
+    schema.update(schema_fields or {})
     return ('<script>window.__appData = ' + json.dumps(data) + ';</script>'
             '<script type="application/ld+json">' + json.dumps(schema) + '</script>')
 
@@ -89,6 +90,32 @@ class RequestedAtsFeedTests(TestCase):
                     public_fetch(client, url, Mock())
                 with self.assertRaisesRegex(ValueError, "listed public"):
                     ats.ashby_source(ashby_page(company, isConfidential=True), company, ASHBY_ID, url)
+
+    def test_ashby_visible_hybrid_wins_over_nationwide_telecommute_metadata(self):
+        schema = {"jobLocationType": "TELECOMMUTE",
+                  "applicantLocationRequirements": {"@type": "Country", "name": "United States"}}
+        for company in ("openai", "perplexity"):
+            with self.subTest(company=company):
+                host, board, _, _ = ats.BOARDS[company]
+                url = f"https://{host}/{board}/{ASHBY_ID}"
+                client = Mock(host=host, ats_company=company)
+                client.get.return_value = (200, ashby_page(company, schema_fields=schema,
+                    secondaryLocationNames=["Austin", "New York City", "US - Remote", "London"]))
+                _, body = public_fetch(client, url, Mock())
+                job = collector.normalize_posting(body, url, company, NOW)
+                self.assertEqual((job["arrangement"], job["remoteScope"], job["eligibleStates"]),
+                                 ("hybrid", "unknown", []))
+                self.assertEqual([loc["state"] for loc in job["locations"]], ["California", "Texas", "New York"])
+                self.assertEqual(job["evidence"]["arrangement"], "Employer Ashby Location Type: Hybrid")
+
+    def test_ashby_explicit_remote_remains_remote(self):
+        client = Mock(host=ats.ASHBY, ats_company="openai")
+        client.get.return_value = (200, ashby_page("openai", workplaceType="Remote",
+            schema_fields={"jobLocationType": "TELECOMMUTE",
+                           "applicantLocationRequirements": {"@type": "Country", "name": "United States"}}))
+        _, body = public_fetch(client, ASHBY_ROLE, Mock())
+        job = collector.normalize_posting(body, ASHBY_ROLE, "openai", NOW)
+        self.assertEqual((job["arrangement"], job["remoteScope"]), ("remote", "nationwide"))
 
     def test_greenhouse_matches_verified_first_publication_and_role_form(self):
         row = greenhouse_detail()

@@ -448,7 +448,11 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     if not national_remote:
         national_remote=re.search(r'\b(?:remote|virtual)\s+(?:role|position|job)\s+open to candidates (?:located |residing )?anywhere (?:in|within) (?:the )?(?:United States|U\.?S\.?)\b',description,re.I)
     labeled = re.search(r'(?:Remote\s+(?:Job|Type)|Job\s+Type|Workplace\s+Type|Work\s+(?:Arrangement|Location|Type)|Location\s+Type|Role\s+Type)\s*:?\s*(Hybrid|On[- ]?site|Remote)\b', description+'\n'+page.text, re.I)
-    if labeled:
+    ashby_workplace = source.get('_ashbyWorkplaceType')
+    if host == ats.ASHBY and ashby_workplace in ('Hybrid', 'OnSite', 'Remote'):
+        arrangement = {'Hybrid':'hybrid', 'OnSite':'on-site', 'Remote':'remote'}[ashby_workplace]
+        arrangement_evidence = 'Employer Ashby Location Type: ' + ashby_workplace
+    elif labeled:
         arrangement = {'hybrid':'hybrid','onsite':'on-site','remote':'remote'}[re.sub(r'[- ]','',labeled[1].lower())]
         arrangement_evidence = labeled[0]
     elif company not in ('fannie-mae','salesforce') and str(source.get('jobLocationType','')).upper() in ('TELECOMMUTE','REMOTE','HYBRID','ON_SITE','ONSITE'):

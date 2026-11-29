@@ -25,7 +25,7 @@ US_OFFICES = {
     "Austin": "TX", "Boston": "MA", "New York": "NY", "New York City": "NY",
     "Palo Alto": "CA", "San Francisco": "CA", "Seattle": "WA",
     "San Diego": "CA", "Chicago": "IL", "Los Angeles": "CA",
-    "Washington": "DC", "Washington DC": "DC", "Washington D.C.": "DC",
+    "Washington": "DC", "Washington DC": "DC", "Washington, DC": "DC", "Washington D.C.": "DC",
 }
 US_HINTS = {*map(str.casefold, US_OFFICES), "us remote", "united states"}
 
@@ -188,10 +188,25 @@ def ashby_source(body, company, req, url):
         raise ValueError("Missing employer JobPosting date") from error
     row.update(url=url, datePosted=posted.isoformat(), _identifierType="posting-id",
                _adapter="ashby-public-jobposting")
-    if not row.get("jobLocationType"):
-        kind = {"OnSite":"ON_SITE", "Hybrid":"HYBRID", "Remote":"TELECOMMUTE"}.get(posting.get("workplaceType"))
-        if kind:
-            row["jobLocationType"] = kind
+    # Ashby's visible Location Type can say Hybrid while its search metadata
+    # says TELECOMMUTE and lists the United States as the applicant location.
+    workplace = posting.get("workplaceType")
+    kind = {"OnSite": "ON_SITE", "Hybrid": "HYBRID", "Remote": "TELECOMMUTE"}.get(workplace)
+    if kind:
+        row["jobLocationType"] = kind
+        row["_ashbyWorkplaceType"] = workplace
+    if workplace in ("Hybrid", "OnSite"):
+        published = row.get("jobLocation")
+        locations = published.copy() if isinstance(published, list) else [published] if isinstance(published, dict) else []
+        existing = {str(place.get("address", {}).get("addressLocality", "")).casefold()
+                    for place in locations if isinstance(place, dict) and isinstance(place.get("address"), dict)}
+        for city in posting.get("secondaryLocationNames") or []:
+            if isinstance(city, str) and city in US_OFFICES and city.casefold() not in existing:
+                locations.append({"address": {"addressCountry": "US", "addressRegion": US_OFFICES[city],
+                                              "addressLocality": city}})
+                existing.add(city.casefold())
+        if locations:
+            row["jobLocation"] = locations
     return row
 
 
