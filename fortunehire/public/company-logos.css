@@ -2,4 +2,5 @@
 .company-mark>*{grid-area:1/1}
 .company-logo{display:block;width:40px;height:40px;object-fit:contain;opacity:0}
 .company-logo.is-loaded{opacity:1}
-
+/* The Ramp kit requires clear space equal to the lockup height. */
+.company-logo[src$="/ramp.svg"]{width:31px}
