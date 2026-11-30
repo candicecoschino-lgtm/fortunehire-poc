@@ -98,6 +98,43 @@ class LocationWorksiteTests(unittest.TestCase):
   self.assertEqual(job['evidence']['officeCondition'],office)
   self.assertIn(office,job['locationNote'])
 
+
+ def test_published_remote_state_beats_nationwide_metadata(self):
+  url='https://jobs.centene.com/us/en/jobs/1234567/synthetic-remote-role'
+  location={'address':{'addressCountry':'US','addressRegion':'WA','addressLocality':'Remote-WA State'}}
+  job=c.normalize_posting(body(url=url, jobLocation=[location], jobLocationType='TELECOMMUTE',
+      applicantLocationRequirements={'@type':'Country','name':'United States'}),url,'centene',NOW)
+  self.assertEqual((job['remoteScope'],job['eligibleStates']),('states',['Washington']))
+
+
+ def test_explicit_remote_location_list_excludes_unlisted_states(self):
+  job=c.normalize_posting(body(jobLocationType='TELECOMMUTE',
+      applicantLocationRequirements={'@type':'Country','name':'United States'},
+      description='This remote role is only available in Illinois, Wisconsin or Washington.'),URL,'boeing',NOW)
+  self.assertEqual((job['remoteScope'],job['eligibleStates']),('states',['Illinois','Washington','Wisconsin']))
+  job=c.normalize_posting(body(jobLocationType='TELECOMMUTE',
+      description='Remote candidates must reside in IL, OR and WA.'),URL,'boeing',NOW)
+  self.assertEqual(job['eligibleStates'],['Illinois','Oregon','Washington'])
+
+ def test_remote_territory_overrides_nationwide_boilerplate(self):
+  url='https://careers.unitedhealthgroup.com/job/test-city/synthetic-role/34088/123456789'
+  prose="You'll enjoy the flexibility to work remotely from anywhere within the U.S. If you are located in PA, NJ, NY or CT, you will have the flexibility to work remotely."
+  job=c.normalize_posting(body(url=url,description=prose),url,'unitedhealth-group',NOW)
+  self.assertEqual((job['remoteScope'],job['eligibleStates']),('states',['Connecticut','New Jersey','New York','Pennsylvania']))
+  self.assertIn('PA, NJ, NY or CT',job['locationNote'])
+
+ def test_mckesson_territory_requires_residence_and_never_guesses_the_state(self):
+  url='https://careers.mckesson.com/en/job/test-city/synthetic-role/733/123456789'
+  schema={'url':url,'jobLocation':[],'jobLocationType':'TELECOMMUTE',
+          'applicantLocationRequirements':{'@type':'Country','name':'United States'}}
+  for prose,scope,states in [
+      ('<p>Looking for a candidate located in: Orlando, FL - Montgomery, AL.</p><p>Must reside in territory</p>', 'states', ['Alabama','Florida']),
+      ('<p>Must reside in territory</p>', 'unknown', []),
+      ('<p>Preference for candidates in Florida. Must hold a Florida license.</p>', 'nationwide', []),
+  ]:
+   job=c.normalize_posting(body(description=prose,**schema),url,'mckesson',NOW)
+   self.assertEqual((job['remoteScope'],job['eligibleStates']),(scope,states))
+
  def test_refresh_applies_policy_without_changing_employer_source_evidence(self):
   old=c.normalize_posting(body(description='Role duties.'),URL,'boeing',NOW)
   jobs,state,report=c.reconcile('boeing',[old],{}, {},lambda u:(200,body(description='Role duties.')),NOW,max_new=0)

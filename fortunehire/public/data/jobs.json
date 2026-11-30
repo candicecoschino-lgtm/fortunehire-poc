@@ -61542,9 +61542,11 @@
           "state": "Washington"
         }
       ],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Remote-WA State, Washington",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Washington"
+      ],
+      "locationNote": "Remote-WA State, Washington",
       "employmentType": "Full-time",
       "salary": {
         "min": 27.02,
@@ -61582,7 +61584,8 @@
         "travel": "",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "location": "Employer-listed remote locations: Washington"
       },
       "primaryJobFunction": "healthcareAdmin",
       "jobFunctionBasis": "job title",
@@ -81423,9 +81426,12 @@
           "state": "Virginia"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: New York, New York; Boston, Massachusetts; Hartford, Connecticut; Herndon, Virginia; Iselin, New Jersey; Philadelphia, Pennsylvania; Reston, Virginia",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "New Jersey",
+        "New York"
+      ],
+      "locationNote": "Remote in New Jersey, New York · This role can be performed remote within New York, New Jersey, North East ",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -81495,7 +81501,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "This role can be performed remote within New York, New Jersey, North East "
       },
       "originalPostedAt": "2026-11-22",
       "primaryJobFunction": "engineering",
@@ -154571,13 +154578,19 @@
       "arrangement": "remote",
       "locations": [
         {
+          "city": "Remote",
+          "state": "South Carolina"
+        },
+        {
           "city": "Boston",
           "state": "Massachusetts"
         }
       ],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Boston, Massachusetts",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "South Carolina"
+      ],
+      "locationNote": "Remote, South Carolina; Boston, Massachusetts",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -154621,7 +154634,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "location": "Employer-listed remote locations: South Carolina"
       },
       "primaryJobFunction": "trades",
       "jobFunctionBasis": "job title",
@@ -155641,9 +155655,12 @@
           "state": "Massachusetts"
         }
       ],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S. · Employer-listed locations: Boston, Massachusetts",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Kansas",
+        "Missouri"
+      ],
+      "locationNote": "Remote in Kansas, Missouri · this role is based in Missouri or Kansas, or within a reasonable commuting distance of these states",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -155717,7 +155734,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "this role is based in Missouri or Kansas, or within a reasonable commuting distance of these states"
       },
       "primaryJobFunction": "success",
       "jobFunctionBasis": "job title",
@@ -174675,9 +174693,11 @@
           "state": "Utah"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: St. George, Utah",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Utah"
+      ],
+      "locationNote": "Remote in Utah · We are looking for candidates who live in the Washington County, UT area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -174746,7 +174766,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who live in the Washington County, UT area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -174771,9 +174792,11 @@
           "state": "Utah"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Salt Lake City, Utah",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Utah"
+      ],
+      "locationNote": "Remote in Utah · We are looking for candidates who live in the Salt Lake City, UT area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -174842,7 +174865,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who live in the Salt Lake City, UT area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -174883,9 +174907,11 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Houston, Texas; Bellaire, Texas; Friendswood, Texas; Pasadena, Texas; Pearland, Texas",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Texas"
+      ],
+      "locationNote": "Remote in Texas · We are looking for candidates who live in the South Houston, TX area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -174954,7 +174980,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who live in the South Houston, TX area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -174979,9 +175006,11 @@
           "state": "Wisconsin"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Milwaukee, Wisconsin",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Wisconsin"
+      ],
+      "locationNote": "Remote in Wisconsin · We are looking for candidates who live in the Milwaukee, WI area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175050,7 +175079,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who live in the Milwaukee, WI area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175075,9 +175105,11 @@
           "state": "Wisconsin"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Racine, Wisconsin",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Wisconsin"
+      ],
+      "locationNote": "Remote in Wisconsin · We are looking for candidates who live in the Racine, WI area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175146,7 +175178,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who live in the Racine, WI area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175171,9 +175204,11 @@
           "state": "Illinois"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Rockford, Illinois",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Illinois"
+      ],
+      "locationNote": "Remote in Illinois · We are looking for candidates in the Rockford, IL area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175242,7 +175277,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Rockford, IL area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175299,9 +175335,12 @@
           "state": "Missouri"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Kansas City, Missouri; Independence, Missouri; Kansas City, Kansas; Lees Summit, Missouri; Liberty, Missouri; Olathe, Kansas; Overland Park, Kansas; Raymore, Missouri; Raytown, Missouri",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Kansas",
+        "Missouri"
+      ],
+      "locationNote": "Remote in Kansas, Missouri · We are looking for candidates in the Kansas City Metro area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175371,7 +175410,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Kansas City Metro area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175396,9 +175436,11 @@
           "state": "Illinois"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: North Chicago, Illinois",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Illinois"
+      ],
+      "locationNote": "Remote in Illinois · We are looking for candidates in the North Chicago, IL area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175467,7 +175509,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the North Chicago, IL area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175492,9 +175535,11 @@
           "state": "Illinois"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Gurnee, Illinois",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Illinois"
+      ],
+      "locationNote": "Remote in Illinois · We are looking for candidates in the Gurnee, IL area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175563,7 +175608,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Gurnee, IL area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175588,9 +175634,11 @@
           "state": "Illinois"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Waukegan, Illinois",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Illinois"
+      ],
+      "locationNote": "Remote in Illinois · We are looking for candidates in the Waukegan, IL area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175659,7 +175707,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Waukegan, IL area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175788,9 +175837,11 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Houston, Texas; Humble, Texas; Spring, Texas",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Texas"
+      ],
+      "locationNote": "Remote in Texas · We are looking for candidates on the Northern side of the Houston, TX area - from I-10, downtown loop and Northward. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175859,7 +175910,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates on the Northern side of the Houston, TX area - from I-10, downtown loop and Northward. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175884,9 +175936,11 @@
           "state": "Nevada"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Las Vegas, Nevada",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Nevada"
+      ],
+      "locationNote": "Remote in Nevada · We are looking for candidates in the Las Vegas, NV area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -175955,7 +176009,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Las Vegas, NV area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -175980,9 +176035,11 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: San Antonio, Texas",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Texas"
+      ],
+      "locationNote": "Remote in Texas · We are looking for candidates in the San Antonio, TX area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -176051,7 +176108,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the San Antonio, TX area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -176076,9 +176134,11 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Austin, Texas",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Texas"
+      ],
+      "locationNote": "Remote in Texas · We are looking for candidates in the Austin, TX area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -176147,7 +176207,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Austin, TX area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -176172,9 +176233,11 @@
           "state": "Arkansas"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Little Rock, Arkansas",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Arkansas"
+      ],
+      "locationNote": "Remote in Arkansas · We are looking for candidates in the Little Rock, AR area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -176243,7 +176306,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Little Rock, AR area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -176472,9 +176536,11 @@
           "state": "California"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: San Diego, California; Carlsbad, California; Chula Vista, California; Oceanside, California",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California"
+      ],
+      "locationNote": "Remote in California · We are looking for candidates in the San Diego County CA area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -176543,7 +176609,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the San Diego County CA area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -176612,9 +176679,11 @@
           "state": "California"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Irvine, California; Diamond Bar, California; Huntington Beach, California; Lake Forest, California; La Mirada, California; La Verne, California; Mission Viejo, California; Newport Beach, California; Rowland Heights, California; Santa Ana, California; Torrance, California; Walnut, California",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California"
+      ],
+      "locationNote": "Remote in California · We are looking for candidates who live in the Orange County CA area and also the Southern Los Angeles County area including the following locations: Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -176683,7 +176752,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who live in the Orange County CA area and also the Southern Los Angeles County area including the following locations: Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -176728,9 +176798,11 @@
           "state": "California"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Riverside, California; Murrieta, California; Ontario, California; Palm Desert, California; Rancho Cucamonga, California; San Bernardino, California",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California"
+      ],
+      "locationNote": "Remote in California · We are looking for candidates in the Riverside and San Bernardino County area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -176799,7 +176871,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the Riverside and San Bernardino County area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -177336,9 +177409,11 @@
           "state": "Wisconsin"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Milwaukee, Wisconsin",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Wisconsin"
+      ],
+      "locationNote": "Remote in Wisconsin · We are looking for candidates who are bilingual and fluent in both English and Spanish and live in the Milwaukee, WI area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -177408,7 +177483,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates who are bilingual and fluent in both English and Spanish and live in the Milwaukee, WI area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -177433,9 +177509,11 @@
           "state": "Illinois"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Crystal Lake, Illinois",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Illinois"
+      ],
+      "locationNote": "Remote in Illinois · We are looking for candidates in the McHenry County IL area. Must reside in the designated local territory to effectively serve the community.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -177504,7 +177582,8 @@
         "travel": "",
         "salary": "",
         "deadline": "",
-        "employmentType": "Employer employmentType explicitly states full-time."
+        "employmentType": "Employer employmentType explicitly states full-time.",
+        "remoteTerritory": "We are looking for candidates in the McHenry County IL area. Must reside in the designated local territory to effectively serve the community."
       },
       "primaryJobFunction": "sales",
       "jobFunctionBasis": "job title",
@@ -199904,9 +199983,11 @@
       "url": "https://careers.mckesson.com/en/job/virginia/customer-implementation-coordinator-richmond-va/733/103862857648",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Virginia"
+      ],
+      "locationNote": "Remote in Virginia · Customer Implementation Coordinator located in the Richmond, Virginia area",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -199946,7 +200027,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Customer Implementation Coordinator located in the Richmond, Virginia area"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -203803,9 +203885,9 @@
       "url": "https://careers.mckesson.com/en/job/wisconsin/field-reimbursement-manager/733/103437978896",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
+      "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "locationNote": "Remote · Eligible states not verified · Must reside in territory",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -203841,7 +203923,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -205293,9 +205376,11 @@
       "url": "https://careers.mckesson.com/en/job/texas/field-reimbursement-manager/733/103529342240",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Texas"
+      ],
+      "locationNote": "Remote in Texas · Must reside in territory. Looking for a candidate located in: Dallas, TX",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -205331,7 +205416,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Dallas, TX"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206461,9 +206547,12 @@
       "url": "https://careers.mckesson.com/en/job/virginia/field-reimbursement-manager-capital-region/733/103488801104",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "District of Columbia",
+        "Virginia"
+      ],
+      "locationNote": "Remote in District of Columbia, Virginia · Must reside in territory. Looking for a candidate located in: Richmond, VA - Washington, DC - Charlottesville, VA.",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206499,7 +206588,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Richmond, VA - Washington, DC - Charlottesville, VA."
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206520,9 +206610,12 @@
       "url": "https://careers.mckesson.com/en/job/massachusetts/field-reimbursement-manager-new-england-region/733/103488801008",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Connecticut",
+        "Massachusetts"
+      ],
+      "locationNote": "Remote in Connecticut, Massachusetts · Must reside in territory. Looking for a candidate located in: Boston, MA - Hartford, CT - Worcester, MA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206558,7 +206651,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Boston, MA - Hartford, CT - Worcester, MA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206579,9 +206673,13 @@
       "url": "https://careers.mckesson.com/en/job/illinois/field-reimbursement-manager-great-lakes-region/733/103488800928",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Illinois",
+        "Michigan",
+        "Wisconsin"
+      ],
+      "locationNote": "Remote in Illinois, Michigan, Wisconsin · Must reside in territory. Looking for a candidate located in: Chicago, IL - Milwaukee, WI - Lansing, MI",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206617,7 +206715,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Chicago, IL - Milwaukee, WI - Lansing, MI"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206638,9 +206737,13 @@
       "url": "https://careers.mckesson.com/en/job/south-dakota/field-reimbursement-manager-midwest-region/733/103488801184",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Iowa",
+        "Nebraska",
+        "South Dakota"
+      ],
+      "locationNote": "Remote in Iowa, Nebraska, South Dakota · Must reside in territory. Looking for a candidate located in: Sioux Falls, SD - Omaha, NE - Des Moines, IA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206676,7 +206779,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Sioux Falls, SD - Omaha, NE - Des Moines, IA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206697,9 +206801,12 @@
       "url": "https://careers.mckesson.com/en/job/kentucky/field-reimbursement-manager-louisville-region/733/103488800736",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Indiana",
+        "Kentucky"
+      ],
+      "locationNote": "Remote in Indiana, Kentucky · Must reside in territory. Looking for a candidate located in: Louisville, KY - Indianapolis, IN - Evansville, IN",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206735,7 +206842,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Louisville, KY - Indianapolis, IN - Evansville, IN"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206756,9 +206864,11 @@
       "url": "https://careers.mckesson.com/en/job/ohio/field-reimbursement-manager-ohio-valley-region/733/103523430256",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Ohio"
+      ],
+      "locationNote": "Remote in Ohio · Must reside in territory. Looking for a candidate located in: Columbus, OH - Dayton, OH - Cleveland, OH",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206794,7 +206904,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Columbus, OH - Dayton, OH - Cleveland, OH"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206815,9 +206926,13 @@
       "url": "https://careers.mckesson.com/en/job/idaho/field-reimbursement-manager-pacific-nw-region/733/103523430496",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Idaho",
+        "Oregon",
+        "Washington"
+      ],
+      "locationNote": "Remote in Idaho, Oregon, Washington · Must reside in territory. Looking for a candidate located in: Boise, ID - Portland, OR - Spokane, WA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206853,7 +206968,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Boise, ID - Portland, OR - Spokane, WA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -206942,9 +207058,13 @@
       "url": "https://careers.mckesson.com/en/job/oklahoma/field-reimbursement-manager-red-river-territory/733/103523430240",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Kansas",
+        "Oklahoma",
+        "Texas"
+      ],
+      "locationNote": "Remote in Kansas, Oklahoma, Texas · Must reside in territory. Looking for a candidate located in: Oklahoma City, OK - Dallas, TX - Wichita, KS",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -206980,7 +207100,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Oklahoma City, OK - Dallas, TX - Wichita, KS"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -207001,9 +207122,13 @@
       "url": "https://careers.mckesson.com/en/job/nevada/field-reimbursement-manager-south-pacific/733/103523430464",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Arizona",
+        "California",
+        "Nevada"
+      ],
+      "locationNote": "Remote in Arizona, California, Nevada · Must reside in territory. Looking for a candidate located in: Las Vegas, NV - Los Angeles, CA - Phoenix, AZ",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -207039,7 +207164,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Las Vegas, NV - Los Angeles, CA - Phoenix, AZ"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -207152,9 +207278,13 @@
       "url": "https://careers.mckesson.com/en/job/tennessee/field-reimbursement-manager-ozark-region/733/103523430432",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Arkansas",
+        "Missouri",
+        "Tennessee"
+      ],
+      "locationNote": "Remote in Arkansas, Missouri, Tennessee · Must reside in territory. Looking for a candidate located in: Memphis, TN - Springfield, MO - Little Rock, AR",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -207190,7 +207320,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Memphis, TN - Springfield, MO - Little Rock, AR"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -207211,9 +207342,12 @@
       "url": "https://careers.mckesson.com/en/job/mississippi/field-reimbursement-manager-gulf-coast/733/103523430400",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Louisiana",
+        "Mississippi"
+      ],
+      "locationNote": "Remote in Louisiana, Mississippi · Must reside in territory. Looking for a candidate located in: Jackson, MS - Baton Rouge, LA - Shreveport, LA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -207249,7 +207383,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Jackson, MS - Baton Rouge, LA - Shreveport, LA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -207270,9 +207405,12 @@
       "url": "https://careers.mckesson.com/en/job/florida/field-reimbursement-manager-florida/733/103523430208",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Alabama",
+        "Florida"
+      ],
+      "locationNote": "Remote in Alabama, Florida · Must reside in territory. Looking for a candidate located in: Orlando, FL - Tampa, FL - Montgomery, AL - Tallahassee, FL",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -207308,7 +207446,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Orlando, FL - Tampa, FL - Montgomery, AL - Tallahassee, FL"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -207329,9 +207468,12 @@
       "url": "https://careers.mckesson.com/en/job/north-carolina/field-reimbursement-manager-carolina/733/103523430320",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "North Carolina",
+        "South Carolina"
+      ],
+      "locationNote": "Remote in North Carolina, South Carolina · Must reside in territory. Looking for a candidate located in: Charlotte, NC - Raleigh, NC - Columbia, SC",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -207367,7 +207509,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Charlotte, NC - Raleigh, NC - Columbia, SC"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -207388,9 +207531,13 @@
       "url": "https://careers.mckesson.com/en/job/pennsylvania/field-reimbursement-manager-new-york/733/103523430288",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "New Jersey",
+        "New York",
+        "Pennsylvania"
+      ],
+      "locationNote": "Remote in New Jersey, New York, Pennsylvania · Must reside in territory. Looking for a candidate located in: Scranton, PA - Albany, NY - Newark, NJ",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -207426,7 +207573,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for a candidate located in: Scranton, PA - Albany, NY - Newark, NJ"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -208030,9 +208178,52 @@
       "url": "https://careers.mckesson.com/en/job/illinois/field-reimbursement-manager/733/103739186816",
       "arrangement": "remote",
       "locations": [],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Alabama",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Illinois",
+        "Indiana",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin"
+      ],
+      "locationNote": "Remote in Alabama, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Illinois, Indiana, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, Tennessee, Texas, Utah, Virginia, Washington, West Virginia, Wisconsin · Must reside in territory. Looking for candidates located: Chicago, IL – Chicago, IL; Milwaukee, WI; Green Bay, WI Columbus, OH – Akron/Canton, OH; Columbus, OH; Youngstown/Warren, OH Detroit, MI – Detroit, MI; Flint, MI; Port Huron, MI Great Lakes – Grand Rapids, MI; Toledo, OH; Franklin, OH Indianapolis, IN – Indianapolis, IN; South Chicago, IL; Kokomo, IN; Peoria/Bloomington, IL Upper Midwest – Minneapolis, MN; Omaha, NE; Madison, WI Boston, MA – Boston, MA; Plymouth, MA; Dover, NH New Haven, CT – New Haven, CT; Stamford/Westchester, CT; Providence, RI; Western Massachusetts (Ware) New York, NY – New York City, NY; Long Island, NY; Dover, NJ Philadelphia, PA – Philadelphia, PA; Central New Jersey (Holmdel); Coatesville, PA Pittsburgh, PA – Baltimore, MD; Pittsburgh, PA; Newark, DE; Georgetown, DE Rochester, NY – Rochester, NY; Buffalo, NY; Pottsville, PA; Wilkes-Barre/Scranton, PA Syracuse, NY – Albany, NY; Syracuse, NY; Allentown/Easton, PA; Portland, ME Birmingham, AL – Birmingham, AL; Chattanooga, TN; Jackson, MS; Pensacola, FL Dallas, TX – Dallas, TX; Longview, TX; McKinney, TX Houston, TX – Houston, TX; San Antonio, TX; McAllen/Edinburg, TX Kansas City, MO – St. Louis, MO; Kansas City, KS/MO; Wichita, KS Louisville, KY – Nashville, TN; Louisville, KY; Knoxville, TN; Lexington, KY New Orleans, LA – New Orleans, LA; Little Rock, AR; Baton Rouge, LA; Shreveport, LA Oklahoma City, OK – Austin, TX; Oklahoma City, OK; Albuquerque, NM; Cleburne, TX Georgia – Atlanta (Gwinnett), GA; Atlanta Southwest (Newnan), GA; Athens, GA North Carolina – Raleigh-Durham, NC; Winston-Salem/Greensboro, NC; Charlotte, NC; Asheville, NC North Florida – Tampa, FL; Orlando, FL; Fort Myers/Port Charlotte, FL; Sarasota/Bradenton, FL South Carolina – Charleston, SC; Greenville, SC; Columbia, SC; Jacksonville, FL South Florida – Fort Lauderdale, FL; West Palm Beach, FL; Vero Beach, FL The Virginias – Northern Virginia; Hampton Roads/Newport News, VA; Richmond, VA; Morgantown, WV Arizona – Phoenix, AZ; Las Vegas, NV; Tucson, AZ LA Valley – Los Angeles, CA; Honolulu, HI; Ventura, CA Northern California – San Francisco Bay Area (Fremont), CA; Sacramento, CA; Fresno, CA Pacific Northwest – Seattle, WA; Portland, OR; Spokane, WA Rocky Mountains – Denver, CO; Salt Lake City, UT; Fort Collins, CO; Colorado Springs, CO Southern California – Inland Empire (Riverside), CA; San Diego, CA; Palm Springs, CA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -208068,7 +208259,8 @@
         "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
         "travel": "",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Must reside in territory. Looking for candidates located: Chicago, IL – Chicago, IL; Milwaukee, WI; Green Bay, WI Columbus, OH – Akron/Canton, OH; Columbus, OH; Youngstown/Warren, OH Detroit, MI – Detroit, MI; Flint, MI; Port Huron, MI Great Lakes – Grand Rapids, MI; Toledo, OH; Franklin, OH Indianapolis, IN – Indianapolis, IN; South Chicago, IL; Kokomo, IN; Peoria/Bloomington, IL Upper Midwest – Minneapolis, MN; Omaha, NE; Madison, WI Boston, MA – Boston, MA; Plymouth, MA; Dover, NH New Haven, CT – New Haven, CT; Stamford/Westchester, CT; Providence, RI; Western Massachusetts (Ware) New York, NY – New York City, NY; Long Island, NY; Dover, NJ Philadelphia, PA – Philadelphia, PA; Central New Jersey (Holmdel); Coatesville, PA Pittsburgh, PA – Baltimore, MD; Pittsburgh, PA; Newark, DE; Georgetown, DE Rochester, NY – Rochester, NY; Buffalo, NY; Pottsville, PA; Wilkes-Barre/Scranton, PA Syracuse, NY – Albany, NY; Syracuse, NY; Allentown/Easton, PA; Portland, ME Birmingham, AL – Birmingham, AL; Chattanooga, TN; Jackson, MS; Pensacola, FL Dallas, TX – Dallas, TX; Longview, TX; McKinney, TX Houston, TX – Houston, TX; San Antonio, TX; McAllen/Edinburg, TX Kansas City, MO – St. Louis, MO; Kansas City, KS/MO; Wichita, KS Louisville, KY – Nashville, TN; Louisville, KY; Knoxville, TN; Lexington, KY New Orleans, LA – New Orleans, LA; Little Rock, AR; Baton Rouge, LA; Shreveport, LA Oklahoma City, OK – Austin, TX; Oklahoma City, OK; Albuquerque, NM; Cleburne, TX Georgia – Atlanta (Gwinnett), GA; Atlanta Southwest (Newnan), GA; Athens, GA North Carolina – Raleigh-Durham, NC; Winston-Salem/Greensboro, NC; Charlotte, NC; Asheville, NC North Florida – Tampa, FL; Orlando, FL; Fort Myers/Port Charlotte, FL; Sarasota/Bradenton, FL South Carolina – Charleston, SC; Greenville, SC; Columbia, SC; Jacksonville, FL South Florida – Fort Lauderdale, FL; West Palm Beach, FL; Vero Beach, FL The Virginias – Northern Virginia; Hampton Roads/Newport News, VA; Richmond, VA; Morgantown, WV Arizona – Phoenix, AZ; Las Vegas, NV; Tucson, AZ LA Valley – Los Angeles, CA; Honolulu, HI; Ventura, CA Northern California – San Francisco Bay Area (Fremont), CA; Sacramento, CA; Fresno, CA Pacific Northwest – Seattle, WA; Portland, OR; Spokane, WA Rocky Mountains – Denver, CO; Salt Lake City, UT; Fort Collins, CO; Colorado Springs, CO Southern California – Inland Empire (Riverside), CA; San Diego, CA; Palm Springs, CA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -284414,9 +284606,11 @@
           "state": "Nebraska"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Omaha, Nebraska",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Nebraska"
+      ],
+      "locationNote": "Remote in Nebraska · If you live in Nebraska, you will have the flexibility to work remotely",
       "employmentType": "Full-time",
       "salary": {
         "min": 72800,
@@ -284484,7 +284678,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "If you live in Nebraska, you will have the flexibility to work remotely"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -285467,9 +285662,11 @@
           "state": "Texas"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Houston, Texas",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Texas"
+      ],
+      "locationNote": "Remote in Texas · If you are located in Texas, you will have the flexibility to work remotely",
       "employmentType": "Full-time",
       "salary": {
         "min": 29,
@@ -285536,7 +285733,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "If you are located in Texas, you will have the flexibility to work remotely"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -286290,9 +286488,11 @@
           "state": "Michigan"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Southfield, Michigan",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Michigan"
+      ],
+      "locationNote": "Remote in Michigan · If you are located in the state of Michigan, you will have the flexibility to telecommute",
       "employmentType": "Full-time",
       "salary": {
         "min": 29,
@@ -286356,7 +286556,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "If you are located in the state of Michigan, you will have the flexibility to telecommute"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -286386,9 +286587,14 @@
           "state": "Pennsylvania"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Lake Success, New York; Pittsburgh, Pennsylvania",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Connecticut",
+        "New Jersey",
+        "New York",
+        "Pennsylvania"
+      ],
+      "locationNote": "Remote in Connecticut, New Jersey, New York, Pennsylvania · If you are located in PA, NJ, NY or CT, you will have the flexibility to work remotely",
       "employmentType": "Full-time",
       "salary": {
         "min": 159300,
@@ -286465,7 +286671,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "If you are located in PA, NJ, NY or CT, you will have the flexibility to work remotely"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -291899,9 +292106,15 @@
           "state": "Minnesota"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Boston, Massachusetts; Los Angeles, California; Indianapolis, Indiana; Minneapolis, Minnesota",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Minnesota",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Minnesota, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana 4) Boston, MA or 5) Minneapolis, MN",
       "employmentType": "Full-time",
       "salary": {
         "min": 200400,
@@ -291989,7 +292202,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana 4) Boston, MA or 5) Minneapolis, MN"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292031,9 +292245,15 @@
           "state": "California"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Boston, Massachusetts; Houston, Texas; Indianapolis, Indiana; Minneapolis, Minnesota; Los Angeles, California",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Minnesota",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Minnesota, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana 4) Boston, MA or 5) Minneapolis, MN",
       "employmentType": "Full-time",
       "salary": {
         "min": 200400,
@@ -292123,7 +292343,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana 4) Boston, MA or 5) Minneapolis, MN"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292165,9 +292386,15 @@
           "state": "Indiana"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Boston, Massachusetts; Houston, Texas; Minneapolis, Minnesota; Los Angeles, California; Indianapolis, Indiana",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Minnesota",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Minnesota, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana 4) Boston, MA or 5) Minneapolis, MN",
       "employmentType": "Full-time",
       "salary": {
         "min": 200400,
@@ -292257,7 +292484,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana 4) Boston, MA or 5) Minneapolis, MN"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292507,9 +292735,14 @@
           "state": "California"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Boston, Massachusetts; Houston, Texas; Indianapolis, Indiana; Los Angeles, California",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": {
@@ -292588,7 +292821,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292626,9 +292860,14 @@
           "state": "California"
         }
       ],
-      "remoteScope": "nationwide",
-      "eligibleStates": [],
-      "locationNote": "Remote within the U.S. subject to location conditions · Employer-listed locations: Boston, Massachusetts; Indianapolis, Indiana; Houston, Texas; Los Angeles, California · For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA ",
       "employmentType": "Full-time",
       "salary": {
         "min": 159300,
@@ -292710,7 +292949,8 @@
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
         "deadline": "",
-        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week."
+        "officeCondition": "For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA "
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292748,9 +292988,14 @@
           "state": "Indiana"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Boston, Massachusetts; Houston, Texas; Los Angeles, California; Indianapolis, Indiana",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA",
       "employmentType": "Full-time",
       "salary": {
         "min": 112700,
@@ -292841,7 +293086,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -292977,9 +293223,11 @@
           "state": "Arizona"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Phoenix, Arizona",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "Arizona"
+      ],
+      "locationNote": "Remote in Arizona · Reside within the state of Arizona",
       "employmentType": "Full-time",
       "salary": {
         "min": 60200,
@@ -293046,7 +293294,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n Yes, 25 % of the Time ",
         "salary": "Explicit employer pay text with stated period; scoped to listed or explicitly named states",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Reside within the state of Arizona"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",
@@ -293084,9 +293333,14 @@
           "state": "Indiana"
         }
       ],
-      "remoteScope": "unknown",
-      "eligibleStates": [],
-      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: Boston, Massachusetts; Los Angeles, California; Houston, Texas; Indianapolis, Indiana",
+      "remoteScope": "states",
+      "eligibleStates": [
+        "California",
+        "Indiana",
+        "Massachusetts",
+        "Texas"
+      ],
+      "locationNote": "Remote in California, Indiana, Massachusetts, Texas · Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA",
       "employmentType": "Full-time",
       "salary": null,
       "publishedPay": null,
@@ -293152,7 +293406,8 @@
         "arrangement": "Employer JobPosting jobLocation label: Remote",
         "travel": "Travel: \n No",
         "salary": "",
-        "deadline": ""
+        "deadline": "",
+        "remoteTerritory": "Permanent residence within a commutable distance to one of the following markets and ability to visit physical offices in that market on a regular basis: 1) Southern California 2) Houston, TX 3) Indianapolis, Indiana or 4) Boston, MA"
       },
       "employmentTypeBasis": "assumed-full-time",
       "employmentTypeNote": "Assumed full-time because the employer did not specify an employment type.",

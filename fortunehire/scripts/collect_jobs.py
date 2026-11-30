@@ -26,6 +26,7 @@ from employer_sources import public_search, public_fetch
 from zoneinfo import ZoneInfo
 from crawler_rules import CrawlerRules
 from function_context import extract_function_context
+from location_worksite import remote_location_states, role_remote_territory
 import requested_ats_feeds as ats
 import verified_career_portals as portals
 from public_listing_feeds import (
@@ -407,7 +408,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         # These readers already isolate the individual role. Navigation,
         # suggested jobs and footer labels cannot populate its filters.
         page.parts=[description]
-    locations = [];remote_location_states=[];location_evidence=''
+    locations = [];location_evidence=''
     expanded_locations=[]
     for loc in as_list(source.get('jobLocation')):
         if isinstance(loc,dict):
@@ -421,6 +422,8 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         city = address.get('addressLocality') or ''
         if not isinstance(city,str): continue
         city=city.strip()
+        if company=='ge-vernova' and state and city=='Unspecified' and address.get('streetAddress')=='Home/Remote/Alternate':
+            city='Remote'
         if company=='salesforce' and city.startswith('Washington D.C. - '):city='District of Columbia - '+city.split(' - ',1)[1]
         if company=='salesforce' and not state and str(country).upper() in ('US','USA','UNITED STATES','UNITED STATES OF AMERICA'):
             for named_state in sorted(STATES.values(),key=len,reverse=True):
@@ -428,7 +431,6 @@ def normalize_posting(body, url, company, now, *, include_source=False):
                 if city.startswith(prefix) and city[len(prefix):].strip():
                     state=named_state;city=city[len(prefix):].strip()
                     location_evidence='Employer JobPosting U.S. location label: '+address['addressLocality']
-                    if city.casefold()=='remote':remote_location_states.append(state)
                     break
         if not state and host.endswith('.myworkdayjobs.com'):
             explicit=re.fullmatch(r'US\s*-\s*([A-Z]{2})\s*-\s*(.+)',city)
@@ -443,8 +445,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         if str(country).upper() in ('US', 'USA', 'UNITED STATES', 'UNITED STATES OF AMERICA') and state and city:
             item = {'city': city, 'state': state}
             if item not in locations: locations.append(item)
-            if re.fullmatch(r'Remote[-, ]+(?:'+re.escape(address.get('addressRegion',''))+'|'+re.escape(state)+r'|'+next((code for code,name in STATES.items() if name==state),'')+r')',city,re.I):
-                if state not in remote_location_states: remote_location_states.append(state)
+    published_remote_states=remote_location_states(locations)
     eligible = [];country_requirements=[]
     for loc in as_list(source.get('applicantLocationRequirements')):
         if not isinstance(loc, dict): continue
@@ -563,7 +564,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         if hybrid:
             arrangement,arrangement_evidence='hybrid',hybrid[0].strip()
             locations=[loc for loc in locations if not loc['city'].startswith('Remote-')]
-            if 'Texas' in remote_location_states and 'Dallas County is the Service Delivery Area' in hybrid[0]:
+            if 'Texas' in published_remote_states and 'Dallas County is the Service Delivery Area' in hybrid[0]:
                 locations.append({'city':'Dallas County','state':'Texas'})
     if company=='dell':
         onsite = re.search(r'^\s*\(On-site(?: role\s*-)?\s+5 days per week[^\n)]*\)', description, re.I|re.M)
@@ -578,8 +579,12 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         condition = re.search(OFFICE_CONDITIONS[company], description, re.I|re.M)
         if condition:
             office_condition = condition[0].strip().rstrip('.')+'.'
-    if arrangement=='remote' and remote_location_states:
-        eligible=sorted(set(eligible+remote_location_states))
+    territory_note = ''
+    if arrangement=='remote':
+        states, territory_note = role_remote_territory(company, description, locations, STATES)
+        eligible = states if territory_note else sorted(set(eligible+published_remote_states))
+        if published_remote_states and not territory_note and not location_evidence:
+            location_evidence = 'Employer-listed remote locations: '+', '.join(published_remote_states)
     if company in ('microsoft','nvidia') and source.get('_pcsxWorksite') and arrangement!='unknown':arrangement_evidence='Employer role work setting: '+source['_pcsxWorksite']
     # A posted office address is not evidence of remote eligibility.
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
@@ -593,8 +598,8 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         if restriction and named_state: residency_restricted=True
     us_allowed=any(value in ('US','USA','UNITED STATES','UNITED STATES OF AMERICA') for value in country_requirements)
     explicit_national=us_allowed and not host.endswith('.myworkdayjobs.com') or bool(national_remote and (not country_requirements or us_allowed))
-    remote_scope='states' if eligible else 'nationwide' if arrangement=='remote' and explicit_national and not residency_restricted else 'unknown'
-    if not locations and not eligible and remote_scope!='nationwide': return None
+    remote_scope='states' if eligible else 'nationwide' if arrangement=='remote' and explicit_national and not (residency_restricted or territory_note) else 'unknown'
+    if not locations and not eligible and remote_scope!='nationwide' and not (territory_note and explicit_national): return None
     if host in PUBLIC_LISTING_FEEDS and not has_application(body, host, req):
         raise ValueError('Missing matching direct employer application')
     travel, travel_evidence = None, ''
@@ -665,6 +670,8 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     else:location_note=listed_locations or 'Employer specifies eligible states: '+', '.join(eligible)
     if office_condition: location_note += ' · '+office_condition
     if field_work: location_note += ' · '+field_work
+    if territory_note:
+        location_note = ('Remote in '+', '.join(eligible) if eligible else 'Remote · Eligible states not verified')+' · '+territory_note
     job = {
         'id':company+'-'+key, 'companyId':company, 'requisitionId':req, 'identifierType':identifier_type, 'title':title, 'url':url,
         'arrangement':arrangement, 'locations':locations,
@@ -681,7 +688,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         'sourceNote':'Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.'+(' Employer requisition reference: '+employer_identifier[:100]+'.' if company=='home-depot' and employer_identifier else '')+(' '+source['_homeDepotWorksite'] if company=='home-depot' and source.get('_homeDepotWorksite') else '')+(' Employer work setting: '+source['_salesforceRemoteType']+'. Location labels containing Remote do not override this setting.' if company=='salesforce' and source.get('_salesforceRemoteType') else '')+(' '+deadline_note if deadline_note else ''),
         'checkedAt':now.isoformat(), 'collectionMethod':source.get('_adapter') or 'official-jobposting-jsonld',
         'sourceHash':hashlib.sha256(json.dumps({'structured':source,'locations':locations,'arrangement':arrangement_evidence,'remoteScope':remote_scope,'travel':travel_evidence,'employmentType':employment,'deadline':deadline,'publishedPay':published_pay},sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
-        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'officeCondition':office_condition} if office_condition else {}),**({'fieldWork':field_work} if field_work else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
+        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'officeCondition':office_condition} if office_condition else {}),**({'fieldWork':field_work} if field_work else {}),**({'remoteTerritory':territory_note} if territory_note else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
     }
     return (job, source) if include_source else job
 
