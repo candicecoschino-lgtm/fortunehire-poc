@@ -79,6 +79,16 @@ class LocationWorksiteTests(unittest.TestCase):
   self.assertEqual((job['arrangement'],job['remoteScope'],job['eligibleStates']),('on-site','unknown',[]))
   self.assertEqual(job['locations'],[{'city':'Chantilly','state':'Virginia'}])
 
+
+ def test_cvs_spokane_in_home_clinician_is_in_person(self):
+  url='https://jobs.cvshealth.com/us/en/job/R123456/Synthetic-In-Home-Clinician-Spokane'
+  location={'address':{'addressCountry':'US','addressRegion':'WA','addressLocality':'Work At Home'}}
+  description='As an in-home clinician, your primary workplace is the private residence of health plan members.'
+  job=c.normalize_posting(body(url=url,title='In-Home Clinician -Spokane',description=description,jobLocation=[location]),url,'cvs-health',NOW)
+  self.assertEqual((job['arrangement'],job['remoteScope'],job['eligibleStates']),('on-site','unknown',[]))
+  self.assertEqual(job['locations'],[{'city':'Spokane','state':'Washington'}])
+  self.assertEqual(job['evidence']['fieldWork'],description)
+
  def test_conditional_office_schedule_preserves_remote_option(self):
   url='https://careers.unitedhealthgroup.com/job/test-city/synthetic-role/34088/123456789'
   office='For all hires in the Minneapolis or Washington, D.C. area, you will be required to work in the office a minimum of four days per week.'

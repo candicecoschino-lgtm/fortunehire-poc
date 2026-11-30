@@ -108,6 +108,17 @@ class RequestedAtsFeedTests(TestCase):
                 self.assertEqual([loc["state"] for loc in job["locations"]], ["California", "Texas", "New York"])
                 self.assertEqual(job["evidence"]["arrangement"], "Employer Ashby Location Type: Hybrid")
 
+
+    def test_openai_uses_role_office_and_hybrid_schedule_when_location_type_is_blank(self):
+        description = '<p>This role is based in our NYC office. We use a hybrid work model of 3 days in the office per week.</p>'
+        client = Mock(host=ats.ASHBY, ats_company="openai")
+        client.get.return_value = (200, ashby_page("openai", workplaceType=None,
+            schema_fields={"description": description, "jobLocationType": "TELECOMMUTE"}))
+        _, body = public_fetch(client, ASHBY_ROLE, Mock())
+        job = collector.normalize_posting(body, ASHBY_ROLE, "openai", NOW)
+        self.assertEqual((job["arrangement"], job["remoteScope"], job["eligibleStates"]), ("hybrid", "unknown", []))
+        self.assertEqual(job["locations"], [{"city": "New York City", "state": "New York"}])
+
     def test_ashby_explicit_remote_remains_remote(self):
         client = Mock(host=ats.ASHBY, ats_company="openai")
         client.get.return_value = (200, ashby_page("openai", workplaceType="Remote",

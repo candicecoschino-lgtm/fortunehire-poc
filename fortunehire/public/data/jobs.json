@@ -109540,6 +109540,70 @@
       "closedAt": "2026-11-27T13:03:08.462309+00:00"
     },
     {
+      "id": "cvs-health-r1114371",
+      "companyId": "cvs-health",
+      "requisitionId": "R1114371",
+      "identifierType": "requisition",
+      "title": "In-Home Nurse Practitioner or Physician Assistant Full Time -Spokane",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1114371/In-Home-Nurse-Practitioner-or-Physician-Assistant-Full-Time-Spokane",
+      "arrangement": "on-site",
+      "locations": [
+        {
+          "city": "Spokane",
+          "state": "Washington"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Spokane, Washington · As an in-home clinician, your primary workplace is the private residence of health plan members.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": {
+        "text": "pay range for this role is: $95,738.00 - $206,206.00",
+        "scopeStates": [
+          "Washington"
+        ],
+        "note": "Employer-published range for listed locations; pay may vary by level or location. Pay period is not specified for every range."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Conduct virtual visits as needed",
+          "Provide all Signify Health services as indicated including Diagnostic & Preventive Services products (i.e., spirometry, DEE, bone density screening, etc.)"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Clinical"
+      },
+      "salaryNote": "Employer-published range for listed locations; pay may vary by level or location. Pay period is not specified for every range.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-29",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Health Care",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T12:47:39.176328+00:00",
+      "collectionMethod": "official-jobposting-jsonld",
+      "sourceHash": "19fb0e1fb4b376b71f6f573cca16d6c0c481b43689d72cf810b3257a56840aa8",
+      "evidence": {
+        "arrangement": "As an in-home clinician, your primary workplace is the private residence of health plan members.",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "fieldWork": "As an in-home clinician, your primary workplace is the private residence of health plan members.",
+        "employmentType": "Employer job title explicitly states Full Time."
+      },
+      "primaryJobFunction": "healthcare",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "In-Home Nurse Practitioner or Physician Assistant Full Time -Spokane"
+      ]
+    },
+    {
       "id": "cvs-health-r1114825",
       "companyId": "cvs-health",
       "requisitionId": "R1114825",
@@ -237590,7 +237654,7 @@
       "identifierType": "posting-id",
       "title": "Strategic Sourcing Lead, Engineering & Research Technology",
       "url": "https://jobs.ashbyhq.com/openai/1dcee8e6-4543-4d01-bc0e-a230bd54b263",
-      "arrangement": "unknown",
+      "arrangement": "hybrid",
       "locations": [
         {
           "city": "San Francisco",
@@ -237640,9 +237704,9 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "6fc6a07ec581bc7b8f4704a0404b8d9f6e06a37216b1cffa70892e6621ef0701",
+      "sourceHash": "ac6712f715a9c49bd3a3d707427c34f0d1dbfc5e324342890798043937142584",
       "evidence": {
-        "arrangement": "",
+        "arrangement": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
@@ -237862,6 +237926,79 @@
       ]
     },
     {
+      "id": "openai-2d286e1b-1d57-4ef9-a121-4e781c5b3896",
+      "companyId": "openai",
+      "requisitionId": "2d286e1b-1d57-4ef9-a121-4e781c5b3896",
+      "identifierType": "posting-id",
+      "title": "Certification Assessment Specialist",
+      "url": "https://jobs.ashbyhq.com/openai/2d286e1b-1d57-4ef9-a121-4e781c5b3896",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 207000,
+        "max": 230000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "California"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Establish repeatable provisioning and reset workflows for accounts, tools, data, and permissions so candidates start from consistent conditions.",
+          "Build and maintain pipelines that capture candidate submissions and other scoring evidence, apply scoring rules, and route results for review.",
+          "Build and test model-assisted scoring with qualified human reviewers using established validation criteria.",
+          "Test assessments end to end, from environment setup to evidence capture and scoring.",
+          "Test scoring against multiple valid approaches, partial and incorrect submissions, and failures in the assessment environment, so a platform issue isn’t mistaken for a candidate error.",
+          "Partner with engineering and delivery providers to test candidate access, submission and results handoffs and troubleshoot issues.",
+          "Prepare assessments for launch with platform and operations partners.",
+          "Document setup, version dependencies, and troubleshooting so delivery teams can run assessments consistently and respond when something breaks.",
+          "Maintain versioned tasks, environments, scoring configurations, and test fixtures.",
+          "Building hands-on assessments for AI application development, agentic workflows, or customer deployments."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T12:48:22.492228+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "4f0be5296da2cf357d66d5658456f3081ccc7a28ecdcf0f4b80e2f7869766c73",
+      "evidence": {
+        "arrangement": "Employer Ashby Location Type: Hybrid",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Certification Assessment Specialist"
+      ]
+    },
+    {
       "id": "openai-2ff3536b-633d-4d02-b492-f6ed92b823b4",
       "companyId": "openai",
       "requisitionId": "2ff3536b-633d-4d02-b492-f6ed92b823b4",
@@ -238072,6 +238209,77 @@
       "jobFunctionReviewRequired": true,
       "jobFunctionEvidence": [
         "Brand Data Infrastructure Lead"
+      ]
+    },
+    {
+      "id": "openai-4311ea62-f628-4689-bec5-de886bb1f191",
+      "companyId": "openai",
+      "requisitionId": "4311ea62-f628-4689-bec5-de886bb1f191",
+      "identifierType": "posting-id",
+      "title": "Certification Operations and Policy Program Manager",
+      "url": "https://jobs.ashbyhq.com/openai/4311ea62-f628-4689-bec5-de886bb1f191",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 207000,
+        "max": 230000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "California"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Partner with the Certification team to translate program requirements into policy and with Legal, product, technical teams, and vendors to build the processes that uphold it.",
+          "Partner with Revenue Operations to define and report program metrics and maintain a scorecard.",
+          "Coordinate the response to exam integrity incidents, including suspected cheating, impersonation, or unauthorized sharing of exam content.",
+          "Administer appeals and independent reviews.",
+          "Document and communicate outcomes without deciding cases you administer.",
+          "Coordinate Legal guidance on candidate policies, exceptions, and sensitive cases.",
+          "Supporting accreditation or quality audits for personnel certification programs.",
+          "Building repeatable operating processes across regions, delivery partners, or multiple certification programs."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T12:48:22.888799+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "15a9565c31fff4a656b00624cdd07484e06deaa17ff7a696b97a288ce58b224b",
+      "evidence": {
+        "arrangement": "Employer Ashby Location Type: Hybrid",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "projects",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Certification Operations and Policy Program Manager"
       ]
     },
     {
@@ -238894,6 +239102,75 @@
       ]
     },
     {
+      "id": "openai-9d54a8e7-295c-4827-b1f4-aaeb5abb5476",
+      "companyId": "openai",
+      "requisitionId": "9d54a8e7-295c-4827-b1f4-aaeb5abb5476",
+      "identifierType": "posting-id",
+      "title": "Creative Director, Digital Platforms",
+      "url": "https://jobs.ashbyhq.com/openai/9d54a8e7-295c-4827-b1f4-aaeb5abb5476",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 223000,
+        "max": 318000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "New York"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Lead the concept, design, and execution of visual stories, from social-first graphics and motion to interactive editorial experiences.",
+          "Partner with Social, Communications, and Culture & Community teams to shape the editorial brief.",
+          "Build on existing design systems and extend them when a story needs a new format.",
+          "Design work that can be adapted across languages, regions, and cultural contexts without losing the meaning of the original story.",
+          "Manage and mentor designers, writers, and other digital creatives, giving clear direction and feedback while staying hands-on with key work."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-29",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T12:48:23.482932+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "f2debbc68387c0b2c3315a33f64b5fab8c2a3e7b8ba779f7a41e7c876f09d5fc",
+      "evidence": {
+        "arrangement": "Employer Ashby Location Type: Hybrid",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "creative",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Creative Director, Digital Platforms",
+        "Lead the concept, design, and execution of visual stories, from social-first graphics and motion to interactive editorial experiences."
+      ]
+    },
+    {
       "id": "openai-b57d8763-c8aa-47db-b8c5-9f1807499372",
       "companyId": "openai",
       "requisitionId": "b57d8763-c8aa-47db-b8c5-9f1807499372",
@@ -239404,13 +239681,13 @@
       "arrangement": "unknown",
       "locations": [
         {
-          "city": "San Francisco",
-          "state": "California"
+          "city": "New York City",
+          "state": "New York"
         }
       ],
       "remoteScope": "unknown",
       "eligibleStates": [],
-      "locationNote": "San Francisco, California",
+      "locationNote": "New York City, New York",
       "employmentType": "Full-time",
       "salary": {
         "min": 234000,
@@ -239418,7 +239695,7 @@
         "period": "year",
         "currency": "USD",
         "scopeStates": [
-          "California"
+          "New York"
         ]
       },
       "publishedPay": null,
@@ -239449,12 +239726,13 @@
       "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
       "checkedAt": "2026-11-29T03:03:57.357787+00:00",
       "collectionMethod": "ashby-public-jobposting",
-      "sourceHash": "8d19b6e7dd5e12d0a1e675b65c5d88300bf9dafa09f57554a89fb27f02fffeff",
+      "sourceHash": "c16a467ce1d4ee396db5ea0a91896c2cdaa62706790db169cb9a9e021c96272a",
       "evidence": {
         "arrangement": "",
         "travel": "",
         "salary": "JobPosting.baseSalary; single published state",
         "deadline": "",
+        "location": "This role is based in our NYC office",
         "employmentType": "Employer employmentType explicitly states full-time."
       },
       "primaryJobFunction": "engineering",

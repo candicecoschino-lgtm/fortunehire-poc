@@ -34,7 +34,7 @@ function card(j,f){
   else{const titleLink=link(j.title,j.url);titleLink.setAttribute('aria-label',`${j.title} at ${j.companyName} (opens employer posting in a new tab)`);title.append(titleLink);}
   const byline=e('div',undefined,'job-byline');const date=searchPostingDate(j);const posted=e('time',postedLabel(date,todayInNewYork()),'job-posted');posted.dateTime=date;posted.title=`Employer posting date: ${labelDate(date)}`;byline.append(e('span',j.companyName,'job-company'),e('span','\u00b7'),posted);identity.append(title,byline);top.append(mark,identity);
   const meta=e('div',undefined,'job-meta');const badges=e('div',undefined,'job-badges');
-  badges.append(e('span',j.arrangement==='remote'&&j.remoteScope==='states'?'Remote \u00b7 State restricted':j.arrangement==='unknown'?'Work arrangement not specified':ARRANGEMENTS[j.arrangement],`job-badge ${j.arrangement}`));
+  badges.append(e('span',j.arrangement==='remote'&&j.remoteScope==='states'?'Remote \u00b7 State restricted':j.arrangement==='unknown'?'Work arrangement not specified':j.evidence?.fieldWork?'In-person visits':ARRANGEMENTS[j.arrangement],`job-badge ${j.arrangement}`));
   if(j.arrangement==='remote'&&j.evidence?.officeCondition)badges.append(e('span','In-person condition','job-badge'));
   if(j.employmentType!=='Not specified')badges.append(e('span',j.employmentType+(j.employmentTypeBasis==='assumed-full-time'?' (assumed)':''),'job-badge'));
   if(j.travelRequired===true)badges.append(e('span','Travel required','job-badge'));

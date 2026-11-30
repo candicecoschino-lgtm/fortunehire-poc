@@ -32,7 +32,8 @@ export function locationSummary(job,state=''){
     if(job.remoteScope==='states'){
       const preferred=selected.find(value=>job.eligibleStates.includes(value))||state;
       const states=preferred&&job.eligibleStates.includes(preferred)?[preferred,...job.eligibleStates.filter(s=>s!==preferred)]:job.eligibleStates;
-      return `Remote in ${states.slice(0,2).join(', ')}${states.length>2?` + ${states.length-2} more ${states.length===3?'state':'states'}`:''}${job.remoteEligibilityBasis==='title-geography'?' (from title)':''}`;
+      const more=states.length-4;
+      return `Remote in ${states.slice(0,4).join(', ')}${more>0?` + ${more} more ${more===1?'state':'states'}`:''}${job.remoteEligibilityBasis==='title-geography'?' (from title)':''}`;
     }
     return 'Remote - eligible states not specified';
   }

@@ -539,6 +539,24 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         arrangement_evidence = 'Employer lists more than one work persona: '+source['_ambiguousWorksite']
     elif source.get('_verifiedWorksiteLabel') and arrangement!='unknown':
         arrangement_evidence = 'Employer work persona: '+source['_verifiedWorksiteLabel']
+    if company=='openai':
+        if not ashby_workplace:
+            hybrid = re.search(r'\b(?:This role is based in [^.\n]+\.\s*)We use a hybrid work model of \d days in the office per week\b',description,re.I)
+            if hybrid:
+                arrangement,arrangement_evidence='hybrid',hybrid[0]
+        nyc_office = re.search(r'\bThis role is based in our (?:NYC|New York City) office\b',description,re.I)
+        if nyc_office and arrangement!='remote':
+            locations=[{'city':'New York City','state':'New York'}]
+            location_evidence=nyc_office[0]
+
+    field_work = ''
+    if company=='cvs-health':
+        visits = re.search(r'\bAs an in-home clinician, your primary workplace is the private residence of health plan members\.', description, re.I)
+        if visits and re.search(r'[-\u2013\u2014]\s*Spokane\s*$', title, re.I) and 'Washington' in {loc['state'] for loc in locations}:
+            field_work=visits[0]
+            arrangement,arrangement_evidence='on-site',field_work
+            locations=[{'city':'Spokane','state':'Washington'}]
+
     # Role-specific schedules outrank conflicting search metadata.
     if company=='centene':
         hybrid = re.search(r'^\s*Key Details:\s*(?:This is a hybrid RN Care Manager position|Hybrid role working)\b[^\n]*', description, re.I|re.M)
@@ -646,6 +664,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     elif arrangement=='remote' and remote_scope=='unknown':location_note='Remote · Eligible states not verified'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     else:location_note=listed_locations or 'Employer specifies eligible states: '+', '.join(eligible)
     if office_condition: location_note += ' · '+office_condition
+    if field_work: location_note += ' · '+field_work
     job = {
         'id':company+'-'+key, 'companyId':company, 'requisitionId':req, 'identifierType':identifier_type, 'title':title, 'url':url,
         'arrangement':arrangement, 'locations':locations,
@@ -662,7 +681,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         'sourceNote':'Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.'+(' Employer requisition reference: '+employer_identifier[:100]+'.' if company=='home-depot' and employer_identifier else '')+(' '+source['_homeDepotWorksite'] if company=='home-depot' and source.get('_homeDepotWorksite') else '')+(' Employer work setting: '+source['_salesforceRemoteType']+'. Location labels containing Remote do not override this setting.' if company=='salesforce' and source.get('_salesforceRemoteType') else '')+(' '+deadline_note if deadline_note else ''),
         'checkedAt':now.isoformat(), 'collectionMethod':source.get('_adapter') or 'official-jobposting-jsonld',
         'sourceHash':hashlib.sha256(json.dumps({'structured':source,'locations':locations,'arrangement':arrangement_evidence,'remoteScope':remote_scope,'travel':travel_evidence,'employmentType':employment,'deadline':deadline,'publishedPay':published_pay},sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
-        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'officeCondition':office_condition} if office_condition else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
+        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'officeCondition':office_condition} if office_condition else {}),**({'fieldWork':field_work} if field_work else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
     }
     return (job, source) if include_source else job
 

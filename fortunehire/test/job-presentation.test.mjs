@@ -11,7 +11,7 @@ test('location summaries prioritize the selected state without inventing remote 
  const job={arrangement:'hybrid',locations:[{city:'Seattle',state:'Washington'},{city:'Austin',state:'Texas'}]};
  assert.equal(locationSummary(job,'Texas'),'Austin, Texas + 1 more location');
  assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'unknown'}),'Remote - eligible states not specified');
- assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'states',eligibleStates:['Florida','Georgia','Texas']},'Texas'),'Remote in Texas, Florida + 1 more state');
+ assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'states',eligibleStates:['Florida','Georgia','Texas']},'Texas'),'Remote in Texas, Florida, Georgia');
  assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'nationwide'}),'Remote across the United States');
  assert.equal(locationSummary({...job,arrangement:'remote',remoteScope:'nationwide',evidence:{officeCondition:'In-person work required near the office.'}}),'U.S. remote with in-person conditions');
 });
