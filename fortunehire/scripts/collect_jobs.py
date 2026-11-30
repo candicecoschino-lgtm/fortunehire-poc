@@ -92,6 +92,8 @@ def job_url(url, host):
 
 
 def posting_key(url):
+    if urllib.parse.urlsplit(url).hostname == portals.SLALOM:
+        return portals.role_id(url, portals.SLALOM) or ""
     if urllib.parse.urlsplit(url).hostname in ats.HOSTS:
         return (ats.role(url) or ('', ''))[1]
     if urllib.parse.urlsplit(url).hostname=='www.metacareers.com':
@@ -293,7 +295,7 @@ def extract_published_pay(description, locations, company, nationwide=False):
             if not 0<low<=high: continue
             suffix = ' / hour' if period=='hour' else ' / year' if period=='year' else ''
             if re.search(r'/\s*(?:hr|hour|yr|year)\b|per\s+(?:hour|year)',match[0],re.I): suffix=''
-            anchors=list(re.finditer(r'\b(?:Summary pay range|(?:annual|hourly) pay for this role|(?:salary|pay)(?: range)? for (?:this|the) (?:role|position))\b',text[:match.start()],re.I))
+            anchors=list(re.finditer(r'\b(?:Salary Range|Summary pay range|(?:annual|hourly) pay for this role|(?:salary|pay)(?: range)? for (?:this|the) (?:role|position))\b',text[:match.start()],re.I))
             start=anchors[-1].start() if anchors else match.start()
             label = text[start:match.start()].strip()[-100:]
             records.append((low,high,period,(label+' '+match[0]+suffix).strip()))
@@ -526,23 +528,47 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         arrangement_evidence = 'Employer lists more than one work persona: '+source['_ambiguousWorksite']
     elif source.get('_verifiedWorksiteLabel') and arrangement!='unknown':
         arrangement_evidence = 'Employer work persona: '+source['_verifiedWorksiteLabel']
+    ramp_us_remote = source.get('_rampUsRemote') is True
+    if ramp_us_remote:
+        office_only = re.search(
+            r'\b(?:this|the) (?:role|position|job) (?:is|will be) (?:strictly |exclusively )?'
+            r'(hybrid|on[- ]?site)(?:[- ]only| only)\b|'
+            r'\b(?:this|the) (?:role|position|job) (?:does not offer remote work|cannot be performed remotely)\b',
+            description, re.I)
+        if office_only:
+            ramp_us_remote = False
+            arrangement = 'on-site' if office_only[1] and re.sub(r'[- ]', '', office_only[1].lower()) == 'onsite' else 'hybrid' if office_only[1] else arrangement
+            if arrangement == 'remote':
+                arrangement = 'unknown'
+            arrangement_evidence = office_only[0]
+        else:
+            arrangement, arrangement_evidence = 'remote', 'Ramp explicitly lists Remote (US).'
     if arrangement=='remote' and remote_location_states:
         eligible=sorted(set(eligible+remote_location_states))
     if company in ('microsoft','nvidia') and source.get('_pcsxWorksite') and arrangement!='unknown':arrangement_evidence='Employer role work setting: '+source['_pcsxWorksite']
     # A posted office address is not evidence of remote eligibility.
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
+    remote_restriction = ''
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom'):
+        from location_worksite import explicit_remote_states
+        allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
+        if allowed:
+            eligible = sorted(set(allowed).intersection(eligible)) if eligible else allowed
+        if excluded:
+            eligible = sorted(set(eligible).difference(excluded))
     # Generic internet/home-office requirements do not impose state residency.
-    residency_restricted=bool(re.search(r'\bwithin\s+\d+\s+miles\b',description,re.I))
+    residency_restricted=bool(remote_restriction) or bool(re.search(r'\bwithin\s+\d+\s+miles\b',description,re.I))
     state_words='|'.join(re.escape(s) for s in STATES.values())
     for line in description.splitlines():
         restriction=re.search(r'\b(?:must(?: not)?|required to|need to)\s+(?:currently\s+)?(?:live|reside|be located|be based)\b|\b(?:limited to|restricted to|excluding|except|not available in|not eligible in|may not be performed in)\b',line,re.I)
         named_state=re.search(r'\b(?:'+state_words+r')\b',line,re.I) or re.search(r'\b(?:'+'|'.join(STATES)+r')\b',line)
         if restriction and named_state: residency_restricted=True
     us_allowed=any(value in ('US','USA','UNITED STATES','UNITED STATES OF AMERICA') for value in country_requirements)
-    explicit_national=us_allowed and not host.endswith('.myworkdayjobs.com') or bool(national_remote and (not country_requirements or us_allowed))
+    explicit_national=ramp_us_remote or us_allowed and not host.endswith('.myworkdayjobs.com') or bool(national_remote and (not country_requirements or us_allowed))
     remote_scope='states' if eligible else 'nationwide' if arrangement=='remote' and explicit_national and not residency_restricted else 'unknown'
-    if not locations and not eligible and remote_scope!='nationwide': return None
+    verified_us_remote = arrangement=='remote' and (ramp_us_remote or source.get('_verifiedUsRemoteLocation') is True or us_allowed and bool(remote_restriction))
+    if not locations and not eligible and remote_scope!='nationwide' and not verified_us_remote: return None
     if host in PUBLIC_LISTING_FEEDS and not has_application(body, host, req):
         raise ValueError('Missing matching direct employer application')
     travel, travel_evidence = None, ''
@@ -567,7 +593,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     if base.get('currency') == 'USD' and period and all(isinstance(v,(float,int)) and not isinstance(v,bool) and v>0 for v in [low,high]) and high>=low and len({l['state'] for l in locations})==1:
         salary = {'min':low,'max':high,'period':period,'currency':'USD','scopeStates':[locations[0]['state']]}
         salary_evidence = 'JobPosting.baseSalary; single published state'
-    text_salary, published_pay = extract_published_pay(description,locations,company,nationwide=remote_scope=='nationwide')
+    text_salary, published_pay = extract_published_pay(description,locations,company,nationwide=remote_scope=='nationwide' and not ramp_us_remote)
     if salary is None and company=='ups' and len({loc['state'] for loc in locations})==1:
         opening=ups_opening_pay(body,req)
         if opening:
@@ -611,9 +637,12 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     if remote_scope=='nationwide':location_note='Remote within the U.S.'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     elif arrangement=='remote' and remote_scope=='unknown':location_note='Remote · Eligible states not verified'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     else:location_note=listed_locations or 'Employer specifies eligible states: '+', '.join(eligible)
+    if remote_restriction:
+        location_note += ' · ' + remote_restriction
     job = {
         'id':company+'-'+key, 'companyId':company, 'requisitionId':req, 'identifierType':identifier_type, 'title':title, 'url':url,
         'arrangement':arrangement, 'locations':locations,
+        **({'arrangements':['on-site','hybrid','remote']} if ramp_us_remote and locations else {}),
         **({'arrangementReviewRequired':True} if unresolved_worksite else {}),
         'remoteScope':remote_scope, 'eligibleStates':eligible,
         'locationNote':location_note,
@@ -627,7 +656,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         'sourceNote':'Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.'+(' Employer requisition reference: '+employer_identifier[:100]+'.' if company=='home-depot' and employer_identifier else '')+(' '+source['_homeDepotWorksite'] if company=='home-depot' and source.get('_homeDepotWorksite') else '')+(' Employer work setting: '+source['_salesforceRemoteType']+'. Location labels containing Remote do not override this setting.' if company=='salesforce' and source.get('_salesforceRemoteType') else '')+(' '+deadline_note if deadline_note else ''),
         'checkedAt':now.isoformat(), 'collectionMethod':source.get('_adapter') or 'official-jobposting-jsonld',
         'sourceHash':hashlib.sha256(json.dumps({'structured':source,'locations':locations,'arrangement':arrangement_evidence,'remoteScope':remote_scope,'travel':travel_evidence,'employmentType':employment,'deadline':deadline,'publishedPay':published_pay},sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
-        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
+        'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'remoteRestriction':remote_restriction} if remote_restriction else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
     }
     return (job, source) if include_source else job
 
@@ -707,8 +736,8 @@ class Client:
                 time.sleep(2*(attempt+1))
 
 
-def discover(client):
-    special=public_search(client,Client)
+def discover(client, client_factory=None):
+    special=public_search(client,client_factory or Client)
     if special is not None:
         if not special:raise SourceError('Public employer search contains no verified U.S. job URLs')
         return special
@@ -830,7 +859,9 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
             status, body = fetch(url)
             report['checked'] += 1
             if status in (404,410):
-                if old:
+                report['unavailable'] = report.get('unavailable', 0) + 1
+                if old and old['id'] in by_id:
+                    by_id[old['id']]['postingUnavailable'] = True
                     first = missing.get(old['id'])
                     if first and (now-datetime.fromisoformat(first)).total_seconds()>=21600:
                         closures.append(old['id'])
@@ -903,20 +934,24 @@ def atomic_json(path, value):
     temp.replace(path)
 
 
-def run(root=ROOT, now=None, max_new=20):
+def run(root=ROOT, now=None, max_new=20, companies=None):
     now = now or datetime.now(timezone.utc)
     path = root/'public/data/jobs.json'
     data = json.loads(path.read_text(encoding='utf-8'))
-    from build_resume_qualifications import matching_records, qualification_record
+    selected = tuple(dict.fromkeys(companies)) if companies else tuple(SOURCES)
+    scoped = companies is not None
     qualification_path = root/'public/data/resume-qualifications.json'
-    try:
-        existing_qualifications = json.loads(qualification_path.read_text(encoding='utf-8'))
-    except (FileNotFoundError, ValueError):
-        existing_qualifications = {}
-    qualified = (existing_qualifications.get('jobs', {})
-                 if isinstance(existing_qualifications, dict) and existing_qualifications.get('version') == 1 else {})
-    if not isinstance(qualified, dict):
-        qualified = {}
+    qualified = {}
+    if not scoped:
+        from build_resume_qualifications import matching_records, qualification_record
+        try:
+            existing_qualifications = json.loads(qualification_path.read_text(encoding='utf-8'))
+        except (FileNotFoundError, ValueError):
+            existing_qualifications = {}
+        if isinstance(existing_qualifications, dict) and existing_qualifications.get('version') == 1:
+            qualified = existing_qualifications.get('jobs', {})
+        if not isinstance(qualified, dict):
+            qualified = {}
     qualification_lock = Lock()
 
     def capture_qualification(job, source, body):
@@ -933,16 +968,23 @@ def run(root=ROOT, now=None, max_new=20):
     report = {'schemaVersion':1,'attemptedAt':now.isoformat(),'postingWindowDays':POSTING_MAX_AGE_DAYS,'coverage':'U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.','sources':{}}
     jobs = data['jobs']
     successes = 0
-    ashby_lock = Lock()
-    ashby_client = None
-    ashby_denied = None
+    shared_hosts = {ats.ASHBY, ats.GREENHOUSE, ats.GREENHOUSE_API}
+    shared_clients = {}
+    ats_locks = {host: Lock() for host in (ats.ASHBY, ats.GREENHOUSE)}
+    denied = {}
+
+    def source_client(host):
+        if host not in shared_hosts:
+            return Client(host)
+        if host not in shared_clients:
+            shared_clients[host] = Client(host)
+        return shared_clients[host]
 
     def failure(company, error):
         last_success = data.get('automation', {}).get('sources', {}).get(company, {}).get('lastSuccessfulAt')
         return company, None, None, {'errors': [{'error': str(error)[:300]}], 'lastSuccessfulAt': last_success}
 
     def collect(company):
-        nonlocal ashby_client
         host,sector=SOURCES[company]
         try:
             if company=='jpmorgan-chase':
@@ -950,24 +992,19 @@ def run(root=ROOT, now=None, max_new=20):
                 client=create(Client,SourceError,approved=REGISTRY['sources'].get(company,{}).get('approvedPublicJobPolicy') is True)
                 source_max_new=min(max_new,5);source_cap=20
             else:
-                if host==ats.ASHBY:
-                    if ashby_client is None:
-                        ashby_client = Client(host)
-                    client = ashby_client
-                else:
-                    client = Client(host)
+                client = source_client(host)
                 source_max_new = max_new
                 source_cap = ats.ACTIVE_CAP if host in ats.HOSTS else 100
             if host in ats.HOSTS:
                 client.ats_company = company
-            discovered = discover(client)
-            if company=='meta' or host==ats.ASHBY:
+            discovered = discover(client, source_client)
+            if company=='meta' or host==ats.ASHBY and company!='ramp':
                 from meta_public import discovery_order
                 client.discovery_dates=discovery_order(discovered,state.get(company,{}).get('discoveryFirstSeen',{}),now)
             refreshed, source_state, result = reconcile(company,data['jobs'],state.get(company,{}),discovered,
-                lambda url:public_fetch(client,url,Client),now,max_new=source_max_new,cap=source_cap,
-                discovery_dates=client.discovery_dates,capture_qualification=capture_qualification)
-            if company=='meta' or host==ats.ASHBY:source_state['discoveryFirstSeen']=client.discovery_dates
+                lambda url:public_fetch(client,url,source_client),now,max_new=source_max_new,cap=source_cap,
+                discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification)
+            if company=='meta' or host==ats.ASHBY and company!='ramp':source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings
             if not result['errors']:
@@ -978,19 +1015,21 @@ def run(root=ROOT, now=None, max_new=20):
         except Exception as error:
             return failure(company, error)
     def collect_with_host_pacing(company):
-        nonlocal ashby_denied
-        if SOURCES[company][0]!=ats.ASHBY:
+        host = SOURCES[company][0]
+        if host not in ats_locks:
             return collect(company)
-        with ashby_lock:
-            if ashby_denied:
-                return failure(company, 'Shared Ashby host blocked collection: '+ashby_denied)
+        with ats_locks[host]:
+            if host in denied:
+                return failure(company, f'Shared ATS host blocked collection: {denied[host]}')
             result = collect(company)
-            ashby_denied = next((row['error'] for row in result[3]['errors']
-                                 if re.search(r'\bHTTP (?:401|403|429)\b', row['error'])), None)
+            error = next((row['error'] for row in result[3]['errors']
+                          if re.search(r'\bHTTP (?:401|403|429)\b', row['error'])), None)
+            if error:
+                denied[host] = error
             return result
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for future in as_completed([pool.submit(collect_with_host_pacing,key) for key in SOURCES]):
+        for future in as_completed([pool.submit(collect_with_host_pacing,key) for key in selected]):
             company,refreshed,source_state,result=future.result()
             if refreshed is not None:
                 jobs=[j for j in jobs if j['companyId']!=company]+refreshed
@@ -1002,20 +1041,25 @@ def run(root=ROOT, now=None, max_new=20):
     from employment_type import apply_employment_policy
     prepared=[]
     for job in jobs:
+        if scoped and job['companyId'] not in selected:
+            prepared.append(job)
+            continue
         host=SOURCES.get(job['companyId'], ('', ''))[0]
         if host in EVIDENCE_ONLY_HOSTS:
             prepared.append(apply_location_policy(job, assume_on_site=False))
         else:
             prepared.append(apply_location_policy(apply_employment_policy(job)))
     data['jobs']=sorted(prepared,key=lambda j:j['id'])
-    data['automation']=report
+    data['automation'] = {**report, 'sources': {**data.get('automation', {}).get('sources', {}),
+                                               **report['sources']}} if scoped else report
     data['method']='Official employer career-page, sitemap, and public-search checks; bounded employer pilot.'
     if successes: data['updatedAt']=now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
     atomic_json(path,data)
     subprocess.run(['node',str(ROOT/'scripts/classify-jobs.mjs'),'--write','--root',str(root)],cwd=ROOT,check=True,capture_output=True,text=True)
-    atomic_json(qualification_path, {'version': 1, 'jobs': matching_records(data['jobs'], qualified)})
+    if not scoped:
+        atomic_json(qualification_path, {'version': 1, 'jobs': matching_records(data['jobs'], qualified)})
     atomic_json(state_path,state)
-    atomic_json(root/'public/data/collection-status.json',report)
+    atomic_json(root/'public/data/collection-status.json', data['automation'])
     print(json.dumps(report,indent=2))
     return not any(s.get('errors') for s in report['sources'].values())
 
@@ -1024,6 +1068,8 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--root',type=Path,default=ROOT)
     parser.add_argument('--max-new',type=int,default=20)
+    parser.add_argument('--company', action='append', choices=sorted(SOURCES),
+                        help='Refresh only the selected employer in a local preview; can be repeated.')
     args=parser.parse_args()
     if not 0<=args.max_new<=20: parser.error('--max-new must be between 0 and 20')
-    raise SystemExit(0 if run(args.root,max_new=args.max_new) else 1)
+    raise SystemExit(0 if run(args.root,max_new=args.max_new,companies=args.company) else 1)

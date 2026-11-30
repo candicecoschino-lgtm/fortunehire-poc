@@ -116,7 +116,7 @@ class PublicListingFeedTests(TestCase):
                 denied.assert_called_once_with(url)
                 gone = Mock(return_value=(404, ""))
                 kept, state, report = collector.reconcile(company, kept, state, {}, gone, NOW)
-                self.assertEqual(kept, [old])
+                self.assertEqual(kept, [{**old, "postingUnavailable": True}])
                 self.assertEqual(report["pendingClosureChecks"], 1)
                 closed, _, report = collector.reconcile(company, kept, state, {}, gone,
                                                         NOW + timedelta(hours=7))

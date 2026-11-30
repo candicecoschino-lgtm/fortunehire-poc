@@ -21,7 +21,7 @@ def use_listed_location(arrangement,locations,evidence=''):
 
 def apply_location_policy(job, *, assume_on_site=True):
     if job.get('arrangementReviewRequired'):return job
-    if job['arrangement']=='remote' and job.get('remoteScope')!='nationwide':
+    if job['arrangement']=='remote' and job.get('remoteScope')!='nationwide' and not job.get('evidence',{}).get('remoteRestriction'):
         states=sorted(set(job.get('eligibleStates',[]))|set(remote_location_states(job['locations'])))
         if states:
             return {**job,'remoteScope':'states','eligibleStates':states}
@@ -37,3 +37,23 @@ def apply_location_policy(job, *, assume_on_site=True):
 def apply_publication_policy(jobs):
     # Retained records also receive classification fixes, without renewing dates.
     return [apply_location_policy(job) for job in jobs]
+
+
+def explicit_remote_states(description, state_names):
+    """Read complete state lists from explicit remote hiring restrictions."""
+    names = {name.casefold(): name for name in state_names.values()}
+    patterns = (
+        (False, r"\b(?:(?:this|the) remote (?:role|position|job) is (?:only available|only open) in|"
+                r"(?:remote )?(?:applicants|candidates) must (?:live|reside|be based|be located) in)\s+"),
+        (True, r"\b(?:(?:this|the) (?:remote )?(?:role|position|job) (?:is not available|may not be performed) in|"
+               r"(?:remote )?(?:applicants|candidates) (?:may|must) not (?:live|reside|be based|be located) in)\s+"),
+    )
+    allowed, excluded, evidence = set(), set(), []
+    for is_exclusion, pattern in patterns:
+        for match in re.finditer(pattern + r"(?:one of the following states:\s*)?([^.!?\n]+)", description, re.I):
+            entries = re.split(r"\s*(?:[,;]|\band\b|\bor\b)\s*", match[1])
+            states = [state_names.get(part) or names.get(part.casefold()) for part in map(str.strip, entries) if part]
+            if states and all(states):
+                (excluded if is_exclusion else allowed).update(states)
+                evidence.append(match[0].strip())
+    return sorted(allowed), sorted(excluded), " ".join(dict.fromkeys(evidence))

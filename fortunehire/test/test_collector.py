@@ -128,6 +128,7 @@ class CollectorTests(unittest.TestCase):
         old=c.normalize_posting(body(),URL,'boeing',NOW)
         out,state,r=c.reconcile('boeing',[old],{}, {},lambda u:(404,''),NOW)
         self.assertEqual(out[0]['status'],'reviewed')
+        self.assertTrue(out[0]['postingUnavailable'])
         out,state,r=c.reconcile('boeing',out,state,{},lambda u:(410,''),NOW+timedelta(hours=7))
         self.assertEqual(out[0]['status'],'closed');self.assertEqual(r['closed'],1)
 
@@ -150,6 +151,7 @@ class CollectorTests(unittest.TestCase):
         out,state,r=c.reconcile('boeing',[old],{}, {},lambda u:(404,''),NOW)
         out,state,r=c.reconcile('boeing',out,state,{},lambda u:(200,body()),NOW+timedelta(hours=7))
         self.assertFalse(state['missing']);self.assertEqual(out[0]['status'],'reviewed')
+        self.assertNotIn('postingUnavailable', out[0])
 
     def test_access_denial_or_bad_html_does_not_refresh_or_delete(self):
         old=c.normalize_posting(body(),URL,'boeing',NOW)

@@ -1,7 +1,7 @@
 import {JOB_FUNCTIONS,JOB_FUNCTION_OPTIONS} from './job-functions.js';
 import {mountSavedSearches} from './saved-searches.js';
 import {ACTIVITY_KEY,readJobActivity,setJobActivity,activityFlags,activityView,trackedJobs} from './job-activity.js';
-import { JOB_KEYS, MULTI_FILTER_KEYS, US_STATES, ARRANGEMENTS, todayInNewYork, readJobFilters, serializeJobFilters, isSearchCurrent, searchPostingDate, filterJobs, paginateJobs, salaryText, validateJobs } from './jobs.js';
+import { JOB_KEYS, MULTI_FILTER_KEYS, US_STATES, ARRANGEMENTS, todayInNewYork, readJobFilters, serializeJobFilters, isSearchCurrent, searchPostingDate, matchesState, filterJobs, paginateJobs, salaryText, validateJobs } from './jobs.js';
 import {postedLabel,locationSummary,paySummary,todayPostingNote} from './job-presentation.js';
 import {installMultiFilterBehavior} from './multi-filter-behavior.js';
 const $=id=>document.getElementById(id);
@@ -16,7 +16,7 @@ const labelDate=value=>new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{
 function card(j,f){
   const selectedStates=Array.isArray(f.state)?f.state:f.state?[f.state]:[];
   const applicablePayStates=j.salary?.scopeStates||j.publishedPay?.scopeStates||[];
-  const selectedEligible=selectedStates.filter(state=>j.arrangement==='remote'?j.remoteScope==='nationwide'||j.eligibleStates.includes(state):j.locations.some(location=>location.state===state));
+  const selectedEligible=selectedStates.filter(state=>matchesState(j,state,f.arrangement));
   const cardState=selectedEligible.find(state=>!applicablePayStates.length||applicablePayStates.includes(state))||selectedEligible[0]||'';
   const article=e('article',undefined,'card job-card');
   article.dataset.jobId=j.id;
@@ -30,11 +30,14 @@ function card(j,f){
   const identity=e('div');const title=e('h3',undefined,'job-title');const titleLink=link(j.title,j.url);titleLink.setAttribute('aria-label',`${j.title} at ${j.companyName} (opens employer posting in a new tab)`);title.append(titleLink);
   const byline=e('div',undefined,'job-byline');const date=searchPostingDate(j);const posted=e('time',postedLabel(date,todayInNewYork()),'job-posted');posted.dateTime=date;posted.title=`Employer posting date: ${labelDate(date)}`;byline.append(e('span',j.companyName,'job-company'),e('span','\u00b7'),posted);identity.append(title,byline);top.append(mark,identity);
   const meta=e('div',undefined,'job-meta');const badges=e('div',undefined,'job-badges');
-  badges.append(e('span',j.arrangement==='remote'&&j.remoteScope==='states'?'Remote \u00b7 State restricted':j.arrangement==='unknown'?'Work arrangement not specified':ARRANGEMENTS[j.arrangement],`job-badge ${j.arrangement}`));
+  for(const arrangement of j.arrangements||[j.arrangement]){
+    const label=arrangement==='remote'&&j.remoteScope==='states'?'Remote · State restricted':arrangement==='unknown'?'Work arrangement not specified':ARRANGEMENTS[arrangement];
+    badges.append(e('span',label,`job-badge ${arrangement}`));
+  }
   if(j.employmentType!=='Not specified')badges.append(e('span',j.employmentType+(j.employmentTypeBasis==='assumed-full-time'?' (assumed)':''),'job-badge'));
   if(j.travelRequired===true)badges.append(e('span','Travel required','job-badge'));
   meta.append(e('p',locationSummary(j,f.state),'job-location'),badges);
-  if(j.organizerUnavailable)meta.append(e('p',j.status==='closed'?'This posting was marked closed.':'Outside the current job feed; availability is not verified.','job-availability'));
+  if(j.organizerUnavailable)meta.append(e('p',j.status==='closed'?'This posting was marked closed.':j.postingUnavailable?'The employer posting is currently unavailable.':'Outside the current job feed; availability is not verified.','job-availability'));
   const details=e('details',undefined,'job-details');const summary=e('summary','Job details & sources');const body=e('div',undefined,'job-detail-body');
   const fn={primaryFunction:j.primaryJobFunction,basis:j.jobFunctionBasis,confidence:j.jobFunctionConfidence,evidence:j.jobFunctionEvidence||[],reviewRequired:j.jobFunctionReviewRequired};
   const fnSource=`Primary job function (${fn.basis} · ${fn.confidence} confidence${fn.reviewRequired?'; review suggested':''})`;
@@ -175,7 +178,7 @@ async function load(){
     const [data,employers,logoData]=await Promise.all([...responses.map(r=>r.json()),fetch(new URL('./data/company-logos.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null)]);companyDirectory=employers.companies;jobs=validateJobs(data,companyDirectory);collection=data.automation||null;logos=logoData?.schemaVersion===1?logoData.logos||{}:{};
     setMultiOptions('state',US_STATES.map(s=>[s,s]));
     setMultiOptions('arrangement',[['on-site','On-site'],['hybrid','Hybrid'],['remote','Remote'],['remote-state','State-restricted remote'],['unknown','Not specified']]);
-    const companies=[...new Map(jobs.map(j=>[j.companyId,j.companyName]))].sort((a,b)=>a[1].localeCompare(b[1]));setCompanyOptions(companies);
+    const companies=companyDirectory.map(({id,name})=>[id,name]).sort((a,b)=>a[1].localeCompare(b[1]));setCompanyOptions(companies);
     setOptions('industry',[...new Set(jobs.map(j=>j.industry))].sort().map(s=>[s,s]));
     setMultiOptions('function',JOB_FUNCTION_OPTIONS);
     restore();ready=true;render();savedSearches.refresh();
