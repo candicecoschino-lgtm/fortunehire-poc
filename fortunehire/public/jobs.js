@@ -38,20 +38,20 @@ export function serializeJobFilters(f) {
 export function isCurrent(job, today = todayInNewYork()) {
   const age=(Date.parse(today+'T12:00:00Z')-Date.parse(job.reviewedAt+'T12:00:00Z'))/86400000;
   const postingAge=job.postedAt?(Date.parse(today+'T12:00:00Z')-Date.parse(job.postedAt+'T12:00:00Z'))/86400000:NaN;
-  return job.status==='reviewed' && age>=0 && age<=7 && postingAge>=0 && postingAge<=14 && (!job.closesAt || job.closesAt>=today);
+  return job.status==='reviewed' && job.postingUnavailable!==true && age>=0 && age<=7 && postingAge>=0 && postingAge<=14 && (!job.closesAt || job.closesAt>=today);
 }
-export function matchesState(job,state) {
+export function matchesState(job,state,arrangements=[]) {
   const states=Array.isArray(state)?state:state?[state]:[];
-  if(!states.length) return true;
   const valid=states.filter(value=>US_STATES.includes(value));
-  if(!valid.length)return false;
-  if(job.arrangement==='remote') return job.remoteScope==='nationwide' || valid.some(value=>job.eligibleStates.includes(value));
-  return job.locations.some(location=>valid.includes(location.state));
-}
-function matchesArrangement(job,arrangements){
-  const values=Array.isArray(arrangements)?arrangements:arrangements?[arrangements]:[];
-  if(!values.length)return true;
-  return values.some(value=>value==='remote-state'?job.arrangement==='remote'&&job.remoteScope==='states':job.arrangement===value);
+  const selected=Array.isArray(arrangements)?arrangements:arrangements?[arrangements]:[];
+  const options=job.arrangements||[job.arrangement];
+  return options.some(option=>{
+    const remote=option==='remote';
+    if(selected.length&&!selected.includes(option)&&!(remote&&job.remoteScope==='states'&&selected.includes('remote-state')))return false;
+    if(!states.length)return true;
+    if(remote)return valid.length>0&&(job.remoteScope==='nationwide'||valid.some(value=>job.eligibleStates.includes(value)));
+    return job.locations.some(location=>valid.includes(location.state));
+  });
 }
 function matchesCategory(value,selected){
   const values=Array.isArray(selected)?selected:selected?[selected]:[];
@@ -77,7 +77,7 @@ export function hasPostedPay(job,state=''){
  return matchesStateScope(scope,state);
 }
 export function filterJobs(jobs,f,today = todayInNewYork(),includeUnavailable=false) {
-  return jobs.filter(j=>(includeUnavailable||!j.organizerUnavailable&&isSearchCurrent(j,today)) && matchesPosted(j,f.posted,today) && (!f.payPosted||hasPostedPay(j,f.state)) && (!normalize(f.q)||normalize(j.title+' '+j.companyName).includes(normalize(f.q))) && matchesState(j,f.state) && matchesArrangement(j,f.arrangement) && matchesCategory(j.companyId,f.company) && !(Array.isArray(f.companyExclude)?f.companyExclude:f.companyExclude?[f.companyExclude]:[]).includes(j.companyId) && (!f.industry||j.industry===f.industry) && matchesCategory(j.primaryJobFunction,f.function) && (!f.type||j.employmentType===f.type) && (f.travel!=='exclude'||j.travelRequired!==true) && (!f.pay || matchesPay(j,f.pay,f.state))).sort((a,b)=>f.sort==='title'?a.title.localeCompare(b.title):f.sort==='company'?a.companyName.localeCompare(b.companyName)||a.title.localeCompare(b.title):(searchPostingDate(b)||'').localeCompare(searchPostingDate(a)||'')||a.title.localeCompare(b.title));
+  return jobs.filter(j=>(includeUnavailable||!j.organizerUnavailable&&isSearchCurrent(j,today)) && matchesPosted(j,f.posted,today) && (!f.payPosted||hasPostedPay(j,f.state)) && (!normalize(f.q)||normalize(j.title+' '+j.companyName).includes(normalize(f.q))) && matchesState(j,f.state,f.arrangement) && matchesCategory(j.companyId,f.company) && !(Array.isArray(f.companyExclude)?f.companyExclude:f.companyExclude?[f.companyExclude]:[]).includes(j.companyId) && (!f.industry||j.industry===f.industry) && matchesCategory(j.primaryJobFunction,f.function) && (!f.type||j.employmentType===f.type) && (f.travel!=='exclude'||j.travelRequired!==true) && (!f.pay || matchesPay(j,f.pay,f.state))).sort((a,b)=>f.sort==='title'?a.title.localeCompare(b.title):f.sort==='company'?a.companyName.localeCompare(b.companyName)||a.title.localeCompare(b.title):(searchPostingDate(b)||'').localeCompare(searchPostingDate(a)||'')||a.title.localeCompare(b.title));
 }
 export function matchesPay(job,value,state='') {
   const match=/^(year|hour):(\d+)$/.exec(value);
@@ -101,13 +101,14 @@ export function validateJobs(data,companies) {
     const c=employers.get(j.companyId);if(!c)throw Error('Unknown employer');
     for(const v of [j.title,j.requisitionId,j.locationNote,j.sourceNote,j.sector])if(typeof v!=='string'||!v.trim())throw Error('Missing job field');
     if(!Object.hasOwn(ARRANGEMENTS,j.arrangement)||!['Full-time','Part-time','Contract','Temporary','Internship','Not specified'].includes(j.employmentType)||![true,false,null].includes(j.travelRequired))throw Error('Invalid job category');
+    if(j.arrangements!==undefined&&(!Array.isArray(j.arrangements)||j.arrangements.length<2||new Set(j.arrangements).size!==j.arrangements.length||!j.arrangements.includes(j.arrangement)||j.arrangements.some(value=>value==='unknown'||!Object.hasOwn(ARRANGEMENTS,value))))throw Error('Invalid work arrangements');
     if(j.arrangementBasis!==undefined&&(j.arrangementBasis!=='listed-location'||j.arrangement!=='on-site'||typeof j.arrangementNote!=='string'||!j.arrangementNote.trim()))throw Error('Invalid location-based work arrangement');
     if(j.employmentTypeBasis!==undefined&&(j.employmentTypeBasis!=='assumed-full-time'||j.employmentType!=='Full-time'||typeof j.employmentTypeNote!=='string'||!j.employmentTypeNote.trim()))throw Error('Invalid assumed employment type');
     if(!['nationwide','states','unknown'].includes(j.remoteScope)||!Array.isArray(j.eligibleStates)||!Array.isArray(j.locations))throw Error('Invalid eligibility');
     for(const s of j.eligibleStates)if(!US_STATES.includes(s))throw Error('Invalid eligible state');
     for(const loc of j.locations)if(!loc.city||!US_STATES.includes(loc.state))throw Error('Invalid job location');
-    if(j.arrangement!=='remote'&&j.remoteScope!=='unknown')throw Error('Remote eligibility on office job');
-    if(j.arrangement!=='remote'&&!j.locations.length)throw Error('Missing office location');
+    if(!(j.arrangements||[j.arrangement]).includes('remote')&&j.remoteScope!=='unknown')throw Error('Remote eligibility on office job');
+    if((j.arrangements||[j.arrangement]).some(value=>value!=='remote')&&!j.locations.length)throw Error('Missing office location');
     if(j.remoteScope==='states'&&!j.eligibleStates.length)throw Error('Empty remote eligibility');
     if(j.remoteScope!=='states'&&j.eligibleStates.length)throw Error('Conflicting eligibility');
     if(!validDate(j.reviewedAt)||(j.postedAt!==null&&!validDate(j.postedAt))||(j.closesAt!==null&&!validDate(j.closesAt)))throw Error('Invalid job dates');
@@ -125,7 +126,8 @@ export function validateJobs(data,companies) {
     const ats=atsHost&&url.host===officialHost&&[canonicalRolePath,canonicalRolePath+'/'].includes(url.pathname)&&!url.search&&!url.hash&&board?.toLowerCase()===expectedBoard?.toLowerCase()&&
       (officialHost==='job-boards.greenhouse.io'?rolePath.length===2&&rolePath[0]==='jobs'&&/^[0-9]+$/.test(rolePath[1]):
         rolePath.length===1&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(rolePath[0]));
-    if(url.protocol!=='https:'||url.username||url.password||url.hostname!==officialHost||(atsHost&&!ats)||(url.hostname==='www.metacareers.com'&&!meta)||(!ats&&!taleo&&!apple&&!meta&&!/\/jobs?\/[^/]+|\/search\/jobdetails\/[^/]+\/[0-9a-f-]{36}\/?$|\/en-us\/job-detail\/[^/]+/i.test(url.pathname)))throw Error('Invalid official job URL');
+    const slalom=url.hostname==='jobs.slalom.com'&&/^\/en_US\/careersmarketplace\/JobDetail\/[^/]+\/[0-9]+$/.test(url.pathname)&&!url.search&&!url.hash;
+    if(url.protocol!=='https:'||url.username||url.password||url.hostname!==officialHost||(atsHost&&!ats)||(url.hostname==='www.metacareers.com'&&!meta)||(url.hostname==='jobs.slalom.com'&&!slalom)||(!ats&&!taleo&&!apple&&!meta&&!slalom&&!/\/jobs?\/[^/]+|\/search\/jobdetails\/[^/]+\/[0-9a-f-]{36}\/?$|\/en-us\/job-detail\/[^/]+/i.test(url.pathname)))throw Error('Invalid official job URL');
     if(j.functionContext!==undefined&&!validFunctionContext(j.functionContext))throw Error('Invalid job function evidence');
     if(data.schemaVersion===2&&(!isValidJobFunction(j.primaryJobFunction)||!['responsibilities','required skills','job title','employer category','insufficient evidence'].includes(j.jobFunctionBasis)||!['high','medium','low'].includes(j.jobFunctionConfidence)||typeof j.jobFunctionReviewRequired!=='boolean'||!Array.isArray(j.jobFunctionEvidence)||j.jobFunctionEvidence.length>4||j.jobFunctionEvidence.some(text=>typeof text!=='string'||text.length>500)))throw Error('Invalid primary job function');
     if(!['reviewed','closed','needs-review'].includes(j.status))throw Error('Invalid review status');

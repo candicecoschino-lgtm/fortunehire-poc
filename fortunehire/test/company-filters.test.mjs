@@ -21,3 +21,23 @@ test('company filters combine with state, arrangement and functions',()=>{
 test('include and exclude round-trip in shareable saved search URLs',()=>{
  const f=readJobFilters('?company=centene&company=cvs-health&companyExclude=humana');assert.deepEqual(readJobFilters('?'+serializeJobFilters(f)).company,f.company);assert.deepEqual(readJobFilters('?'+serializeJobFilters(f)).companyExclude,f.companyExclude);
 });
+
+test('a recently checked posting with an exact missing response stays out of active search',()=>{
+ const j={...make('cresta','remote','Michigan'),postingUnavailable:true};
+ assert.deepEqual(filterJobs([j],readJobFilters('?company=cresta&state=Michigan&arrangement=remote'),today),[]);
+});
+
+test('one Ramp posting matches each arrangement only in its eligible locations',()=>{
+ const job={...make('ramp','remote'),arrangements:['on-site','hybrid','remote'],
+  locations:[{state:'New York'},{state:'California'}],remoteScope:'nationwide',eligibleStates:[]};
+ const search=query=>filterJobs([job],readJobFilters('?company=ramp&'+query),today);
+ assert.equal(search('state=Michigan&arrangement=remote').length,1);
+ assert.equal(search('state=Michigan&arrangement=hybrid&arrangement=on-site').length,0);
+ assert.equal(search('state=California&arrangement=hybrid').length,1);
+ assert.equal(search('state=New+York&arrangement=on-site').length,1);
+ assert.equal(search('state=New+York&arrangement=on-site&arrangement=remote').length,1);
+ assert.equal(search('state=Michigan&arrangement=remote-state').length,0);
+ Object.assign(job,{remoteScope:'states',eligibleStates:['Ohio']});
+ assert.equal(search('state=Ohio&arrangement=remote-state').length,1);
+ assert.equal(search('state=Michigan&arrangement=remote').length,0);
+});

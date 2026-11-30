@@ -1,4 +1,4 @@
-"""Bounded public collection for the GE Vernova and ServiceNow career portals."""
+"""Bounded public collection for reviewed employer career portals."""
 
 from datetime import date, datetime
 import html
@@ -12,7 +12,9 @@ from employer_adapters import Document, text
 
 GE = "careers.gevernova.com"
 SERVICENOW = "careers.servicenow.com"
-HOSTS = {GE, SERVICENOW}
+SLALOM = "jobs.slalom.com"
+SLALOM_PORTAL = "/en_US/careersmarketplace"
+HOSTS = {GE, SERVICENOW, SLALOM}
 GE_SEARCH = "/jobs?" + urlencode({"filter[country][0]": "United States of America"})
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 PERSONAS = {
@@ -21,14 +23,18 @@ PERSONAS = {
     "Required in Office": "ON_SITE",
     "Flexible or Remote": None,
 }
-EMPLOYERS = {GE: "GE Vernova", SERVICENOW: "ServiceNow"}
+EMPLOYERS = {GE: "GE Vernova", SERVICENOW: "ServiceNow", SLALOM: "Slalom"}
 
 
 def role_id(url, host):
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc != host or parsed.query or parsed.fragment:
         return None
-    pattern = r"/[^/]+/job/(R[0-9]+)/?" if host == GE else r"/jobs/([0-9]+)/[^/]+/?"
+    pattern = {
+        GE: r"/[^/]+/job/(R[0-9]+)/?",
+        SERVICENOW: r"/jobs/([0-9]+)/[^/]+/?",
+        SLALOM: SLALOM_PORTAL + r"/JobDetail/[^/]+/([0-9]+)/?",
+    }[host]
     match = re.fullmatch(pattern, parsed.path)
     return match[1] if match else None
 
@@ -52,15 +58,16 @@ def discover(client):
                     encoded = quote(parts.path, safe="/%:@!$&'()*+,;=-._~")
                     found.setdefault(req, urlunsplit((parts.scheme, parts.netloc, encoded, "", "")))
     else:
-        status, body = client.get("https://" + SERVICENOW + "/sitemap.xml")
+        sitemap_path = SLALOM_PORTAL + "/sitemap.xml" if client.host == SLALOM else "/sitemap.xml"
+        status, body = client.get("https://" + client.host + sitemap_path)
         if status != 200:
-            raise ValueError("ServiceNow role sitemap unavailable")
+            raise ValueError("Employer role sitemap unavailable")
         sitemap = ElementTree.fromstring(body)
         if sitemap.tag != SITEMAP_NS + "urlset":
-            raise ValueError("Unexpected ServiceNow role sitemap format")
+            raise ValueError("Unexpected employer role sitemap format")
         for entry in sitemap.findall(SITEMAP_NS + "url"):
             url = entry.findtext(SITEMAP_NS + "loc") or ""
-            req = role_id(url, SERVICENOW)
+            req = role_id(url, client.host)
             if req:
                 found[req] = url
                 dates[req] = entry.findtext(SITEMAP_NS + "lastmod") or ""
@@ -73,6 +80,11 @@ def discover(client):
 
 
 def role_schema(doc, host, req):
+    if host == SLALOM:
+        canonical = next((node["attrs"].get("href") for node in doc.nodes
+                          if node["tag"] == "link" and node["attrs"].get("rel") == "canonical"), "")
+        title = doc.find("h1")
+        page_title = doc.find("title")
     matches = []
     for node in doc.nodes:
         if node["tag"] == "script" and node["attrs"].get("type") == "application/ld+json":
@@ -80,9 +92,17 @@ def role_schema(doc, host, req):
                 source = json.loads("".join(p for p in node["children"] if isinstance(p, str)))
             except ValueError:
                 continue
-            if (isinstance(source, dict) and source.get("@type") == "JobPosting"
-                    and role_id(source.get("url", ""), host) == req
-                    and (source.get("hiringOrganization") or {}).get("name") == EMPLOYERS[host]):
+            if not isinstance(source, dict) or source.get("@type") != "JobPosting":
+                continue
+            if host == SLALOM:
+                title_text = " ".join(text(title).split()) if title else ""
+                if (role_id(canonical or "", host) == req and title_text
+                        and title_text == " ".join(str(source.get("title") or "").split())
+                        and page_title and text(page_title).strip().endswith(f" - {req} - Slalom")):
+                    source.update(url=canonical, identifier={"value": req}, _identifierType="posting-id")
+                    matches.append(source)
+            elif (role_id(source.get("url", ""), host) == req
+                  and (source.get("hiringOrganization") or {}).get("name") == EMPLOYERS[host]):
                 matches.append(source)
     if len(matches) != 1:
         raise ValueError("Missing unique matching employer JobPosting")
@@ -99,6 +119,10 @@ def application_verified(doc, host, req):
         if host == GE:
             if (target.netloc == "gevernova.wd5.myworkdayjobs.com"
                     and re.fullmatch(rf"/(?:en-US/)?Vernova_ExternalSite/job/(?:[^/]+/)*[^/]+_{req}(?:-[0-9]+)?/apply/?", target.path)):
+                return True
+        elif host == SLALOM:
+            if (target.netloc == SLALOM and target.path == SLALOM_PORTAL + "/Login"
+                    and target.query == "jobId=" + req and not target.fragment and text(node).strip() == "Apply"):
                 return True
         elif (target.netloc == "jobs.smartrecruiters.com"
               and re.fullmatch(rf"/ServiceNow/{req}-[^/]+/?", target.path)):
@@ -178,6 +202,18 @@ def servicenow_fields(source, doc):
         source["occupationalCategory"] = source["industry"]
 
 
+def slalom_fields(source):
+    date.fromisoformat(source.get("datePosted", ""))
+    locations = source.get("jobLocation") or []
+    for location in locations if isinstance(locations, list) else [locations]:
+        address = location.get("address") or {}
+        if address.get("addressCountry") == "United States":
+            region = address.get("addressRegion") or ""
+            match = re.fullmatch(r".+, ([A-Z]{2})", region)
+            if match:
+                address["addressRegion"] = match[1]
+
+
 def enrich(body, url, host):
     req = role_id(url, host)
     if not req:
@@ -188,6 +224,8 @@ def enrich(body, url, host):
         raise ValueError("Missing matching official application link")
     if host == GE:
         ge_fields(source, doc, req)
+    elif host == SLALOM:
+        slalom_fields(source)
     else:
         servicenow_fields(source, doc)
     source["_adapter"] = "verified-employer-portal"

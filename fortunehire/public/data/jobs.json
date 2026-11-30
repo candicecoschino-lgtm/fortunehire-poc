@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "method": "Official employer career-page, sitemap, and public-search checks; bounded employer pilot.",
   "jobs": [
     {
@@ -104215,6 +104215,65 @@
       "jobFunctionReviewRequired": false,
       "jobFunctionEvidence": [
         "Performs set up and closing duties for the department, such as returning products, collecting paperwork, stocking registers, and cleaning area."
+      ]
+    },
+    {
+      "id": "cresta-product-us-jl-datascientist-l4",
+      "companyId": "cresta",
+      "requisitionId": "Product-US-JL-DATASCIENTIST-L4",
+      "identifierType": "requisition",
+      "title": "Applied Data Scientist",
+      "url": "https://job-boards.greenhouse.io/cresta/jobs/5486727008",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Remote · Eligible states not verified",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": {
+        "text": "Salary Range: $155,000–$185,000",
+        "scopeStates": [],
+        "note": "Employer-published range for listed locations; pay may vary by level or location. Pay period is not specified for every range."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You’ll partner directly with Product Managers, Machine Learning Engineers, other Data Scientists, and a set of strategic design-partner customers to solve their biggest challenges.",
+          "Plan and run short, focused design-partner engagements (days to weeks) where you ship early versions, collect structured feedback, and iterate quickly",
+          "Partner with domain experts to curate high-quality eval guidelines and datasets for domains such as CSAT prediction and outcome prediction (across both human<>human and human<>AI interactions)",
+          "Write clear specs and experiment reports that make tradeoffs and assumptions explicit",
+          "Track record of building evaluation suites that go beyond single scalar metrics to capture reliability, safety, and qualitative user experience"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Employer-published range for listed locations; pay may vary by level or location. Pay period is not specified for every range.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-18",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T19:53:39.733344+00:00",
+      "collectionMethod": "greenhouse-public-first-published",
+      "sourceHash": "bf6ee359207ea1ba494a7c94f17381a72e956304bbb50453b102c7d5ad6da20f",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "data",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Applied Data Scientist"
       ]
     },
     {
@@ -259678,6 +259737,1411 @@
       ]
     },
     {
+      "id": "ramp-220e674a-fc70-439f-bacf-687553ca59c9",
+      "companyId": "ramp",
+      "requisitionId": "220e674a-fc70-439f-bacf-687553ca59c9",
+      "identifierType": "posting-id",
+      "title": "Solutions Consultant, Commercial",
+      "url": "https://jobs.ashbyhq.com/ramp/220e674a-fc70-439f-bacf-687553ca59c9",
+      "arrangement": "remote",
+      "locations": [
+        {
+          "city": "San Francisco",
+          "state": "California"
+        },
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "Miami",
+          "state": "Florida"
+        }
+      ],
+      "arrangements": [
+        "on-site",
+        "hybrid",
+        "remote"
+      ],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California; New York, New York; Miami, Florida",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": {
+        "text": "pay range for this role is $128,000 - $176,000 | pay range for this role is $115,000-$159,000",
+        "scopeStates": [
+          "California",
+          "Florida",
+          "New York"
+        ],
+        "note": "Employer-published range for listed locations; pay may vary by level or location. Pay period is not specified for every range."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Collaborate with Ramp Account Executives to showcase technical accounting features and benefits through customized product demos, workflow illustrations, and promoting Ramp’s value proposition",
+          "Develop tailored product solutions based on a deep understanding of integration and configuration options, ensuring effective alignment with customer needs",
+          "Partner with Sales, Product and Partners to advocate for integration development in-line with customer needs",
+          "Support Sales and Post-Sales teams in executing advanced technical and accounting implementations for Ramp",
+          "Evaluate customer requirements for new opportunities, determining Ramp's suitability through use-case analysis, ROI assessments, and technical evaluations during customer discovery"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Employer-published range for listed locations; pay may vary by level or location. Pay period is not specified for every range.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-25",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "13570b53fd82c7a7a6c62d2fd9b984e2574d0988d9ce813b3624dccb7762a61d",
+      "evidence": {
+        "arrangement": "Ramp explicitly lists Remote (US).",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Solutions Consultant, Commercial"
+      ]
+    },
+    {
+      "id": "ramp-3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "companyId": "ramp",
+      "requisitionId": "3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "identifierType": "posting-id",
+      "title": "Software Engineer, Backend, AI Ventures",
+      "url": "https://jobs.ashbyhq.com/ramp/3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 204000,
+        "max": 330000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "New York"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Build the APIs, data models, integrations, and workflows that bring new AI products to life",
+          "Partner with product, design, and go-to-market teams to connect technical decisions to customer value, adoption, and Ramp’s growth"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Engineering"
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-17",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "8a71bcb2cbe86fc29721f9b75bb67cea87a9e26f1d4321e9ebea432be03e8d1b",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "software",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Software Engineer, Backend, AI Ventures",
+        "Build the APIs, data models, integrations, and workflows that bring new AI products to life"
+      ]
+    },
+    {
+      "id": "ramp-42fcee41-692f-4d0a-b04d-d7368357332a",
+      "companyId": "ramp",
+      "requisitionId": "42fcee41-692f-4d0a-b04d-d7368357332a",
+      "identifierType": "posting-id",
+      "title": "Senior Account-Based Marketing Manager",
+      "url": "https://jobs.ashbyhq.com/ramp/42fcee41-692f-4d0a-b04d-d7368357332a",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You'll partner with Mid-Market AEs to help win our highest-value opportunities by reaching executive buyers, overcoming specific deal obstacles and differentiating Ramp, while building scalable, signal-led patch programs that give SDRs and AEs relevant reasons to engage the right buyers and turn priority accounts into meetings and qualified sales-qualified leads (SQLs).",
+          "Partner with Mid-Market AEs on high-value, in-flight opportunities, using tailored outreach and coordinated engagement to reach executive buyers, overcome specific deal obstacles and introduce the Ramp solutions that best fit each buyer's needs, rather than one-size-fits-all product entry",
+          "Build and run scalable, signal-led patch programs that give SDRs and AEs relevant reasons to engage the right buyers and convert priority accounts into meetings and qualified SQLs"
+        ],
+        "requiredSkills": [
+          "4+ years of Account-based marketing experience supporting Mid-Market new business sales",
+          "Experience building repeatable patch (account-level) programs with sales teams",
+          "A track record of moving named accounts forward.",
+          "You can point to specific deals your campaigns helped open or advance and explain how",
+          "A builder’s mindset.",
+          "You’ve built an ABM program or taken another experimental channel from zero to one",
+          "from designing the first test to deciding what to scale",
+          "A close partnership with Sales.",
+          "You’ve joined deal reviews",
+          "contributed to account plans",
+          "and advocated for your ideas with AEs",
+          "Sales leaders",
+          "and your own team",
+          "Hands-on experience with Salesforce",
+          "intent data tools like 6sense or Demandbase",
+          "gifting platforms"
+        ],
+        "preferredSkills": [],
+        "category": "Marketing"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "0bdd08cb82c1fc2635c057a1d61830d6a378c0493b8dd64646a3c106ecd82c73",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "marketing",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Senior Account-Based Marketing Manager"
+      ]
+    },
+    {
+      "id": "ramp-4f76ae92-2fe6-41ed-bc4e-0efae2733b57",
+      "companyId": "ramp",
+      "requisitionId": "4f76ae92-2fe6-41ed-bc4e-0efae2733b57",
+      "identifierType": "posting-id",
+      "title": "Account Executive, Stack",
+      "url": "https://jobs.ashbyhq.com/ramp/4f76ae92-2fe6-41ed-bc4e-0efae2733b57",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [
+          "Exposure to accounting workflows (for example from Basis",
+          "or similar reporting",
+          "or close tools).",
+          "Comfort with a high-ownership",
+          "high-velocity motion in an early product.",
+          "Proven high agency: you build your own pipeline and process without waiting for a playbook.",
+          "Ability to discuss close",
+          "reconciliation",
+          "and reporting workflows credibly with Controllers and CFOs.",
+          "practical use of AI in your own work.",
+          "Nice to have",
+          "CPA",
+          "or an accounting or finance background",
+          "even earlier in your career.",
+          "An accounting-to-sales transition",
+          "or relationship-manager experience with sales"
+        ],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "c10702a4cf3cf14716b6c7c6a93a8e363c67172a12a2c378325a05c579e1afe6",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "sales",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Account Executive, Stack"
+      ]
+    },
+    {
+      "id": "ramp-8efd3a0a-fc66-46e2-9415-bffba10e2919",
+      "companyId": "ramp",
+      "requisitionId": "8efd3a0a-fc66-46e2-9415-bffba10e2919",
+      "identifierType": "posting-id",
+      "title": "AI Solutions Engineer",
+      "url": "https://jobs.ashbyhq.com/ramp/8efd3a0a-fc66-46e2-9415-bffba10e2919",
+      "arrangement": "remote",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        },
+        {
+          "city": "Boston",
+          "state": "Massachusetts"
+        },
+        {
+          "city": "Chicago",
+          "state": "Illinois"
+        },
+        {
+          "city": "Denver",
+          "state": "Colorado"
+        },
+        {
+          "city": "Miami",
+          "state": "Florida"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Remote · Eligible states not verified · Employer-listed locations: New York, New York; San Francisco, California; Boston, Massachusetts; Chicago, Illinois; Denver, Colorado; Miami, Florida",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You’ll sell a growing portfolio spanning AI-powered applications and agents for finance teams, as well as infrastructure that helps companies deploy and manage AI with greater control, security, and cost efficiency.",
+          "You’ll lead discovery, shape deal strategy, build executive-level business cases, deliver tailored demonstrations, navigate technical and commercial objections, and create urgency around a clear path to purchase.",
+          "Lead discovery with business and technical buyers to understand their goals, workflows, challenges, decision criteria, existing systems, and AI strategy.",
+          "Build ROI and total cost of ownership analyses that quantify the value of Ramp’s AI products and create executive-level justification for investment.",
+          "Deliver tailored demonstrations, technical workshops, and proofs of concept with clear success criteria that establish value and build confidence in a purchase decision.",
+          "Build relationships with champions and decision-makers across Engineering, IT, Security, Finance, Operations, Procurement, and executive leadership.",
+          "Lead customers through implementation after purchase, including deployment planning, stakeholder alignment, workflow design, technical coordination, enablement, and adoption.",
+          "Partner with Account Executives and collaborate with Product, Engineering, Security, Marketing, and post-sales teams to remove deployment blockers and deliver a strong customer experience from evaluation through production."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-23",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "cb2d08e941f5183cbd616f50497965d25c13ad87f85974092e87d45559779767",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "engineering",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "AI Solutions Engineer"
+      ]
+    },
+    {
+      "id": "ramp-96fb14e0-c44f-409d-aeb4-b2e864bfa36f",
+      "companyId": "ramp",
+      "requisitionId": "96fb14e0-c44f-409d-aeb4-b2e864bfa36f",
+      "identifierType": "posting-id",
+      "title": "IT Site Specialist",
+      "url": "https://jobs.ashbyhq.com/ramp/96fb14e0-c44f-409d-aeb4-b2e864bfa36f",
+      "arrangement": "on-site",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York",
+      "employmentType": "Contract",
+      "salary": {
+        "min": 107200,
+        "max": 147400,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "New York"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Provide in-person support at our NYHQ 5 days/week and remote support for our offices.",
+          "Manage your IT ticket queue: triage incoming requests, set priorities, and keep response time fast without letting things fall through the cracks, while proactively seek ways to eliminate repeat requests through automation and process improvements",
+          "Support office technology, including printers, conference room AV, and company all hands events"
+        ],
+        "requiredSkills": [
+          "Minimum 3 years of hands-on IT support experience",
+          "ideally in a fast-paced or high-growth environment",
+          "Strong knowledge in our core tech stack including Okta",
+          "Google Workspace",
+          "and various modern SaaS tools",
+          "Experience with desk side support",
+          "ticket resolution",
+          "and knowing when to escalate to an engineering team",
+          "Some hands-on exposure to IT automation or workflow tools",
+          "and an eagerness to build more",
+          "Practical AV and conference room experience",
+          "including large event support",
+          "Demonstrated AI fluency: you use AI regularly in your work",
+          "have a clear point of view on where it helps and where it doesn’t",
+          "and are continuously raising your own bar",
+          "Strong written and verbal communication skills"
+        ],
+        "preferredSkills": [],
+        "category": "IT"
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "a76c3ba13f2f2545237e33b5eb667e0eaef7da6d9520422b696cc4fe62250f2a",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=ON_SITE",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer role description: This is a contract ."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "IT Site Specialist"
+      ]
+    },
+    {
+      "id": "ramp-a9cb5fd3-1acb-474e-ab7c-b811eeb5b0c2",
+      "companyId": "ramp",
+      "requisitionId": "a9cb5fd3-1acb-474e-ab7c-b811eeb5b0c2",
+      "identifierType": "posting-id",
+      "title": "Senior Software Engineer, Product Foundations",
+      "url": "https://jobs.ashbyhq.com/ramp/a9cb5fd3-1acb-474e-ab7c-b811eeb5b0c2",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Build shared frameworks, such as standard task actions and detail views, so every team's tasks behave consistently and get new capabilities for free",
+          "Drive technical direction for your area, connect long-term system health to the team's roadmap, and raise the engineering bar through design reviews, code reviews, and mentorship"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Engineering"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-17",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "e4c5a533ecf707d7bd67875ffe7067419c1c528f6483aac4f8531483cc0750b4",
+      "evidence": {
+        "arrangement": "Ramp explicitly lists Remote (US).",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "software",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Senior Software Engineer, Product Foundations"
+      ]
+    },
+    {
+      "id": "ramp-b15a2f20-a84c-4935-ada7-68e615319e33",
+      "companyId": "ramp",
+      "requisitionId": "b15a2f20-a84c-4935-ada7-68e615319e33",
+      "identifierType": "posting-id",
+      "title": "Growth Lead, New Product",
+      "url": "https://jobs.ashbyhq.com/ramp/b15a2f20-a84c-4935-ada7-68e615319e33",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Identify the audiences, messages, and channels with the greatest potential.",
+          "Build campaigns that introduce the product to new businesses and convert interest into qualified pipeline.",
+          "Develop a clear understanding of customer needs and translate it into compelling reasons to act.",
+          "Partner with sales to increase your product’s attach rate in deals that were initiated through other products.",
+          "Drive adoption across existing customers.",
+          "Build cross-sell programs that drive adoption of the product among existing Ramp customers",
+          "Build and operate the channel mix.",
+          "Create workflows that reduce manual work across campaign execution, experimentation, and reporting."
+        ],
+        "requiredSkills": [
+          "Proficiency with data analytics with an ability to draw key insights from both quantitative and qualitative data",
+          "High level of resourcefulness and a track record of being a fast learner",
+          "Communication skills to influence others at all levels and across all functions within the organization to rally behind shared business goals",
+          "What Success Looks Like",
+          "You’ve built a clearer understanding of which audiences",
+          "and channels drive growth for the product.",
+          "Promising experiments have become repeatable programs.",
+          "More new customers are discovering the product",
+          "and more existing Ramp customers are adopting it.",
+          "You should also build a way of working that gets faster and smarter with each experiment",
+          "not a collection of campaigns that depend on constant manual effort.",
+          "Thinking from first principles should lead you to discover growth tactics that are new to the company."
+        ],
+        "preferredSkills": [],
+        "category": "Marketing"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-24",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "2f5579f160b5118bfc4ec1b2ddf9ba0600c3f42059eac0c89e6be411fd931948",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "sales",
+      "jobFunctionBasis": "responsibilities",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Build cross-sell programs that drive adoption of the product among existing Ramp customers"
+      ]
+    },
+    {
+      "id": "ramp-b18f851e-8784-452f-9eb1-43b57e8c2871",
+      "companyId": "ramp",
+      "requisitionId": "b18f851e-8784-452f-9eb1-43b57e8c2871",
+      "identifierType": "posting-id",
+      "title": "Associate, GTM Operations",
+      "url": "https://jobs.ashbyhq.com/ramp/b18f851e-8784-452f-9eb1-43b57e8c2871",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Lead cross-functional projects beyond these core operating areas, taking ambiguous problems through implementation, stakeholder adoption, and impact measurement.",
+          "Diagnose pipeline, conversion, and rep-execution gaps;",
+          "partner with leaders to prioritize interventions and measure their impact.",
+          "Partner with GTM leaders to improve segmentation, account books, and territory design, aligning coverage with customer needs and team capacity.",
+          "Partner with Product and Growth to enhance sales tools that improve rep efficiency and coverage."
+        ],
+        "requiredSkills": [
+          "2-4 years of relevant experience in GTM Strategy and Operations",
+          "Management Consulting",
+          "Investment Banking",
+          "or similar analytical role",
+          "preferably in a high-growth technology environment",
+          "Demonstrated ability to turn insights into scalable processes",
+          "and automation",
+          "owning execution from design through rollout and delivering measurable gains in adoption",
+          "productivity",
+          "and GTM performance.",
+          "Exceptional verbal and written communication skills;",
+          "ability to explain analytical findings",
+          "recommend a course of action",
+          "and align stakeholders.",
+          "The ability to prioritize high-leverage work",
+          "manage multiple projects"
+        ],
+        "preferredSkills": [],
+        "category": "Finance"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "31f99eeccd9ab0599fefd4297d75e7afc8e33c1c480b92597e3a3292c9468d42",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Associate, GTM Operations"
+      ]
+    },
+    {
+      "id": "ramp-b5bd9c30-4bc3-435e-aec1-43405474d317",
+      "companyId": "ramp",
+      "requisitionId": "b5bd9c30-4bc3-435e-aec1-43405474d317",
+      "identifierType": "posting-id",
+      "title": "Associate, GTM Finance",
+      "url": "https://jobs.ashbyhq.com/ramp/b5bd9c30-4bc3-435e-aec1-43405474d317",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Build and own detailed financial and operational models, ensuring the highest quality and accuracy",
+          "Design and implement processes & systems to support and scale one of the industry’s fastest-growing GTM organizations",
+          "Identify and develop KPIs;",
+          "build dashboards to monitor performance and communicate insights to relevant stakeholders",
+          "Lead planning analyses for cross-functional teams, evaluating tradeoffs across growth, efficiency, and resourcing",
+          "Partner closely with operators and functional leaders to translate strategy into execution"
+        ],
+        "requiredSkills": [
+          "Excellent financial modeling and quantitative / data analysis skills",
+          "Extreme attention to detail with a high regard for precision",
+          "Track record of developing and maintaining relationships with both internal and external partners",
+          "Exceptional verbal and written communication skills",
+          "Comfort operating in ambiguity and adapting to evolving priorities",
+          "Nice-to-Haves",
+          "Expertise with Looker",
+          "SQL",
+          "and/or Python"
+        ],
+        "preferredSkills": [],
+        "category": "Finance"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-23",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "f67e54c1e8e013e0cb6425f5d9f29a7f3fffd9a55f1c473314da9dd4d012ff0d",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "responsibilities",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Build and own detailed financial and operational models, ensuring the highest quality and accuracy",
+        "Design and implement processes & systems to support and scale one of the industry’s fastest-growing GTM organizations",
+        "Identify and develop KPIs;",
+        "build dashboards to monitor performance and communicate insights to relevant stakeholders"
+      ]
+    },
+    {
+      "id": "ramp-be7b0a9e-44b0-4c0f-b947-563c83f5ca10",
+      "companyId": "ramp",
+      "requisitionId": "be7b0a9e-44b0-4c0f-b947-563c83f5ca10",
+      "identifierType": "posting-id",
+      "title": "Solutions Consultant, Post Sales, Strategic",
+      "url": "https://jobs.ashbyhq.com/ramp/be7b0a9e-44b0-4c0f-b947-563c83f5ca10",
+      "arrangement": "remote",
+      "locations": [
+        {
+          "city": "San Francisco",
+          "state": "California"
+        },
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "Miami",
+          "state": "Florida"
+        }
+      ],
+      "arrangements": [
+        "on-site",
+        "hybrid",
+        "remote"
+      ],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S. · Employer-listed locations: San Francisco, California; New York, New York; Miami, Florida",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You'll collaborate closely with Account Managers to assess requirements, design scalable solutions, and ensure fast time-to-value as customers grow with Ramp.",
+          "You will partner with Post-Sales teams to drive Product, Design and Engineering teams' roadmaps to evolve Ramp to better serve our customers at scale and offer increasingly higher value to the customers.",
+          "Partner with Account Managers to demonstrate new Ramp products and features to existing customers, building the business case for expansion through customized demos and workflow illustrations",
+          "Evaluate customer requirements for expansion opportunities, assessing fit through use-case analysis, ROI assessments, and technical scoping",
+          "Design and recommend best-fit Ramp architecture — including when and how to use APIs, ERP integrations, and HRIS connectors — based on each customer's existing systems and workflows",
+          "Troubleshoot ERP and integration blockers, and guide customers through complex configuration decisions across NetSuite, Sage Intacct, Microsoft Dynamics, Oracle Fusion, and others",
+          "Support Account Managers on technical workstreams, ensuring faster time-to-value during product rollouts and expansions"
+        ],
+        "requiredSkills": [
+          "4+ years in Solutions Consulting",
+          "Technical Consulting",
+          "Implementation",
+          "or a similar customer-facing technical role in SaaS or fintech",
+          "Hands-on familiarity with ERP systems (NetSuite",
+          "Sage Intacct",
+          "Microsoft Dynamics",
+          "Oracle Fusion) and finance/accounting workflows",
+          "Comfort with APIs",
+          "integration logic",
+          "and system architecture — and the ability to explain those concepts clearly to finance and operations stakeholders",
+          "Experience running product demonstrations and translating complex technical capabilities into clear business value",
+          "Strong communication skills: able to guide customers toward scalable approaches and diplomatically steer conversations when requests are misaligned with product capabilities or best practices",
+          "Collaborative mindset;",
+          "effective working cross-functionally with Account Management",
+          "and Engineering"
+        ],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "5ee5af766aaf8a15e113878796b2e415d883a537b838d56dbde81bfd8df20e8a",
+      "evidence": {
+        "arrangement": "Ramp explicitly lists Remote (US).",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Solutions Consultant, Post Sales, Strategic"
+      ]
+    },
+    {
+      "id": "ramp-da40ed6e-1c32-4284-89f5-2ad0813b8d49",
+      "companyId": "ramp",
+      "requisitionId": "da40ed6e-1c32-4284-89f5-2ad0813b8d49",
+      "identifierType": "posting-id",
+      "title": "FinOps Specialist, Production Engineering",
+      "url": "https://jobs.ashbyhq.com/ramp/da40ed6e-1c32-4284-89f5-2ad0813b8d49",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 180000,
+        "max": 247000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "New York"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Identify the highest-impact opportunities across Ramp, establish priorities with Production Engineering leadership and partner teams, and build a roadmap that balances immediate savings with lasting improvements.",
+          "Partner with product and infrastructure teams during design and planning.",
+          "Build forecasts we can defend.",
+          "Partner with Finance, Procurement, and infrastructure leaders to develop negotiation strategies and carry them through vendor discussions.",
+          "Drive optimization across the company.",
+          "Partner with DevInfra to build attribution, dashboards, anomaly detection, and self-service tools that let teams understand and manage their costs.",
+          "Establish reusable approaches that make cost awareness part of how Ramp builds, and work toward clearer service and product unit economics.",
+          "Evaluate new infrastructure investments.",
+          "Build models for decisions such as buying versus renting capacity, changing providers, or adopting new infrastructure."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Engineering"
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "51f31f251d5ebf5e566a9e61f1e29a27b06872644e1638821be4662591617079",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "data",
+      "jobFunctionBasis": "responsibilities",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Partner with DevInfra to build attribution, dashboards, anomaly detection, and self-service tools that let teams understand and manage their costs."
+      ]
+    },
+    {
+      "id": "ramp-df5e48f0-f7a0-4cf3-a85b-9d4bb070b0d7",
+      "companyId": "ramp",
+      "requisitionId": "df5e48f0-f7a0-4cf3-a85b-9d4bb070b0d7",
+      "identifierType": "posting-id",
+      "title": "Manager, Customer Activation Managers [Frontier Products]",
+      "url": "https://jobs.ashbyhq.com/ramp/df5e48f0-f7a0-4cf3-a85b-9d4bb070b0d7",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You will build a team and an operating rhythm that can change with them.",
+          "Build and improve the team's implementation process: assignment and handoff, customer discovery, launch plans, specialist engagement, first-use checks, adoption follow-up, and the transition to ongoing ownership.",
+          "Partner with Sales, Product, Solutions, Support, and Customer Success leaders to resolve recurring blockers, set realistic customer expectations, and improve product readiness and the next launch.",
+          "Build a team culture where people take ownership, ask for help early, share what they learn, and keep improving the work."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-19",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "55a2941f01a321a28edfe9b8905c24fc346bbcd8785a8a1e1ccfead5fe94c67c",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Manager, Customer Activation Managers [Frontier Products]"
+      ]
+    },
+    {
+      "id": "ramp-ed1cdf7e-eb48-43bf-abc7-b058224492fc",
+      "companyId": "ramp",
+      "requisitionId": "ed1cdf7e-eb48-43bf-abc7-b058224492fc",
+      "identifierType": "posting-id",
+      "title": "Senior Partner Account Manager, ISV",
+      "url": "https://jobs.ashbyhq.com/ramp/ed1cdf7e-eb48-43bf-abc7-b058224492fc",
+      "arrangement": "remote",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        }
+      ],
+      "arrangements": [
+        "on-site",
+        "hybrid",
+        "remote"
+      ],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 202000,
+        "max": 308000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "New York"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Build the joint marketing calendar with Growth, from co-branded campaigns and webinars to event follow-up.",
+          "Write the playbook - turn what works with our first partners into the activation kit, enablement and launch checklist every new partner starts with."
+        ],
+        "requiredSkills": [
+          "4+ years in account management",
+          "partner management",
+          "customer success or B2B sales.",
+          "You've grown a book you inherited",
+          "not just closed new logos - adoption",
+          "activation or expansion against a quota.",
+          "Fluency with funnels and data.",
+          "You can read a cohort",
+          "find where customers stall",
+          "and pull your own numbers from Salesforce and dashboards.",
+          "You can run a relationship with a partner's executives and their product",
+          "and marketing leads simultaneously",
+          "and hold both sides to their dates.",
+          "Comfort with APIs and integrated products.",
+          "You don't write code",
+          "but you can walk a customer's path through a partner's product and tell a product gap from a process gap."
+        ],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-25",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "eb8135bff554fe084212c1f9f65a08f9600e0650a38f7e6156eaec2ef4938e9b",
+      "evidence": {
+        "arrangement": "Ramp explicitly lists Remote (US).",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "success",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Senior Partner Account Manager, ISV"
+      ]
+    },
+    {
+      "id": "ramp-ed41c87a-f944-447c-b1aa-7d8a2c005560",
+      "companyId": "ramp",
+      "requisitionId": "ed41c87a-f944-447c-b1aa-7d8a2c005560",
+      "identifierType": "posting-id",
+      "title": "People Strategy, M&A Lead",
+      "url": "https://jobs.ashbyhq.com/ramp/ed41c87a-f944-447c-b1aa-7d8a2c005560",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York",
+      "employmentType": "Full-time",
+      "salary": {
+        "min": 200000,
+        "max": 275000,
+        "period": "year",
+        "currency": "USD",
+        "scopeStates": [
+          "New York"
+        ]
+      },
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Assess the team with the leaders who'd take it: who's essential, what roles and levels they'd hold at Ramp, and what it would take for them to join and stay.",
+          "Write the recommendation.",
+          "Present it to our co-founders, CFO, and head of Corporate Development.",
+          "Build the pipeline with Corporate Development.",
+          "Qualify quickly and pass quickly.",
+          "Handle the mechanics with Legal and People Operations: confidentiality, non-solicits, immigration, the team's existing equity, and timing.",
+          "Track whether the people we set out to hire joined, stayed, and performed, and turn what you learn into a playbook."
+        ],
+        "requiredSkills": [
+          "6-10 years in venture capital",
+          "growth equity",
+          "corporate development",
+          "M&A advisory",
+          "management consulting",
+          "or executive search",
+          "including deals",
+          "or client work you ran yourself.",
+          "Intellectual curiosity about Ramp and the space we operate in.",
+          "You want to understand the business well enough to know which teams would make it better and why.",
+          "Extremely strong judgment.",
+          "You can tell a strong team from a good pitch",
+          "and you know when to push",
+          "when to pass",
+          "and when to bring in Corporate Development or Legal.",
+          "Sourcing experience."
+        ],
+        "preferredSkills": [],
+        "category": "People & Talent"
+      },
+      "salaryNote": "Structured employer pay for the listed state.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-25",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "4789179eb355c7205f1261d20fe9d5b094e8a1dc744137765cc956347c11d456",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "JobPosting.baseSalary; single published state",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "People Strategy, M&A Lead"
+      ]
+    },
+    {
+      "id": "ramp-f2495eb1-ca1c-48ee-bdac-d50b0c8c0d16",
+      "companyId": "ramp",
+      "requisitionId": "f2495eb1-ca1c-48ee-bdac-d50b0c8c0d16",
+      "identifierType": "posting-id",
+      "title": "Partner Development Representative | Franchise",
+      "url": "https://jobs.ashbyhq.com/ramp/f2495eb1-ca1c-48ee-bdac-d50b0c8c0d16",
+      "arrangement": "hybrid",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Identify and source new franchise partnership opportunities through inbound qualification, research, and outbound outreach.",
+          "Research franchise brands and organizations to understand their business models, franchise networks, key stakeholders, and potential fit for Ramp.",
+          "Build relationships with decision-makers and stakeholders across franchise organizations, including franchisors and franchisees where relevant.",
+          "Conduct discovery to understand a prospect’s priorities, challenges, and interest in partnering with Ramp.",
+          "Partner with Marketing, Operations, and Direct Sales to generate opportunities and grow Ramp’s franchise partner ecosystem.",
+          "Maintain accurate partner relationship and activity data in Salesforce."
+        ],
+        "requiredSkills": [
+          "Strong written and verbal communication skills",
+          "with the ability to build trust with a range of stakeholders.",
+          "Excellent listening skills and an energetic",
+          "professional phone and Zoom presence.",
+          "Comfort with prospecting",
+          "outbound sales",
+          "and engaging prospects virtually and in person.",
+          "Curiosity and a desire to understand the challenges facing franchise businesses and their networks.",
+          "A commitment to tracking and improving your performance and efficiency on a daily basis.",
+          "An entrepreneurial mindset: you’re a self-starter with a high sense of urgency who can navigate undefined processes and find a way forward.",
+          "A collaborative approach and enthusiasm for building something new as part of a growing team.",
+          "Nice to Haves",
+          "Background in a client-facing or sales role",
+          "such as business development or partnerships.",
+          "Experience selling to or working with franchisors",
+          "or multi-location businesses."
+        ],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "defcc2cde94c8c452299f387d3a36324cf68f69deea97b0cd3552df9e066c305",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=HYBRID",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Partner Development Representative | Franchise"
+      ]
+    },
+    {
+      "id": "ramp-f34619af-0475-4987-83b9-eb926b4bb07a",
+      "companyId": "ramp",
+      "requisitionId": "f34619af-0475-4987-83b9-eb926b4bb07a",
+      "identifierType": "posting-id",
+      "title": "Customer Success Manager, Strategic",
+      "url": "https://jobs.ashbyhq.com/ramp/f34619af-0475-4987-83b9-eb926b4bb07a",
+      "arrangement": "remote",
+      "locations": [
+        {
+          "city": "New York",
+          "state": "New York"
+        },
+        {
+          "city": "San Francisco",
+          "state": "California"
+        }
+      ],
+      "arrangements": [
+        "on-site",
+        "hybrid",
+        "remote"
+      ],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S. · Employer-listed locations: New York, New York; San Francisco, California",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Serve as a trusted Ramp product expert.",
+          "Lead new-product implementations for existing customers.",
+          "Lead standard workflow improvements;",
+          "partner with Solutions Consultants on complex design and validation, Technical Consultants on integrations, APIs, ERP connections, and data flows, and Support on troubleshooting and defect escalation.",
+          "Lead adoption and value-focused business reviews.",
+          "Build customer champions and drive change.",
+          "Develop a network of champions across finance, accounting, AP, operations, and business units.",
+          "Create enablement and change-management plans, including train-the-trainer approaches where useful, that equip customer teams to adopt new capabilities and sustain new ways of working beyond individual stakeholders.",
+          "Manage customer health proactively.",
+          "Monitor adoption, engagement, outcomes, and delivery risks;",
+          "identify barriers early;",
+          "Identify customer success qualified leads (CSQLs).",
+          "Partner with Solutions Consultants, Technical Consultants, Support, and Product to resolve blockers and build playbooks for ongoing optimization and new-product activation."
+        ],
+        "requiredSkills": [
+          "A track record in enterprise customer success",
+          "including hands-on ownership of implementation",
+          "and ongoing value realization for complex customers.",
+          "Strong product aptitude and experience configuring and optimizing software to support customer business processes—not just advising from a distance.",
+          "Experience managing customer-facing implementations",
+          "from discovery and project planning through training",
+          "and sustained adoption.",
+          "The ability to lead business reviews that connect product usage to financial and operational outcomes",
+          "such as stronger controls",
+          "more efficient workflows",
+          "greater visibility",
+          "and time saved.",
+          "Strong stakeholder management and cross-functional execution skills",
+          "including experience navigating large",
+          "matrixed organizations",
+          "aligning stakeholders with competing priorities"
+        ],
+        "preferredSkills": [],
+        "category": "Sales"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-16",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "3ecd4081edb79550fe7f5f28c1434a5293b0b7b8d83a3d5e264928b40138128d",
+      "evidence": {
+        "arrangement": "Ramp explicitly lists Remote (US).",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "success",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Customer Success Manager, Strategic"
+      ]
+    },
+    {
+      "id": "ramp-f90d32c1-7c10-4161-8913-075e1b423697",
+      "companyId": "ramp",
+      "requisitionId": "f90d32c1-7c10-4161-8913-075e1b423697",
+      "identifierType": "posting-id",
+      "title": "Research Engineer, Agentic Systems",
+      "url": "https://jobs.ashbyhq.com/ramp/f90d32c1-7c10-4161-8913-075e1b423697",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You'll design and run those systems: how work gets split, how agents coordinate, how results get deduplicated, verified and ranked, and what it all costs.",
+          "Drive down cost and latency per useful result: model routing, caching, early stopping, and smaller or fine-tuned models where they hold up",
+          "Evaluate new models, inference setups and training approaches, and bring in what works"
+        ],
+        "requiredSkills": [
+          "Experience building applied AI systems and LLM applications that shipped",
+          "Hands-on experience with multi-agent or high-fan-out LLM workloads: parallel agents",
+          "map-reduce over models",
+          "large batch inference",
+          "Strong engineering in Python;",
+          "you build concurrent",
+          "distributed systems that hold up in production",
+          "Judgment about output: you decide what the end result should look like before you scale the swarm",
+          "and you can separate signal from agent noise",
+          "The habit of measuring: cost",
+          "false-positive rate",
+          "and whether a change actually helped",
+          "Ownership: you can run a roadmap and a production system with little oversight",
+          "Clear written communication",
+          "Nice-to-Have",
+          "Built agent orchestration or job systems (Ray"
+        ],
+        "preferredSkills": [],
+        "category": "Engineering"
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-18",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Financials",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:11:06.041380+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "f92fe93ff32fa920e05c80895ef42955c61f9f6d50e6bc67c173fdd6b8867c40",
+      "evidence": {
+        "arrangement": "Ramp explicitly lists Remote (US).",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "engineering",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Research Engineer, Agentic Systems"
+      ]
+    },
+    {
       "id": "salesforce-jr292762",
       "companyId": "salesforce",
       "requisitionId": "JR292762",
@@ -276783,6 +278247,642 @@
       "jobFunctionReviewRequired": false,
       "jobFunctionEvidence": [
         "Sr Federal Enterprise Account Executive - 4th Estate"
+      ]
+    },
+    {
+      "id": "slalom-2929",
+      "companyId": "slalom",
+      "requisitionId": "2929",
+      "identifierType": "posting-id",
+      "title": "Director - Go-to-Market Software Engineering Leader (TOLA)",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Director-Go-to-Market-Software-Engineering-Leader-TOLA/2929",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Dallas Fort Worth",
+          "state": "Texas"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Dallas Fort Worth, Texas",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-30",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "0f67ec9202f27dd00d1269aa3709374b794534acc970fd6a9c1340617aa1b673",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Director - Go-to-Market Software Engineering Leader (TOLA)"
+      ]
+    },
+    {
+      "id": "slalom-3425",
+      "companyId": "slalom",
+      "requisitionId": "3425",
+      "identifierType": "posting-id",
+      "title": "Director, Data Architecture and Engineering",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Director-Data-Architecture-and-Engineering/3425",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Chicago",
+          "state": "Illinois"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Chicago, Illinois",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "90c3e7ab0784661e97bf0c2d8d8303ec772fb618ca8523f3c1a16bb117399129",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Director, Data Architecture and Engineering"
+      ]
+    },
+    {
+      "id": "slalom-4117",
+      "companyId": "slalom",
+      "requisitionId": "4117",
+      "identifierType": "posting-id",
+      "title": "Senior Principal, Cloud Security (US Central)",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Senior-Principal-Cloud-Security-US-Central/4117",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Houston",
+          "state": "Texas"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Houston, Texas",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-24",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "a99613952aee01382510d23d0179663815ccaca42633cfcec0c341a9ac1d9d09",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Senior Principal, Cloud Security (US Central)"
+      ]
+    },
+    {
+      "id": "slalom-4131",
+      "companyId": "slalom",
+      "requisitionId": "4131",
+      "identifierType": "posting-id",
+      "title": "Director, Cloud Security (US)",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Director-Cloud-Security-US/4131",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Houston",
+          "state": "Texas"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Houston, Texas",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-24",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "901dedb52f4debbbb4ea3dcc6d00fe40bb5e09c6ee8854b757877e39465022e9",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Director, Cloud Security (US)"
+      ]
+    },
+    {
+      "id": "slalom-4132",
+      "companyId": "slalom",
+      "requisitionId": "4132",
+      "identifierType": "posting-id",
+      "title": "AI Security Architect (US)",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/AI-Security-Architect-US/4132",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Houston",
+          "state": "Texas"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Houston, Texas",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-24",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "df7eb5a11f72ed44a0e71857dde8fb771adca8fffae69c06c08c51666baf7bb6",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "AI Security Architect (US)"
+      ]
+    },
+    {
+      "id": "slalom-4264",
+      "companyId": "slalom",
+      "requisitionId": "4264",
+      "identifierType": "posting-id",
+      "title": "Senior Director, Data Architecture & Engineering",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Senior-Director-Data-Architecture-Engineering/4264",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Los Angeles",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Los Angeles, California",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "74d398ab7e0118d42077294d7c61ae0d605813605395d6206504d3648af18b36",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Senior Director, Data Architecture & Engineering"
+      ]
+    },
+    {
+      "id": "slalom-4271",
+      "companyId": "slalom",
+      "requisitionId": "4271",
+      "identifierType": "posting-id",
+      "title": "Integrated Solution Lead",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Integrated-Solution-Lead/4271",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Chicago",
+          "state": "Illinois"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Chicago, Illinois",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-23",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "f32beea398e4cf6669ce43db387744145fb9fb18ba8c1c90927c4aee8d653f0f",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Integrated Solution Lead"
+      ]
+    },
+    {
+      "id": "slalom-4312",
+      "companyId": "slalom",
+      "requisitionId": "4312",
+      "identifierType": "posting-id",
+      "title": "Slalom Flex (Project-Based) - Sr. Rust Engineer",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Slalom-Flex-Project-Based-Sr-Rust-Engineer/4312",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Orange County",
+          "state": "California"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Orange County, California",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-24",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "7b1ccf5ddc941c747d2786a42ff99db1dd1a38462c2071c81a4f543388a3e52a",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "engineering",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Slalom Flex (Project-Based) - Sr. Rust Engineer"
+      ]
+    },
+    {
+      "id": "slalom-4314",
+      "companyId": "slalom",
+      "requisitionId": "4314",
+      "identifierType": "posting-id",
+      "title": "Lead, Talent Acqusition US",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Lead-Talent-Acqusition-US/4314",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Nashville",
+          "state": "Tennessee"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Nashville, Tennessee",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-30",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "3f94a6ad9ba93b330b8e5c4895e72d2e2cf49951a663d8fa08d62e8a0ec985c4",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Lead, Talent Acqusition US"
+      ]
+    },
+    {
+      "id": "slalom-4333",
+      "companyId": "slalom",
+      "requisitionId": "4333",
+      "identifierType": "posting-id",
+      "title": "Slalom Flex (Project Based) – CX Service Designer and Prototyper",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Slalom-Flex-Project-Based-CX-Service-Designer-and-Prototyper/4333",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Atlanta",
+          "state": "Georgia"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Atlanta, Georgia",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-23",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "d8554a1e35a1f158ebf77266a9a608b058e48bc1801c4a0179894f2d432c6bfd",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Slalom Flex (Project Based) – CX Service Designer and Prototyper"
+      ]
+    },
+    {
+      "id": "slalom-4340",
+      "companyId": "slalom",
+      "requisitionId": "4340",
+      "identifierType": "posting-id",
+      "title": "Slalom Flex (Project Based)- Security Engineer",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Slalom-Flex-Project-Based-Security-Engineer/4340",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Minneapolis",
+          "state": "Minnesota"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Minneapolis, Minnesota",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "7fa060dedc6727012e87b4f32117d38c34e01e33868dfb8e8f79221501258ab1",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "engineering",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Slalom Flex (Project Based)- Security Engineer"
+      ]
+    },
+    {
+      "id": "slalom-4342",
+      "companyId": "slalom",
+      "requisitionId": "4342",
+      "identifierType": "posting-id",
+      "title": "Lead, Talent Acqusition US",
+      "url": "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Lead-Talent-Acqusition-US/4342",
+      "arrangement": "unknown",
+      "locations": [
+        {
+          "city": "Miami",
+          "state": "Florida"
+        }
+      ],
+      "remoteScope": "unknown",
+      "eligibleStates": [],
+      "locationNote": "Miami, Florida",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-30",
+      "closesAt": null,
+      "reviewedAt": "2026-11-30",
+      "status": "reviewed",
+      "sector": "Professional Services",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-11-30T20:22:21.194854+00:00",
+      "collectionMethod": "verified-employer-portal",
+      "sourceHash": "67cd678ebbdfd42a13be61474f6b44cd3bdd620eebae17df0a5bf9b271c0d633",
+      "evidence": {
+        "arrangement": "",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Lead, Talent Acqusition US"
       ]
     },
     {
@@ -320206,7 +322306,7 @@
   ],
   "automation": {
     "schemaVersion": 1,
-    "attemptedAt": "2026-11-30T03:28:24.751816+00:00",
+    "attemptedAt": "2026-11-30T20:22:21.194854+00:00",
     "postingWindowDays": 14,
     "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
     "sources": {
@@ -321122,6 +323222,52 @@
         "pendingClosureChecks": 0,
         "discoveryLimited": true,
         "lastSuccessfulAt": "2026-11-30T03:28:24.751816+00:00"
+      },
+      "cresta": {
+        "discovered": 67,
+        "checked": 20,
+        "added": 1,
+        "changed": 0,
+        "closed": 0,
+        "skipped": 8,
+        "outsidePostingWindow": 11,
+        "warnings": [],
+        "errors": [],
+        "activeTracked": 1,
+        "pendingClosureChecks": 0,
+        "discoveryLimited": true,
+        "lastSuccessfulAt": "2026-11-30T19:53:39.733344+00:00"
+      },
+      "ramp": {
+        "discovered": 168,
+        "checked": 38,
+        "added": 0,
+        "changed": 18,
+        "closed": 0,
+        "skipped": 0,
+        "outsidePostingWindow": 20,
+        "warnings": [],
+        "errors": [],
+        "activeTracked": 18,
+        "pendingClosureChecks": 0,
+        "discoveryLimited": true,
+        "lastSuccessfulAt": "2026-11-30T20:11:06.041380+00:00"
+      },
+      "slalom": {
+        "discovered": 435,
+        "checked": 24,
+        "added": 8,
+        "changed": 0,
+        "closed": 0,
+        "skipped": 11,
+        "outsidePostingWindow": 0,
+        "warnings": [],
+        "errors": [],
+        "unavailable": 1,
+        "activeTracked": 12,
+        "pendingClosureChecks": 0,
+        "discoveryLimited": true,
+        "lastSuccessfulAt": "2026-11-30T20:22:21.194854+00:00"
       }
     }
   }

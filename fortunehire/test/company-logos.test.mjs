@@ -7,7 +7,7 @@ const manifest=JSON.parse(await readFile(new URL('../public/data/company-logos.j
 
 test('local company logos have official-source metadata and valid image files',async()=>{
   assert.equal(manifest.schemaVersion,1);
-  assert.equal(Object.keys(manifest.logos).length,73);
+  assert.equal(Object.keys(manifest.logos).length,74);
   const companyIds=new Set(companies.map(company=>company.id));
   for(const [id,logo] of Object.entries(manifest.logos)){
     assert.ok(companyIds.has(id),id);
@@ -22,5 +22,5 @@ test('local company logos have official-source metadata and valid image files',a
     const svg=/<(?:\w+:)?svg\b/.test(bytes.toString('utf8',0,200));
     assert.ok(png||ico||jpg||svg,`${id} is not a supported image`);
   }
-  assert.deepEqual(companies.map(c=>c.id).filter(id=>!manifest.logos[id]).sort(),['adobe','intel','warner-bros-discovery']);
+  assert.deepEqual(companies.map(c=>c.id).filter(id=>!manifest.logos[id]).sort(),['adobe','cresta','intel','ramp','slalom','warner-bros-discovery']);
 });

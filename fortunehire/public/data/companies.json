@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "76 reviewed employers, including 72 from the 2026 Fortune 500 and four additional companies.",
+  "coverage": "80 reviewed employers, including 72 from the 2026 Fortune 500 and eight additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1238,6 +1238,86 @@
         {
           "label": "GE Vernova corporate careers link",
           "url": "https://www.gevernova.com/careers"
+        }
+      ]
+    },
+    {
+      "id": "cresta",
+      "name": "Cresta",
+      "industry": "Artificial Intelligence",
+      "headquarters": {
+        "city": "Sunnyvale",
+        "state": "California"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/cresta",
+      "profileSource": "https://cresta.com/about-us",
+      "reviewedAt": "2026-11-30",
+      "verificationNote": "Cresta's company profile describes its customer-experience AI business and names Sunnyvale as its U.S. office.",
+      "supportingSources": [
+        {
+          "label": "Company headquarters and profile",
+          "url": "https://cresta.com/llm-info"
+        }
+      ]
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "industry": "Financial Technology",
+      "headquarters": {
+        "city": "New York",
+        "state": "New York"
+      },
+      "careerUrl": "https://jobs.ashbyhq.com/ramp",
+      "profileSource": "https://ramp.com/about-us/",
+      "reviewedAt": "2026-11-30",
+      "verificationNote": "Ramp's company profile describes its finance operations business. Its careers page links to individual Ramp Ashby postings.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://ramp.com/careers#jobs"
+        },
+        {
+          "label": "Company headquarters",
+          "url": "https://ramp.com/blog/2023-year-in-review"
+        }
+      ]
+    },
+    {
+      "id": "rippling",
+      "name": "Rippling",
+      "industry": "Workforce Management Software",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://www.rippling.com/careers/open-roles",
+      "profileSource": "https://www.rippling.com/company/about",
+      "reviewedAt": "2026-11-30",
+      "verificationNote": "Rippling's company profile describes its HR, IT and finance platform and lists its San Francisco office.",
+      "supportingSources": [
+        {
+          "label": "Company headquarters",
+          "url": "https://www.rippling.com/en-AU/blog/5-pitfalls-of-going-global-and-how-to-overcome-them"
+        }
+      ]
+    },
+    {
+      "id": "slalom",
+      "name": "Slalom",
+      "industry": "Business and Technology Consulting",
+      "headquarters": {
+        "city": "Seattle",
+        "state": "Washington"
+      },
+      "careerUrl": "https://jobs.slalom.com/en_US/careersmarketplace/SearchJobs",
+      "profileSource": "https://www.slalom.com/us/en/who-we-are/newsroom",
+      "reviewedAt": "2026-11-30",
+      "verificationNote": "Slalom's company profile describes its consulting work. Its corporate climate disclosure identifies Seattle as its global headquarters.",
+      "supportingSources": [
+        {
+          "label": "Global headquarters disclosure",
+          "url": "https://www.slalom.com/content/dam/slalom/scom-site/us/home/who-we-are/Slalom%202025%20TCFD%20Report%20Final.pdf"
         }
       ]
     }

@@ -14,7 +14,9 @@ ASHBY = "jobs.ashbyhq.com"
 GREENHOUSE = "job-boards.greenhouse.io"
 GREENHOUSE_API = "boards-api.greenhouse.io"
 BOARDS = {
+    "cresta": (GREENHOUSE, "cresta", "Cresta", "cresta.com"),
     "anthropic": (GREENHOUSE, "anthropic", "Anthropic", "www.anthropic.com"),
+    "ramp": (ASHBY, "ramp", "Ramp", "ramp.com"),
     "openai": (ASHBY, "openai", "OpenAI", "openai.com"),
     "perplexity": (ASHBY, "Perplexity", "Perplexity", "www.perplexity.ai"),
 }
@@ -27,6 +29,7 @@ US_OFFICES = {
     "San Diego": "CA", "Chicago": "IL", "Los Angeles": "CA",
     "Washington": "DC", "Washington DC": "DC", "Washington D.C.": "DC",
 }
+US_COUNTRIES = {"US", "USA", "UNITED STATES", "UNITED STATES OF AMERICA"}
 US_HINTS = {*map(str.casefold, US_OFFICES), "us remote", "united states"}
 
 
@@ -76,6 +79,41 @@ def ashby_data(body, company):
     return data
 
 
+def ramp_inventory(client):
+    status, body = client.get("https://ramp.com/careers")
+    if status != 200:
+        raise ValueError("Ramp careers inventory unavailable")
+    scripts = re.findall(r'<script>self\.__next_f\.push\((\[.*?\])\)</script>', body, re.S)
+    for script in scripts:
+        if r'\"initialJobs\"' not in script:
+            continue
+        payload = json.loads(script)[1]
+        marker = re.search(r'"initialJobs":\s*', payload)
+        if marker:
+            rows, _ = json.JSONDecoder().raw_decode(payload[marker.end():])
+            if isinstance(rows, list) and rows:
+                return rows
+    raise ValueError("Missing public Ramp careers inventory")
+
+
+def ramp_discovery(client, board_client):
+    rows = ramp_inventory(board_client)
+    client.ramp_postings = {}
+    found, dates = {}, {}
+    for row in rows:
+        req, url = row.get("id"), row.get("jobUrl", "")
+        if row.get("isListed") is not True or role(url) != ("ramp", req) or row.get("applyUrl") != url + "/application":
+            continue
+        locations = [row, *(row.get("secondaryLocations") or [])]
+        countries = {str(((loc.get("address") or {}).get("postalAddress") or {}).get("addressCountry", "")).upper()
+                     for loc in locations}
+        if countries.intersection(US_COUNTRIES) or any(loc.get("location") == "Remote (US)" for loc in locations):
+            client.ramp_postings[req] = row
+            found[req] = url
+            dates[req] = original_date(row.get("publishedAt"))
+    return found, dates
+
+
 def discover(client, client_factory):
     company = client.ats_company
     host, board, _, _ = BOARDS[company]
@@ -94,6 +132,8 @@ def discover(client, client_factory):
             posted = original_date(row.get("first_published"))
             if posted and row.get("internal_job_id") and role(url) == (company, req):
                 found[req], dates[req] = url, posted
+    elif company == "ramp":
+        found, dates = ramp_discovery(client, client_factory("ramp.com"))
     else:
         status, body = client.get(f"https://{host}/{board}")
         if status != 200:
@@ -143,6 +183,27 @@ def greenhouse_source(body, row, company, req, url):
         "description": html.unescape(row.get("content") or ""),
         "_adapter": "greenhouse-public-first-published",
     }
+    if company == "cresta":
+        cresta_locations = {
+            f"{city}, United, States (Hybrid)": (city, state)
+            for city, state in (("New York", "NY"), ("San Francisco", "CA"), ("Sunnyvale", "CA"))
+        }
+        for label in map(str.strip, labels):
+            if label in cresta_locations:
+                city, state = cresta_locations[label]
+                locations.append({"address": {"addressCountry": "US", "addressRegion": state,
+                                               "addressLocality": city}})
+        us_remote = "United States (Remote)" in map(str.strip, labels)
+        if us_remote and not locations:
+            source.update(jobLocationType="TELECOMMUTE", _verifiedUsRemoteLocation=True)
+        elif us_remote:
+            source["_ambiguousWorksite"] = "; ".join(label.strip() for label in labels)
+        elif locations:
+            source["jobLocationType"] = "HYBRID"
+        employment_types = {item.get("value") for item in (row.get("metadata") or [])
+                            if item.get("name") == "Employment Type"}
+        if len(employment_types) == 1:
+            source["employmentType"] = employment_types.pop()
     if not row.get("requisition_id"):
         source["_identifierType"] = "posting-id"
     deadline = original_date(row.get("application_deadline"))
@@ -157,7 +218,34 @@ def greenhouse_source(body, row, company, req, url):
     return source
 
 
-def ashby_source(body, company, req, url):
+def ramp_locations(row, board_posting, url, req):
+    title = " ".join(str(board_posting.get("title", "")).split())
+    if (board_posting.get("id") != req or board_posting.get("jobUrl") != url
+            or title != " ".join(row["title"].split())):
+        raise ValueError("Conflicting Ramp careers and Ashby posting identity")
+    locations = [board_posting, *(board_posting.get("secondaryLocations") or [])]
+    if any(location.get("location") == "Remote (US)" for location in locations):
+        row["_rampUsRemote"] = True
+    offices = []
+    for location in locations:
+        address = ((location.get("address") or {}).get("postalAddress") or {})
+        if str(address.get("addressCountry", "")).upper() not in US_COUNTRIES:
+            continue
+        label = location.get("location") or ""
+        city = address.get("addressLocality")
+        region = address.get("addressRegion")
+        labeled_office = re.fullmatch(r"(.+), ([A-Z]{2})(?: \(HQ\))?", label)
+        if labeled_office and city and region:
+            city, region = labeled_office.groups()
+        if city and region and not label.startswith("Remote"):
+            offices.append({"address": {"addressCountry": "US", "addressRegion": region, "addressLocality": city}})
+    if offices:
+        row["jobLocation"] = offices
+    if isinstance(board_posting.get("department"), str):
+        row["occupationalCategory"] = board_posting["department"]
+
+
+def ashby_source(body, company, req, url, ramp_posting=None):
     _, _, name, corporate = BOARDS[company]
     posting = (ashby_data(body, company).get("posting") or {})
     if (posting.get("id") == req and posting.get("isListed") is False
@@ -188,6 +276,24 @@ def ashby_source(body, company, req, url):
         raise ValueError("Missing employer JobPosting date") from error
     row.update(url=url, datePosted=posted.isoformat(), _identifierType="posting-id",
                _adapter="ashby-public-jobposting")
+    if company == "ramp":
+        # The corporate board lists every location, including secondary options
+        # omitted from the single workplace setting on the individual ATS page.
+        row.pop("jobLocationType", None)
+        requirements = row.get("applicantLocationRequirements") or []
+        if isinstance(requirements, dict):
+            requirements = [requirements]
+        row["applicantLocationRequirements"] = [
+            loc for loc in requirements if loc.get("@type") in ("State", "AdministrativeArea")
+        ]
+        if posting.get("locationName") == "Remote (US)":
+            row["_rampUsRemote"] = True
+        elif posting.get("workplaceType") == "Remote" and any(
+                loc.get("@type") == "Country" and str(loc.get("name", "")).upper() in US_COUNTRIES
+                for loc in requirements):
+            row["_verifiedUsRemoteLocation"] = True
+        if ramp_posting:
+            ramp_locations(row, ramp_posting, url, req)
     if not row.get("jobLocationType"):
         kind = {"OnSite":"ON_SITE", "Hybrid":"HYBRID", "Remote":"TELECOMMUTE"}.get(posting.get("workplaceType"))
         if kind:
@@ -206,7 +312,9 @@ def fetch(client, url, body):
             raise ValueError("Greenhouse role detail unavailable")
         source = greenhouse_source(body, row, company, req, url)
     else:
-        source = ashby_source(body, company, req, url)
+        ramp_postings = getattr(client, "ramp_postings", None) if company == "ramp" else None
+        ramp_posting = ramp_postings.get(req) if isinstance(ramp_postings, dict) else None
+        source = ashby_source(body, company, req, url, ramp_posting)
         if source is None:
             return 404, ""  # A matching posting explicitly marked unlisted.
         status, application = client.get(url.rstrip("/") + "/application")

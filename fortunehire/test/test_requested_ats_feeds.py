@@ -132,3 +132,59 @@ class RequestedAtsFeedTests(TestCase):
         jobs, _, report = collector.reconcile("openai", [old], {}, {}, denied, NOW)
         self.assertEqual(jobs, [old])
         self.assertEqual(len(report["errors"]), 1)
+
+
+    def test_cresta_us_remote_only_uses_explicit_state_evidence(self):
+        url = GREENHOUSE_ROLE.replace("anthropic", "cresta")
+        row = greenhouse_detail(company_name="Cresta", absolute_url=url,
+                                location={"name": "United States (Remote)"})
+        body = '<h1>Synthetic role</h1><form id="application-form" action="/cresta/jobs/12345"></form>'
+        client = Mock(host=ats.GREENHOUSE, ats_company="cresta")
+        client.get.return_value = (200, body)
+        for description, expected in (("", []), ("Candidates must reside in Ohio or Illinois.", ["Illinois", "Ohio"])):
+            client.greenhouse_api.get.return_value = (200, json.dumps({**row, "content": description}))
+            _, normalized = public_fetch(client, url, Mock())
+            job = collector.normalize_posting(normalized, url, "cresta", NOW)
+            self.assertEqual(job["arrangement"], "remote")
+            self.assertEqual(job["remoteScope"], "states" if expected else "unknown")
+            self.assertEqual(job["eligibleStates"], expected)
+
+    def test_ramp_uses_role_workplace_over_generic_remote_schema(self):
+        url = ASHBY_ROLE.replace("openai", "ramp")
+        body = ashby_page("ramp", workplaceType="Hybrid")
+        body = body.replace('"employmentType": "FULL_TIME"', '"jobLocationType": "TELECOMMUTE", '
+                            '"applicantLocationRequirements": {"@type": "Country", "name": "United States"}, '
+                            '"employmentType": "FULL_TIME"')
+        client = Mock(host=ats.ASHBY, ats_company="ramp")
+        client.get.return_value = (200, body)
+        _, normalized = public_fetch(client, url, Mock())
+        job = collector.normalize_posting(normalized, url, "ramp", NOW)
+        self.assertEqual((job["arrangement"], job["remoteScope"]), ("hybrid", "unknown"))
+
+
+    def test_ramp_verifies_each_office_and_remote_option_from_the_matching_board_row(self):
+        url = ASHBY_ROLE.replace("openai", "ramp")
+        board = {"id": ASHBY_ID, "title": "Synthetic role", "jobUrl": url,
+                 "location": "New York, NY (HQ)",
+                 "address": {"postalAddress": {"addressCountry": "US", "addressRegion": "NY",
+                                                "addressLocality": "New York City"}},
+                 "secondaryLocations": [
+                     {"location": "San Francisco, CA", "address": {"postalAddress": {
+                         "addressCountry": "US", "addressRegion": "CA", "addressLocality": "San Francisco"}}},
+                     {"location": "Remote (US)"},
+                 ]}
+        client = Mock(host=ats.ASHBY, ats_company="ramp", ramp_postings={ASHBY_ID: board})
+        body = ashby_page("ramp", workplaceType="Hybrid")
+        client.get.return_value = (200, body)
+        _, normalized = public_fetch(client, url, Mock())
+        job = collector.normalize_posting(normalized, url, "ramp", NOW)
+        self.assertEqual(job["arrangements"], ["on-site", "hybrid", "remote"])
+        self.assertEqual({location["state"] for location in job["locations"]}, {"New York", "California"})
+        self.assertEqual((job["remoteScope"], job["eligibleStates"]), ("nationwide", []))
+        restricted = normalized.replace('"datePosted":', '"description":"Candidates must reside in Ohio.", "datePosted":')
+        job = collector.normalize_posting(restricted, url, "ramp", NOW)
+        self.assertEqual((job["remoteScope"], job["eligibleStates"]), ("states", ["Ohio"]))
+        office_only = normalized.replace('"datePosted":', '"description":"This role is hybrid only.", "datePosted":')
+        job = collector.normalize_posting(office_only, url, "ramp", NOW)
+        self.assertEqual((job["arrangement"], job["remoteScope"]), ("hybrid", "unknown"))
+        self.assertNotIn("arrangements", job)

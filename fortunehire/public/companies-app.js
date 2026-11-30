@@ -2,7 +2,7 @@ import { keys, readFilters, filterCompanies, serializeFilters, validateData } fr
 const $ = id => document.getElementById(id);
 let companies = [];
 let logos = {};
-let connected = new Set();
+let feeds = new Map();
 let ready = false;
 let pending;
 const element = (tag, text, className) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (className) e.className = className; return e; };
@@ -33,7 +33,9 @@ function card(c) {
   if(/^https:\/\//.test(logo?.sourceUrl||'')) details.append(element('br'),link('Official brand icon source ↗',logo.sourceUrl));
   for (const source of c.supportingSources || []) details.append(element('br'),link(`${source.label} ↗`,source.url));
   const actions=element('div',undefined,'company-actions');
-  if(connected.has(c.id)){
+  const feed = feeds.get(c.id);
+  if (feed && feed.status !== "connected") details.append(element("p", "Job feed not connected. " + feed.reason));
+  if(feed?.status === "connected"){
     const browse=element('a','View collected jobs \u2197','career-link');browse.href='./?company='+encodeURIComponent(c.id)+'#directory';browse.setAttribute('aria-label',`View collected jobs at ${c.name}`);actions.append(browse);career.className='secondary-career';
   }
   actions.append(career);article.append(top,dl,actions,details); return article;
@@ -70,9 +72,9 @@ async function load() {
     const [response,logoData,sourceData] = await Promise.all([
       fetch(new URL('./data/companies.json',import.meta.url)),
       fetch(new URL('./data/company-logos.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch(new URL('./data/job-sources.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null)
+      fetch(new URL('./data/company-feed-status.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null)
     ]);
-    connected=new Set(sourceData?.schemaVersion===1?Object.keys(sourceData.sources||{}):[]);
+    feeds=new Map(sourceData?.schemaVersion===1?(sourceData.companies||[]).map(row=>[row.companyId,row]):[]);
     logos=logoData?.schemaVersion===1&&logoData.logos&&typeof logoData.logos==='object'?logoData.logos:{};
     if (!response.ok) throw new Error('Data unavailable');
     const data = validateData(await response.json()); companies=data.companies;

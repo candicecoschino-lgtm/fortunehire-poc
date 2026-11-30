@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 54 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 57 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -14,7 +14,7 @@ GitHub Actions runs at 10:17 and 22:17 UTC daily and can be run manually through
 
 - New: validate employer host, requisition identity, structured posting, and explicit US location before publication.
 - Changed: replace fields from current employer evidence, keeping the stable employer/requisition ID. A source hash detects edits without retaining full descriptions.
-- Closed: honor structured expiry, or require two HTTP 404/410 checks at least six hours apart. Sitemap absence alone never closes a job. A bulk closure guard retains previous jobs when missing responses could indicate an outage.
+- Closed: honor structured expiry, or require two HTTP 404/410 checks at least six hours apart. Sitemap absence alone never closes a job. An exact missing response hides the job from active search while closure confirmation is pending. A successful individual check restores availability. A bulk closure guard retains previous jobs when missing responses could indicate an outage.
 - Conflicting dates: a deadline before the employer's own posting date is flagged in the listing's source note, left unverified, and never used to declare the job closed.
 - Failure: preserve the previous record and its last successful check date. Invalid pages and access failures never refresh freshness. Existing seven-day expiry continues to hide stale records.
 - Interrupted downloads: retry up to three times with short delays. Access denials and rate limits stop collection immediately. A persistent failure still marks the workflow failed and retains previous records; failure notifications remain enabled.
@@ -118,3 +118,15 @@ Each new feed is capped at 40 active jobs and 20 new candidates per run. Brown &
 [ServiceNow](https://careers.servicenow.com/sitemap.xml) uses its published sitemap, individual JobPosting data, and matching ServiceNow SmartRecruiters application links. Sitemap dates only prioritize discovery. Per [ServiceNow’s work-persona definitions](https://careers.servicenow.com/life-at-servicenow/), Flexible maps to Hybrid, Required in Office to On-site, and Remote to Remote. Roles labeled Flexible or Remote retain that evidence and remain unspecified in the single-arrangement filter.
 
 Both sources require a matching individual role and application. Existing validation and lifecycle rules apply. The classifier uses role duties to distinguish ServiceNow’s application software engineers and GE Vernova’s materials-process internship. GE Vernova tool crib roles are categorized under Supply Chain & Logistics.
+
+## Cresta, Ramp, Rippling, and Slalom — November 30
+
+Cresta uses the public Greenhouse board API and the matching individual posting and application form. The original `first_published` timestamp controls freshness. An explicit U.S. Remote label verifies country and work arrangement. State eligibility requires separate employer evidence.
+
+Ramp's corporate careers page publishes an inventory of exact Ashby posting and application links. The inventory's publication timestamp orders discovery. The individual JobPosting date controls freshness. Ramp's explicit `Remote (US)` label means nationwide remote unless the individual posting states a restriction. When the board also lists U.S. offices, the same posting matches on-site and hybrid in those office states. The individual Ashby workplace setting applies to postings without those combined options.
+
+Slalom uses the U.S.-English sitemap listed by its public career portal. The individual page must match the canonical public posting ID, Slalom page title, role heading, JobPosting date, and exact Apply route. Sitemap modification dates order discovery. A city/state label confirms the listed office, with job arrangement left unspecified where the employer gives no work setting.
+
+Rippling's corporate open roles page links to its public ATS. The inspected ATS pages lacked an original publication date, so the source remains marked verification-needed.
+
+For a local review of these sources, run `python scripts/collect_jobs.py --company cresta --company ramp --company slalom` from the FortuneHire directory. A scoped refresh leaves other employers' records and résumé qualification data alone. Run the normal validator against the resulting local preview data.

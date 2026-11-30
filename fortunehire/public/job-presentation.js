@@ -25,20 +25,23 @@ export function postedLabel(postedAt,today){
   if(!Number.isFinite(days)||days<0)return 'Posting date unavailable';
   return days===0?'Posted today':days===1?'Posted yesterday':`Posted ${days} days ago`;
 }
-export function locationSummary(job,state=''){
-  const selected=Array.isArray(state)?state:state?[state]:[];
-  if(job.arrangement==='remote'){
-    if(job.remoteScope==='nationwide')return 'Remote across the United States';
-    if(job.remoteScope==='states'){
-      const preferred=selected.find(value=>job.eligibleStates.includes(value))||state;
-      const states=preferred&&job.eligibleStates.includes(preferred)?[preferred,...job.eligibleStates.filter(s=>s!==preferred)]:job.eligibleStates;
-      return `Remote in ${states.slice(0,2).join(', ')}${states.length>2?` + ${states.length-2} more ${states.length===3?'state':'states'}`:''}${job.remoteEligibilityBasis==='title-geography'?' (from title)':''}`;
-    }
-    return 'Remote - eligible states not specified';
-  }
-  const first=job.locations.find(location=>selected.includes(location.state))||job.locations.find(location=>location.state===state)||job.locations[0];
+function officeLocationSummary(job,selected){
+  const first=job.locations.find(location=>selected.includes(location.state))||job.locations[0];
   if(!first)return job.locationNote;
   return `${first.city}, ${first.state}${job.locations.length>1?` + ${job.locations.length-1} more ${job.locations.length===2?'location':'locations'}`:''}`;
+}
+export function locationSummary(job,state=''){
+  const selected=Array.isArray(state)?state:state?[state]:[];
+  const arrangements=job.arrangements||[job.arrangement];
+  if(!arrangements.includes('remote'))return officeLocationSummary(job,selected);
+  let remote='Remote - eligible states not specified';
+  if(job.remoteScope==='nationwide')remote='Remote across the United States';
+  if(job.remoteScope==='states'){
+    const preferred=selected.find(value=>job.eligibleStates.includes(value));
+    const states=preferred?[preferred,...job.eligibleStates.filter(s=>s!==preferred)]:job.eligibleStates;
+    remote=`Remote in ${states.slice(0,2).join(', ')}${states.length>2?` + ${states.length-2} more ${states.length===3?'state':'states'}`:''}${job.remoteEligibilityBasis==='title-geography'?' (from title)':''}`;
+  }
+  return arrangements.length>1?`${officeLocationSummary(job,selected)} · ${remote}`:remote;
 }
 export function paySummary(job,state=''){
   const selected=Array.isArray(state)?state:state?[state]:[];

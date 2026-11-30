@@ -108,3 +108,24 @@ class VerifiedCareerPortalTests(TestCase):
         rows, _, report = collector.reconcile("servicenow", [role], {}, {}, denied, NOW)
         self.assertEqual(rows, [role])
         self.assertEqual(len(report["errors"]), 1)
+
+
+    def test_slalom_requires_individual_posting_date_and_matching_apply_route(self):
+        url = "https://jobs.slalom.com/en_US/careersmarketplace/JobDetail/Test-Role/7000"
+        body = schema(
+            portals.SLALOM, url, hiringOrganization=None, identifier=None,
+            jobLocation={"address": {"addressCountry": "United States", "addressLocality": "Detroit",
+                                     "addressRegion": "Detroit, MI"}})
+        body += f'<link rel="canonical" href="{url}"><h1>Synthetic test role</h1>'
+        body += '<title>Synthetic test role - 7000 - Slalom</title>'
+        body += '<a href="https://jobs.slalom.com/en_US/careersmarketplace/Login?jobId=7000">Apply</a>'
+        client = Mock(host=portals.SLALOM)
+        client.get.return_value = (200, body)
+        _, normalized = public_fetch(client, url, Mock())
+        job = collector.normalize_posting(normalized, url, "slalom", NOW)
+        self.assertEqual((job["requisitionId"], job["postedAt"]), ("7000", "2026-11-19"))
+        self.assertEqual(job["locations"], [{"city": "Detroit", "state": "Michigan"}])
+        with self.assertRaisesRegex(ValueError, "application"):
+            portals.enrich(body.replace("jobId=7000", "jobId=7001"), url, portals.SLALOM)
+        with self.assertRaises(ValueError):
+            portals.enrich(body.replace('"2026-11-19"', '""'), url, portals.SLALOM)
