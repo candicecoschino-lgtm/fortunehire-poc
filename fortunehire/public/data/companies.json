@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "81 reviewed employers, including 72 from the 2026 Fortune 500 and nine additional companies.",
+  "coverage": "82 reviewed employers, including 72 from the 2026 Fortune 500 and ten additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1333,6 +1333,25 @@
       "profileSource": "https://stripe.com/newsroom/information",
       "reviewedAt": "2026-12-01",
       "verificationNote": "Stripe describes its financial infrastructure business and identifies San Francisco and Dublin as its dual headquarters. The directory lists its U.S. headquarters."
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "industry": "Data and AI Software",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://www.databricks.com/company/careers/open-positions",
+      "profileSource": "https://www.databricks.com/company/about-us",
+      "reviewedAt": "2026-12-01",
+      "verificationNote": "Databricks identifies San Francisco as its headquarters and describes its data and AI platform. The official careers site hosts its Greenhouse applications.",
+      "supportingSources": [
+        {
+          "label": "Databricks headquarters announcement",
+          "url": "https://www.databricks.com/blog/databricks-doubles-down-ai-products-opens-new-235000-square-foot-san-francisco-headquarters"
+        }
+      ]
     }
   ]
 }

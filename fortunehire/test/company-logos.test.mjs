@@ -22,5 +22,5 @@ test('local company logos have official-source metadata and valid image files',a
     const svg=/<(?:\w+:)?svg\b/.test(bytes.toString('utf8',0,200));
     assert.ok(png||ico||jpg||svg,`${id} is not a supported image`);
   }
-  assert.deepEqual(companies.map(c=>c.id).filter(id=>!manifest.logos[id]).sort(),['adobe','cresta','intel','slalom','stripe','warner-bros-discovery']);
+  assert.deepEqual(companies.map(c=>c.id).filter(id=>!manifest.logos[id]).sort(),['adobe','cresta','databricks','intel','slalom','stripe','warner-bros-discovery']);
 });

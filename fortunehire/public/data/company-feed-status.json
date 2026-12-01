@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-01",
-  "coverage": "All 81 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "coverage": "All 82 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
     "connected": 58,
     "paused": 1,
-    "verification-needed": 16
+    "verification-needed": 17
   },
   "companies": [
     {
@@ -1099,6 +1099,15 @@
       "reason": "Verified Stripe’s public careers inventory against its employer-linked Greenhouse first-publication dates and exact Stripe-hosted application pages. Excluded one posting that identifies Bridge as the hiring employer.",
       "nextStep": "Monitor the bounded refresh, exact application availability, and work-location eligibility.",
       "officialCareerUrl": "https://stripe.com/careers/search",
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "companyId": "databricks",
+      "company": "Databricks",
+      "status": "verification-needed",
+      "reason": "The public Greenhouse inventory returns dated records. Its exact role URLs resolve to Databricks-hosted application pages. Databricks requires prior written consent for third-party applications to interact with its site, so automated application and closure checks are unverified.",
+      "nextStep": "Confirm Databricks permission for automated verification of its career pages, or obtain an employer-approved feed with independently verifiable individual application links.",
+      "officialCareerUrl": "https://www.databricks.com/company/careers/open-positions",
       "reviewedAt": "2026-12-01"
     }
   ]
