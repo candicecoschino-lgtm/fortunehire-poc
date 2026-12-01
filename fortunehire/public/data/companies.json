@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "80 reviewed employers, including 72 from the 2026 Fortune 500 and eight additional companies.",
+  "coverage": "81 reviewed employers, including 72 from the 2026 Fortune 500 and nine additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1320,6 +1320,19 @@
           "url": "https://www.slalom.com/content/dam/slalom/scom-site/us/home/who-we-are/Slalom%202025%20TCFD%20Report%20Final.pdf"
         }
       ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "industry": "Financial Technology",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://stripe.com/careers/search",
+      "profileSource": "https://stripe.com/newsroom/information",
+      "reviewedAt": "2026-12-01",
+      "verificationNote": "Stripe describes its financial infrastructure business and identifies San Francisco and Dublin as its dual headquarters. The directory lists its U.S. headquarters."
     }
   ]
 }

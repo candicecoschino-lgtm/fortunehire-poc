@@ -6,6 +6,7 @@ import re
 from employer_adapters import Document, text
 import requested_ats_feeds as ats
 import verified_career_portals as portals
+import stripe_public as stripe
 from datetime import datetime,timezone,timedelta
 
 def salesforce_rows(body):
@@ -189,6 +190,8 @@ def workday_unavailable(body,url):
 def public_fetch(client, url, client_factory):
     """Check the public job URL, then read its employer-published details."""
     status,body=client.get(url)
+    if status==200 and client.host==stripe.HOST:
+        return stripe.fetch(client,url,body)
     if status==200 and client.host in portals.HOSTS:
         return 200,portals.enrich(body,url,client.host)
     if status==200 and client.host in ats.HOSTS:
