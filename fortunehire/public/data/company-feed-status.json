@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30",
-  "coverage": "All 80 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "updatedAt": "2026-12-01",
+  "coverage": "All 81 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
     "connected": 57,
     "paused": 1,
-    "verification-needed": 16
+    "verification-needed": 17
   },
   "companies": [
     {
@@ -1091,6 +1091,15 @@
       "nextStep": "Monitor the bounded sample and posting freshness.",
       "officialCareerUrl": "https://jobs.slalom.com/en_US/careersmarketplace/SearchJobs",
       "reviewedAt": "2026-11-30"
+    },
+    {
+      "companyId": "stripe",
+      "company": "Stripe",
+      "status": "verification-needed",
+      "reason": "Reviewed the official company profile and careers portal. Feed verification is tracked separately.",
+      "nextStep": "Verify the employer-listed role, date, U.S. location and direct application before enabling collection.",
+      "officialCareerUrl": "https://stripe.com/careers/search",
+      "reviewedAt": "2026-12-01"
     }
   ]
 }
