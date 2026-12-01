@@ -4,9 +4,9 @@
   "coverage": "All 81 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
-    "connected": 57,
+    "connected": 58,
     "paused": 1,
-    "verification-needed": 17
+    "verification-needed": 16
   },
   "companies": [
     {
@@ -1095,9 +1095,9 @@
     {
       "companyId": "stripe",
       "company": "Stripe",
-      "status": "verification-needed",
-      "reason": "Reviewed the official company profile and careers portal. Feed verification is tracked separately.",
-      "nextStep": "Verify the employer-listed role, date, U.S. location and direct application before enabling collection.",
+      "status": "connected",
+      "reason": "Verified Stripe’s public careers inventory against its employer-linked Greenhouse first-publication dates and exact Stripe-hosted application pages. Excluded one posting that identifies Bridge as the hiring employer.",
+      "nextStep": "Monitor the bounded refresh, exact application availability, and work-location eligibility.",
       "officialCareerUrl": "https://stripe.com/careers/search",
       "reviewedAt": "2026-12-01"
     }

@@ -28,12 +28,13 @@ from crawler_rules import CrawlerRules
 from function_context import extract_function_context
 import requested_ats_feeds as ats
 import verified_career_portals as portals
+import stripe_public as stripe
 from public_listing_feeds import (
     FEEDS as PUBLIC_LISTING_FEEDS, has_application, role_id as public_listing_role_id,
     spectrum_posting_date,
 )
 
-EVIDENCE_ONLY_HOSTS = PUBLIC_LISTING_FEEDS.keys() | ats.HOSTS | portals.HOSTS
+EVIDENCE_ONLY_HOSTS = PUBLIC_LISTING_FEEDS.keys() | ats.HOSTS | portals.HOSTS | {stripe.HOST}
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY=json.loads((ROOT/'public/data/job-sources.json').read_text(encoding='utf-8'))
@@ -58,6 +59,9 @@ def safe_url(url, host):
 
 
 def job_url(url, host):
+    if host==stripe.HOST:
+        if not stripe.role_id(url): raise ValueError("Not an individual Stripe application URL")
+        return url
     if host in portals.HOSTS:
         if not portals.role_id(url,host):raise ValueError("Not an individual employer portal job URL")
         return safe_url(url,host)
@@ -92,6 +96,8 @@ def job_url(url, host):
 
 
 def posting_key(url):
+    if urllib.parse.urlsplit(url).hostname==stripe.HOST:
+        return stripe.role_id(url) or ""
     if urllib.parse.urlsplit(url).hostname == portals.SLALOM:
         return portals.role_id(url, portals.SLALOM) or ""
     if urllib.parse.urlsplit(url).hostname in ats.HOSTS:
@@ -550,7 +556,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
     remote_restriction = ''
-    if arrangement == 'remote' and company in ('cresta','ramp','slalom'):
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe'):
         from location_worksite import explicit_remote_states
         allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
         if allowed:
@@ -558,7 +564,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         if excluded:
             eligible = sorted(set(eligible).difference(excluded))
     # Generic internet/home-office requirements do not impose state residency.
-    residency_restricted=bool(remote_restriction) or bool(re.search(r'\bwithin\s+\d+\s+miles\b',description,re.I))
+    residency_restricted=bool(remote_restriction or source.get('_remoteLocationNote')) or bool(re.search(r'\bwithin\s+\d+\s+miles\b',description,re.I))
     state_words='|'.join(re.escape(s) for s in STATES.values())
     for line in description.splitlines():
         restriction=re.search(r'\b(?:must(?: not)?|required to|need to)\s+(?:currently\s+)?(?:live|reside|be located|be based)\b|\b(?:limited to|restricted to|excluding|except|not available in|not eligible in|may not be performed in)\b',line,re.I)
@@ -637,6 +643,8 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     if remote_scope=='nationwide':location_note='Remote within the U.S.'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     elif arrangement=='remote' and remote_scope=='unknown':location_note='Remote · Eligible states not verified'+(' · Employer-listed locations: '+listed_locations if listed_locations else '')
     else:location_note=listed_locations or 'Employer specifies eligible states: '+', '.join(eligible)
+    if source.get('_remoteLocationNote'):
+        location_note += ' · ' + source['_remoteLocationNote']
     if remote_restriction:
         location_note += ' · ' + remote_restriction
     job = {
@@ -736,8 +744,11 @@ class Client:
                 time.sleep(2*(attempt+1))
 
 
-def discover(client, client_factory=None):
-    special=public_search(client,client_factory or Client)
+def discover(client, client_factory=None, *, now=None):
+    client_factory = client_factory or Client
+    if client.host==stripe.HOST:
+        return stripe.discover(client, client_factory, now or datetime.now(timezone.utc), POSTING_MAX_AGE_DAYS)
+    special=public_search(client,client_factory)
     if special is not None:
         if not special:raise SourceError('Public employer search contains no verified U.S. job URLs')
         return special
@@ -997,7 +1008,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 source_cap = ats.ACTIVE_CAP if host in ats.HOSTS else 100
             if host in ats.HOSTS:
                 client.ats_company = company
-            discovered = discover(client, source_client)
+            discovered = discover(client, source_client, now=now)
             if company=='meta' or host==ats.ASHBY and company!='ramp':
                 from meta_public import discovery_order
                 client.discovery_dates=discovery_order(discovered,state.get(company,{}).get('discoveryFirstSeen',{}),now)
@@ -1006,6 +1017,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification)
             if company=='meta' or host==ats.ASHBY and company!='ramp':source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
+            if company=='stripe': result['inventory']=client.stripe_discovery
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings
             if not result['errors']:
                 result['lastSuccessfulAt']=now.isoformat()
@@ -1015,7 +1027,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
         except Exception as error:
             return failure(company, error)
     def collect_with_host_pacing(company):
-        host = SOURCES[company][0]
+        host = ats.GREENHOUSE if company=='stripe' else SOURCES[company][0]
         if host not in ats_locks:
             return collect(company)
         with ats_locks[host]:
@@ -1024,7 +1036,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             result = collect(company)
             error = next((row['error'] for row in result[3]['errors']
                           if re.search(r'\bHTTP (?:401|403|429)\b', row['error'])), None)
-            if error:
+            if error and (company!='stripe' or ats.GREENHOUSE_API in error):
                 denied[host] = error
             return result
 

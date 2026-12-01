@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-11-30T20:27:51.167832+00:00",
+  "attemptedAt": "2026-12-01T13:32:43.255409+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
@@ -976,6 +976,28 @@
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
+    },
+    "stripe": {
+      "discovered": 45,
+      "checked": 44,
+      "added": 5,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 44,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "inventory": {
+        "careersListings": 713,
+        "greenhouseListings": 765,
+        "outsideWindow": 674,
+        "nonUS": 45,
+        "unlisted": 1
+      },
+      "lastSuccessfulAt": "2026-12-01T13:32:43.255409+00:00"
     }
   }
 }
