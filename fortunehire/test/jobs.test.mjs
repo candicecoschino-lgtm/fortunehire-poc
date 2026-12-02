@@ -103,7 +103,7 @@ test('reviewed production jobs join real employers and cover all three arrangeme
 test('Florida work arrangements use actual job eligibility, not headquarters',()=>{
   assert.equal(filterJobs(jobs,filters({state:'Florida',arrangement:'on-site'}),today).length,2);
   assert.equal(filterJobs(jobs,filters({state:'Florida',arrangement:'hybrid'}),today).length,1);
-  assert.equal(filterJobs(jobs,filters({state:'Florida',arrangement:'remote'}),today).length,4);
+  assert.equal(filterJobs(jobs,filters({state:'Florida',arrangement:'remote'}),today).length,3);
   const tampa=jobs.find(j=>j.requisitionId==='2395019');assert.ok(matchesState(tampa,'Florida'));assert.equal(matchesState(tampa,'Minnesota'),false);assert.match(tampa.locationNote,/20 miles/);
 });
 test('explicit nationwide remote eligibility matches any valid state; unknown does not',()=>{
@@ -111,10 +111,12 @@ test('explicit nationwide remote eligibility matches any valid state; unknown do
   assert.equal(matchesState({...nationwide,remoteScope:'unknown',eligibleStates:[]},'Florida'),false);
 });
 
-test('state-restricted remote is a subset of Remote and preserves state eligibility',()=>{
+test('state-restricted remote has its own filter and preserves state eligibility',()=>{
   const result=filterJobs(jobs,filters({arrangement:'remote-state'}),today);
   assert.ok(result.length>0);assert.ok(result.every(j=>j.arrangement==='remote'&&j.remoteScope==='states'));
-  assert.ok(result.every(j=>filterJobs(jobs,filters({arrangement:'remote'}),today).includes(j)));
+  const remote=filterJobs(jobs,filters({arrangement:'remote'}),today);
+  assert.ok(remote.length>0);
+  assert.ok(result.every(j=>!remote.includes(j)));
   const florida=filterJobs(jobs,filters({arrangement:'remote-state',state:'Florida'}),today);
   assert.ok(florida.every(j=>j.eligibleStates.includes('Florida')));
   assert.deepEqual(readJobFilters('?arrangement=remote-state').arrangement,['remote-state']);

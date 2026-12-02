@@ -20,8 +20,8 @@ test('state and arrangement search include later-listed locations and preserve r
  assert.equal(locationSummary(job,'Michigan'),'Detroit, Michigan + 1 more location');
  assert.equal(filterJobs([job],{...f,payPosted:'1'},today).length,0);
  const remote={...job,arrangement:'remote',remoteScope:'states',eligibleStates:['Michigan']};
- assert.equal(filterJobs([remote],readJobFilters('?city=48439&state=Michigan&arrangement=remote'),today).length,1);
- assert.equal(filterJobs([remote],readJobFilters('?state=Texas&arrangement=remote'),today).length,0);
+ assert.equal(filterJobs([remote],readJobFilters('?city=48439&state=Michigan&arrangement=remote-state'),today).length,1);
+ assert.equal(filterJobs([remote],readJobFilters('?state=Texas&arrangement=remote-state'),today).length,0);
 });
 test('Posted today uses employer dates, independent of check dates, and explains when the whole feed lacks today',()=>{
  const yesterday={...job,postedAt:'2026-11-17'};

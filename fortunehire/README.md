@@ -63,4 +63,4 @@ Before calling the directory complete, verify all 500 records against appropriat
 GitHub Pages is also compatible when the contents of `public/` are published; Netlify is the primary V1 deployment target. No service-specific API is required.
 
 
-Current feed statuses for all 82 directory companies are in [company-feed-status.json](public/data/company-feed-status.json). Earlier checks are documented in [COMPANY-FEED-STATUS.md](COMPANY-FEED-STATUS.md). The State-restricted remote filter remains a subset of Remote; it does not relabel those jobs as hybrid.
+Current feed statuses for all 82 directory companies are in [company-feed-status.json](public/data/company-feed-status.json). Earlier checks are documented in [COMPANY-FEED-STATUS.md](COMPANY-FEED-STATUS.md). Select State-restricted remote for jobs limited to specified states. Select both remote options to include all remote jobs.

@@ -30,12 +30,15 @@ test('multiple functions and arrangements use OR within categories and AND betwe
 });
 
 test('multiple selected states match any supported location or remote eligibility',()=>{
- const filters=readJobFilters('?state=Michigan&state=Washington&arrangement=remote&arrangement=hybrid&arrangement=on-site');
+ const filters=readJobFilters('?state=Michigan&state=Washington&arrangement=remote&arrangement=remote-state&arrangement=hybrid&arrangement=on-site');
  assert.deepEqual(filterJobs(jobs,filters,today).map(job=>job.id).sort(),['data-remote-us','finance-hybrid-wa','it-remote-mi','ops-onsite-wa','sales-onsite']);
 });
 
-test('state-specific remote roles require confirmed eligibility while nationwide roles remain valid',()=>{
- assert.deepEqual(filterJobs(jobs,readJobFilters('?state=Michigan&arrangement=remote'),today).map(job=>job.id).sort(),['data-remote-us','it-remote-mi']);
+test('Remote and State-restricted remote can be used separately or together',()=>{
+ assert.deepEqual(filterJobs(jobs,readJobFilters('?arrangement=remote'),today).map(job=>job.id),['data-remote-unknown','data-remote-us']);
+ assert.deepEqual(filterJobs(jobs,readJobFilters('?state=Michigan&arrangement=remote'),today).map(job=>job.id),['data-remote-us']);
+ assert.deepEqual(filterJobs(jobs,readJobFilters('?state=Michigan&arrangement=remote&arrangement=remote-state'),today).map(job=>job.id),['data-remote-us','it-remote-mi']);
+ assert.deepEqual(filterJobs(jobs,readJobFilters('?state=Washington&arrangement=remote-state'),today),[]);
  assert.deepEqual(filterJobs(jobs,readJobFilters('?state=Washington&arrangement=remote'),today).map(job=>job.id),['data-remote-us']);
  assert.deepEqual(filterJobs(jobs,readJobFilters('?arrangement=remote-state'),today).map(job=>job.id),['it-remote-mi']);
 });
