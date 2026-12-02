@@ -1,4 +1,4 @@
-> Current scope: 40 connected employers within the 52-company directory. State-restricted remote is a subset of Remote and does not relabel jobs as Hybrid. See COMPANY-FEED-STATUS.md for all outcomes.
+> Current scope: 40 connected employers within the 52-company directory. Remote and State-restricted remote are separate filter options. Select both to include all remote jobs. See COMPANY-FEED-STATUS.md for all outcomes.
 
 # FortuneHire job-board implementation
 

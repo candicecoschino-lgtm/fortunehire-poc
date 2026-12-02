@@ -47,7 +47,8 @@ export function matchesState(job,state,arrangements=[]) {
   const options=job.arrangements||[job.arrangement];
   return options.some(option=>{
     const remote=option==='remote';
-    if(selected.length&&!selected.includes(option)&&!(remote&&job.remoteScope==='states'&&selected.includes('remote-state')))return false;
+    const filterOption=remote&&job.remoteScope==='states'?'remote-state':option;
+    if(selected.length&&!selected.includes(filterOption))return false;
     if(!states.length)return true;
     if(remote)return valid.length>0&&(job.remoteScope==='nationwide'||valid.some(value=>job.eligibleStates.includes(value)));
     return job.locations.some(location=>valid.includes(location.state));

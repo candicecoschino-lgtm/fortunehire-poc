@@ -34,7 +34,7 @@ Check `public/data/collection-status.json` and the workflow summary after each r
 The source registry records the exact reviewed career host and broad sector group for each employer. Sitemap indexes and translated routes are deduplicated by posting identity, with English preferred. Encoded HTML descriptions are decoded before interpreting labeled work arrangements and pay text. Generic company-wide boilerplate does not establish a role’s arrangement. Location-dependent and period-ambiguous published pay stays visible without inventing a numeric filter value. Independent hosts may collect in parallel, with each host still paced separately. Code pushes refresh existing records; scheduled and manual runs consider new candidates.
 See ARRANGEMENT-REVIEW.md for role declarations, structured location labels, false-positive protections, and bounded remote discovery hints. URL hints prioritize inspection only; they never set a job category or eligibility.
 
-Current feed coverage is recorded in [company-feed-status.json](public/data/company-feed-status.json). Earlier checks are documented in [COMPANY-FEED-STATUS.md](COMPANY-FEED-STATUS.md). The State-restricted remote filter remains a subset of Remote; it does not relabel those jobs as hybrid.
+Current feed coverage is recorded in [company-feed-status.json](public/data/company-feed-status.json). Earlier checks are documented in [COMPANY-FEED-STATUS.md](COMPANY-FEED-STATUS.md). Select State-restricted remote for jobs limited to specified states. Select both remote options to include all remote jobs.
 
 ## November 14 public portal readers
 

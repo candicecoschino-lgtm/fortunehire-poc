@@ -16,7 +16,7 @@ test('conflicts resolve to exclusion and legacy single company links work',()=>{
  const f=readJobFilters('?company=humana&companyExclude=humana');assert.deepEqual(f.company,[]);assert.deepEqual(run('?company=centene'),['centene','centene']);
 });
 test('company filters combine with state, arrangement and functions',()=>{
- assert.deepEqual(run('?company=centene&company=cvs-health&companyExclude=humana&state=Michigan&arrangement=remote&function=data&function=sales'),['centene']);
+ assert.deepEqual(run('?company=centene&company=cvs-health&companyExclude=humana&state=Michigan&arrangement=remote-state&function=data&function=sales'),['centene']);
 });
 test('include and exclude round-trip in shareable saved search URLs',()=>{
  const f=readJobFilters('?company=centene&company=cvs-health&companyExclude=humana');assert.deepEqual(readJobFilters('?'+serializeJobFilters(f)).company,f.company);assert.deepEqual(readJobFilters('?'+serializeJobFilters(f)).companyExclude,f.companyExclude);
@@ -24,7 +24,7 @@ test('include and exclude round-trip in shareable saved search URLs',()=>{
 
 test('a recently checked posting with an exact missing response stays out of active search',()=>{
  const j={...make('cresta','remote','Michigan'),postingUnavailable:true};
- assert.deepEqual(filterJobs([j],readJobFilters('?company=cresta&state=Michigan&arrangement=remote'),today),[]);
+ assert.deepEqual(filterJobs([j],readJobFilters('?company=cresta&state=Michigan&arrangement=remote-state'),today),[]);
 });
 
 test('one Ramp posting matches each arrangement only in its eligible locations',()=>{
@@ -39,5 +39,7 @@ test('one Ramp posting matches each arrangement only in its eligible locations',
  assert.equal(search('state=Michigan&arrangement=remote-state').length,0);
  Object.assign(job,{remoteScope:'states',eligibleStates:['Ohio']});
  assert.equal(search('state=Ohio&arrangement=remote-state').length,1);
+ assert.equal(search('state=Ohio&arrangement=remote').length,0);
+ assert.equal(search('state=California&arrangement=hybrid').length,1);
  assert.equal(search('state=Michigan&arrangement=remote').length,0);
 });
