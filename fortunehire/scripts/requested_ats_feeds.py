@@ -17,6 +17,7 @@ BOARDS = {
     "cresta": (GREENHOUSE, "cresta", "Cresta", "cresta.com"),
     "anthropic": (GREENHOUSE, "anthropic", "Anthropic", "www.anthropic.com"),
     "ramp": (ASHBY, "ramp", "Ramp", "ramp.com"),
+    "supabase": (ASHBY, "supabase", "Supabase", "supabase.com"),
     "openai": (ASHBY, "openai", "OpenAI", "openai.com"),
     "perplexity": (ASHBY, "Perplexity", "Perplexity", "www.perplexity.ai"),
 }
@@ -114,6 +115,50 @@ def ramp_discovery(client, board_client):
     return found, dates
 
 
+def supabase_discovery(client):
+    status, body = client.get("https://supabase.com/careers")
+    node = Document(body).find("script", id="__NEXT_DATA__") if status == 200 else None
+    if not node:
+        raise ValueError("Supabase careers inventory unavailable")
+    data = json.loads("".join(part for part in node["children"] if isinstance(part, str)))
+    groups = data.get("props", {}).get("pageProps", {}).get("jobs")
+    if not isinstance(groups, dict) or not all(isinstance(rows, list) for rows in groups.values()):
+        raise ValueError("Missing public Supabase careers inventory")
+    found, dates = {}, {}
+    for rows in groups.values():
+        for row in rows:
+            req, url = row.get("id"), row.get("jobUrl", "")
+            if (row.get("isListed") is not True or role(url) != ("supabase", req)
+                    or row.get("applyUrl") != url + "/application"):
+                continue
+            found[req] = url
+            # Ashby's publishedAt is a discovery hint. Only the verified role's
+            # JobPosting date controls eligibility for display.
+            dates[req] = original_date(row.get("publishedAt"))
+    return found, dates
+
+
+def supabase_location(row, posting):
+    label = str(posting.get("locationName") or "").strip()
+    if not label.casefold().startswith("remote, ") or posting.get("workplaceType") not in (None, "Remote"):
+        return
+    if not row.get("jobLocationType"):
+        row["jobLocationType"] = "TELECOMMUTE"
+    if label.casefold() == "remote, usa":
+        requirements = row.get("applicantLocationRequirements") or []
+        requirements = [requirements] if isinstance(requirements, dict) else requirements
+        countries = {str(item.get("name", "")).upper() for item in requirements if item.get("@type") == "Country"}
+        if not countries:
+            row["applicantLocationRequirements"] = [*requirements, {"@type": "Country", "name": "United States"}]
+        if not countries or countries.intersection(US_COUNTRIES):
+            row["_verifiedUsRemoteLocation"] = True
+    elif label.casefold() in ("remote, global", "remote, amer") or label.endswith(", US"):
+        # Broad regions establish U.S. coverage without a state-level claim.
+        # Keep any employer-listed metro restriction visible on the job.
+        row["_verifiedUsRemoteLocation"] = True
+        row["_remoteLocationNote"] = "Employer location: " + label
+
+
 def discover(client, client_factory):
     company = client.ats_company
     host, board, _, _ = BOARDS[company]
@@ -134,6 +179,8 @@ def discover(client, client_factory):
                 found[req], dates[req] = url, posted
     elif company == "ramp":
         found, dates = ramp_discovery(client, client_factory("ramp.com"))
+    elif company == "supabase":
+        found, dates = supabase_discovery(client_factory("supabase.com"))
     else:
         status, body = client.get(f"https://{host}/{board}")
         if status != 200:
@@ -294,6 +341,8 @@ def ashby_source(body, company, req, url, ramp_posting=None):
             row["_verifiedUsRemoteLocation"] = True
         if ramp_posting:
             ramp_locations(row, ramp_posting, url, req)
+    if company == "supabase":
+        supabase_location(row, posting)
     if not row.get("jobLocationType"):
         kind = {"OnSite":"ON_SITE", "Hybrid":"HYBRID", "Remote":"TELECOMMUTE"}.get(posting.get("workplaceType"))
         if kind:
@@ -318,6 +367,8 @@ def fetch(client, url, body):
         if source is None:
             return 404, ""  # A matching posting explicitly marked unlisted.
         status, application = client.get(url.rstrip("/") + "/application")
+        if company == "supabase" and status in (404, 410):
+            return status, ""
         if status != 200:
             raise ValueError("Public Ashby application unavailable")
         posting = (ashby_data(application, company).get("posting") or {})

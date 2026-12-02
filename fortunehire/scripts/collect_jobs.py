@@ -556,7 +556,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
     remote_restriction = ''
-    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe'):
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase'):
         from location_worksite import explicit_remote_states
         allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
         if allowed:
@@ -1009,13 +1009,13 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             if host in ats.HOSTS:
                 client.ats_company = company
             discovered = discover(client, source_client, now=now)
-            if company=='meta' or host==ats.ASHBY and company!='ramp':
+            if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):
                 from meta_public import discovery_order
                 client.discovery_dates=discovery_order(discovered,state.get(company,{}).get('discoveryFirstSeen',{}),now)
             refreshed, source_state, result = reconcile(company,data['jobs'],state.get(company,{}),discovered,
                 lambda url:public_fetch(client,url,source_client),now,max_new=source_max_new,cap=source_cap,
                 discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification)
-            if company=='meta' or host==ats.ASHBY and company!='ramp':source_state['discoveryFirstSeen']=client.discovery_dates
+            if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
             if company=='stripe': result['inventory']=client.stripe_discovery
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings

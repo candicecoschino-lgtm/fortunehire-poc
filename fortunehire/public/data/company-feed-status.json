@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
-  "coverage": "All 82 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "updatedAt": "2026-12-02",
+  "coverage": "All 83 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
-    "connected": 58,
+    "connected": 59,
     "paused": 1,
     "verification-needed": 17
   },
@@ -1109,6 +1109,15 @@
       "nextStep": "Confirm Databricks permission for automated verification of its career pages, or obtain an employer-approved feed with independently verifiable individual application links.",
       "officialCareerUrl": "https://www.databricks.com/company/careers/open-positions",
       "reviewedAt": "2026-12-01"
+    },
+    {
+      "companyId": "supabase",
+      "company": "Supabase",
+      "status": "connected",
+      "reason": "The public Supabase careers inventory links to matching Ashby roles and application pages. Verified role-level employer dates control the 14-day window.",
+      "nextStep": "Monitor the existing capped refresh for listing freshness and geographic evidence.",
+      "officialCareerUrl": "https://supabase.com/careers#positions",
+      "reviewedAt": "2026-12-02"
     }
   ]
 }

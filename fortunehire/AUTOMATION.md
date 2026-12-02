@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 58 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 59 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -136,3 +136,7 @@ For a local review of these sources, run `python scripts/collect_jobs.py --compa
 The collector matches the public Stripe careers index to its employer-linked Greenhouse Job Board inventory by posting ID. It uses the earlier of the original Greenhouse publication date and the verified date on Stripe’s individual role page. A listing must have a matching title and posting ID across the official role and Stripe-hosted application. The application must contain the exact Greenhouse form for that posting. The published URL opens that application. Both exact routes are checked before publication, and the normal unavailable-posting and retry rules apply.
 
 Stripe’s U.S. office labels supply verified city and state locations. An explicit U.S. remote label establishes the work arrangement. The listing’s remote distance policy and any explicit role restrictions limit eligibility, so a radius condition alone does not put the role in the Michigan state filter. Office labels leave the arrangement unspecified unless the role provides additional evidence. The regular 14-day window and per-run limits apply.
+
+## Supabase
+
+Supabase uses the public careers inventory for discovery and its employer-linked Ashby tenant for individual role and application verification. Inventory publish timestamps prioritize checks. The exact Ashby role's employer-posted date controls freshness. Remote, USA supports nationwide eligibility where the role lists no restriction. Global and Americas listings keep state eligibility unknown unless the employer provides more specific evidence. The Ashby tracking and per-run collection caps still apply.
