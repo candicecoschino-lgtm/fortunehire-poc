@@ -42,15 +42,18 @@ def apply_publication_policy(jobs):
 def explicit_remote_states(description, state_names):
     """Read complete state lists from explicit remote hiring restrictions."""
     names = {name.casefold(): name for name in state_names.values()}
+    state_list = r"(?:one of the following states:\s*)?([^.!?\n]+)"
     patterns = (
         (False, r"\b(?:(?:this|the) remote (?:role|position|job) is (?:only available|only open) in|"
-                r"(?:remote )?(?:applicants|candidates) must (?:live|reside|be based|be located) in)\s+"),
+                r"(?:remote )?(?:applicants|candidates) must (?:live|reside|be based|be located) in)\s+" + state_list),
         (True, r"\b(?:(?:this|the) (?:remote )?(?:role|position|job) (?:is not available|may not be performed) in|"
-               r"(?:remote )?(?:applicants|candidates) (?:may|must) not (?:live|reside|be based|be located) in)\s+"),
+               r"(?:remote )?(?:applicants|candidates) (?:may|must) not (?:live|reside|be based|be located) in)\s+" + state_list),
+        (False, r"\b(?:this|the) (?:remote )?(?:role|position|job) is "
+                r"(?:open|available) to (?:applicants|candidates) in\s+" + state_list + r"\s+only(?=[.!?\n]|$)"),
     )
     allowed, excluded, evidence = set(), set(), []
     for is_exclusion, pattern in patterns:
-        for match in re.finditer(pattern + r"(?:one of the following states:\s*)?([^.!?\n]+)", description, re.I):
+        for match in re.finditer(pattern, description, re.I):
             entries = re.split(r"\s*(?:[,;]|\band\b|\bor\b)\s*", match[1])
             states = [state_names.get(part) or names.get(part.casefold()) for part in map(str.strip, entries) if part]
             if states and all(states):

@@ -20,7 +20,7 @@ GREENHOUSE_ROLE = "https://job-boards.greenhouse.io/anthropic/jobs/12345"
 ASHBY_ROLE = f"https://jobs.ashbyhq.com/openai/{ASHBY_ID}"
 
 
-def ashby_page(company, *, include_posting=True, **fields):
+def ashby_page(company, *, include_posting=True, schema_fields=None, **fields):
     _, board, name, corporate = ats.BOARDS[company]
     posting = {
         "id": ASHBY_ID, "title": "Synthetic role", "isListed": True,
@@ -42,6 +42,7 @@ def ashby_page(company, *, include_posting=True, **fields):
             "addressCountry": "US", "addressLocality": "San Francisco", "addressRegion": "CA",
         }},
     }
+    schema.update(schema_fields or {})
     return ('<script>window.__appData = ' + json.dumps(data) + ';</script>'
             '<script type="application/ld+json">' + json.dumps(schema) + '</script>')
 
@@ -58,6 +59,58 @@ def greenhouse_detail(**fields):
 
 
 class RequestedAtsFeedTests(TestCase):
+    def test_supabase_uses_careers_inventory_and_only_exact_listed_role_ids(self):
+        url = f"https://jobs.ashbyhq.com/supabase/{ASHBY_ID}"
+        job = {"id": ASHBY_ID, "jobUrl": url, "applyUrl": url + "/application",
+               "isListed": True, "publishedAt": "2026-11-20T01:00:00Z"}
+        invalid = dict(job, id="916fa6f6-f441-43c6-9769-27e4bf0b2cca",
+                       jobUrl=url[:-1] + "a", applyUrl=url + "/application")
+        data = {"props": {"pageProps": {"jobs": {"Engineering": [job, invalid]}}}}
+        website = Mock()
+        website.get.return_value = (200, '<script id="__NEXT_DATA__" type="application/json">'
+                                    + json.dumps(data) + '</script>')
+        client = Mock(host=ats.ASHBY, ats_company="supabase")
+        self.assertEqual(public_search(client, Mock(return_value=website)), {ASHBY_ID: url})
+        website.get.assert_called_once_with("https://supabase.com/careers")
+        self.assertEqual(client.discovery_dates, {ASHBY_ID: "2026-11-19"})
+
+    def test_supabase_exact_application_missing_uses_normal_closure_signals(self):
+        url = f"https://jobs.ashbyhq.com/supabase/{ASHBY_ID}"
+        client = Mock(host=ats.ASHBY, ats_company="supabase")
+        detail = ashby_page("supabase")
+        for status in (404, 410):
+            client.get.side_effect = [(200, detail), (status, "")]
+            self.assertEqual(public_fetch(client, url, Mock()), (status, ""))
+        client.get.side_effect = [(200, detail), collector.SourceError("Employer request failed: HTTP 403")]
+        with self.assertRaises(collector.SourceError):
+            public_fetch(client, url, Mock())
+
+    def test_supabase_remote_scope_depends_on_role_location_and_state_restrictions(self):
+        url = f"https://jobs.ashbyhq.com/supabase/{ASHBY_ID}"
+        for label, description, scope, states in (
+            ("Remote, USA", "", "nationwide", []),
+            ("Remote, Global", "", "unknown", []),
+            ("Remote, AMER", "", "unknown", []),
+            ("Remote, USA", "This role is open to candidates in Michigan and Ohio only.", "states", ["Michigan", "Ohio"]),
+            ("Remote, USA", "Candidates must be based in the San Francisco Bay Area, California.", "unknown", []),
+            ("Remote", "", None, []),
+            ("Remote, EMEA", "", None, []),
+        ):
+            with self.subTest(label=label, description=description):
+                detail = ashby_page("supabase", workplaceType="Remote", locationName=label,
+                                    schema_fields={"jobLocation": [], "description": description})
+                client = Mock(host=ats.ASHBY, ats_company="supabase")
+                client.get.return_value = (200, detail)
+                _, body = public_fetch(client, url, Mock())
+                job = collector.normalize_posting(body, url, "supabase", NOW)
+                if scope is None:
+                    self.assertIsNone(job)
+                else:
+                    self.assertEqual((job["arrangement"], job["remoteScope"], job["eligibleStates"]),
+                                     ("remote", scope, states))
+                self.assertEqual([call.args[0] for call in client.get.call_args_list],
+                                 [url, url + "/application"])
+
     def test_matching_unlisted_ashby_posting_skips_application(self):
         client = Mock(host=ats.ASHBY, ats_company="openai")
         client.get.return_value = (200, ashby_page("openai", isListed=False))

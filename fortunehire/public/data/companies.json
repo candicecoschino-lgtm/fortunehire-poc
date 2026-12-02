@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "82 reviewed employers, including 72 from the 2026 Fortune 500 and ten additional companies.",
+  "coverage": "83 reviewed employers, including 72 from the 2026 Fortune 500 and eleven additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1350,6 +1350,29 @@
         {
           "label": "Databricks headquarters announcement",
           "url": "https://www.databricks.com/blog/databricks-doubles-down-ai-products-opens-new-235000-square-foot-san-francisco-headquarters"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "industry": "Database and Developer Software",
+      "headquarters": {
+        "city": "Singapore",
+        "state": "Singapore"
+      },
+      "careerUrl": "https://jobs.ashbyhq.com/supabase",
+      "profileSource": "https://supabase.com/company",
+      "reviewedAt": "2026-12-02",
+      "verificationNote": "Supabase describes itself as a remote-first Postgres developer platform with no offices. Its SEC filing lists Singapore as its principal place of business. Its careers page links to individual Ashby postings.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://supabase.com/careers#positions"
+        },
+        {
+          "label": "Principal place of business (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1829334/000182933426000001/xslFormDX01/primary_doc.xml"
         }
       ]
     }
