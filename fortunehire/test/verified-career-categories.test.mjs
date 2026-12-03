@@ -24,3 +24,13 @@ test('GE Vernova distinguishes tool inventory and process operations from genera
   assert.equal(result.primaryFunction,'operations');
   assert.equal(result.basis,'responsibilities');
 });
+
+test('Reddit creative strategy roles use advertising responsibilities as Marketing evidence', () => {
+  const title = 'Creative Strategist';
+  const posting = {
+    companyId: 'reddit', title,
+    functionContext: {version: 2, duties: ['Develop campaign concepts that solve complex marketing challenges.'], requiredSkills: [], preferredSkills: []},
+  };
+  assert.equal(jobFunctionResult(posting).primaryFunction, 'marketing');
+  assert.equal(jobFunctionResult({companyId: 'reddit', title}).primaryFunction, 'other');
+});

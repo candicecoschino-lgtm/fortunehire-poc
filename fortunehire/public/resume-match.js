@@ -1,5 +1,5 @@
 import {dutyRules} from './function-duties.js';
-import {isCurrent, matchesState, todayInNewYork} from './jobs.js';
+import {isSearchCurrent, matchesState, todayInNewYork} from './jobs.js';
 
 export const MATCH_LIMIT = 20;
 export const FEEDBACK_LABELS = ['Relevant', 'Maybe', 'Not Relevant'];
@@ -193,14 +193,12 @@ function pairEvidence(postings, profile, frequency, catalogSize) {
 }
 
 function eligible(job, options, today) {
-  if (job.organizerUnavailable || !isCurrent(job, today)) return false;
-  if (options.arrangement && (job.arrangement !== options.arrangement || job.arrangementBasis === 'listed-location')) return false;
-  if (options.state && !matchesState(job, options.state)) return false;
-  return true;
+  if (job.organizerUnavailable || !isSearchCurrent(job, today)) return false;
+  if (options.arrangement === 'on-site' && job.arrangementBasis === 'listed-location') return false;
+  return matchesState(job, options.state, options.arrangement);
 }
 
 export function rankMatches(jobs, profile, options = {}, today = todayInNewYork()) {
-  const qualificationMode = options.qualifications instanceof Map;
   const candidates = [...new Map(jobs.filter(job => eligible(job, options, today)).map(job => [job.id, job])).values()];
   const frequency = new Map();
   for (const job of candidates) {
@@ -210,36 +208,23 @@ export function rankMatches(jobs, profile, options = {}, today = todayInNewYork(
   const matches = [];
   for (const job of candidates) {
     const context = job.functionContext;
-    if (qualificationMode) {
-      const evidence = options.qualifications.get(job.id) || [];
-      const requirements = evidence.filter(item => item.kind === 'required')
-        .map(item => qualificationStatus(item, profile));
-      const preferred = evidence.filter(item => item.kind === 'preferred')
-        .map(item => qualificationStatus(item, profile)).filter(item => item.fact);
-      const supported = requirements.filter(item => item.status === 'Supported by your profile').length;
-      const related = requirements.filter(item => ['Related experience', 'Named in résumé'].includes(item.status)).length;
-      const gaps = requirements.filter(item => item.status === 'Gap').length;
-      if (!supported && !related && !preferred.length) continue;
-      const category = requirements.length > 0 && supported === requirements.length
-        ? 'Strong evidence' : 'Needs verification';
-      const strength = Math.min(3, supported) * 4 + Math.min(3, related) * 2 + Math.min(2, preferred.length);
-      const duties = pairEvidence(context?.duties || [], profile, frequency, candidates.length);
-      matches.push({job, duties, requirements, preferred, category, gaps, strength});
-      continue;
-    }
-    if (!context) continue;
-    const duties = pairEvidence(context.duties, profile, frequency, candidates.length);
-    const requirements = (context.requiredSkills || []).map(item => requirementStatus(item, profile));
-    const preferred = (context.preferredSkills || []).map(item => requirementStatus(item, profile))
-      .filter(item => item.status === 'Supported by your profile');
+    const duties = pairEvidence(context?.duties || [], profile, frequency, candidates.length);
+    const evidence = options.qualifications?.get(job.id) || [];
+    const requirements = evidence.length
+      ? evidence.filter(item => item.kind === 'required').map(item => qualificationStatus(item, profile))
+      : (context?.requiredSkills || []).map(item => requirementStatus(item, profile));
+    const preferred = evidence.length
+      ? evidence.filter(item => item.kind === 'preferred').map(item => qualificationStatus(item, profile)).filter(item => item.fact)
+      : (context?.preferredSkills || []).map(item => requirementStatus(item, profile))
+        .filter(item => item.status === 'Supported by your profile');
     const supported = requirements.filter(item => item.status === 'Supported by your profile').length;
+    const related = requirements.filter(item => ['Related experience', 'Named in résumé'].includes(item.status)).length;
     const gaps = requirements.filter(item => item.status === 'Gap').length;
-    if (!duties.length && !supported) continue;
-    const direct = duties.some(duty => duty.phrases.length && duty.shared.length);
-    const category = gaps || !requirements.length || !duties.length ? 'Needs verification'
-      : direct || supported ? 'Strong evidence' : 'Transferable potential';
+    if (!duties.length && !supported && !related && !preferred.length) continue;
+    const strong = evidence.length && requirements.length && supported === requirements.length;
+    const category = strong ? 'Strong evidence' : 'Needs verification';
     const strength = duties.reduce((sum, duty) => sum + duty.weight, 0)
-      + Math.min(3, supported) * 4 + Math.min(2, preferred.length);
+      + Math.min(3, supported) * 4 + Math.min(3, related) * 2 + Math.min(2, preferred.length);
     matches.push({job, duties, requirements, preferred, category, gaps, strength});
   }
   return matches.sort((a, b) => a.gaps - b.gaps || b.strength - a.strength

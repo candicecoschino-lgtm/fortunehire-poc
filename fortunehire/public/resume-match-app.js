@@ -19,29 +19,36 @@ let matches = [];
 let catalog;
 let extraction;
 let run = 0;
+let matching = false;
 for (const state of US_STATES) {
   const option = create('option', state);
   option.value = state;
   stateInput.append(option);
 }
 
-async function loadCatalog() {
-  catalog ??= Promise.all(['jobs', 'companies'].map(async name => {
-    const response = await fetch(new URL(`./data/${name}.json`, import.meta.url), {credentials: 'omit'});
-    if (!response.ok) throw new Error('Catalog unavailable');
-    return response.json();
-  })).then(async ([payload, companies]) => {
-    const jobs = validateJobs(payload, companies.companies);
-    const response = await fetch(new URL('./data/resume-qualifications.json', import.meta.url), {credentials: 'omit'});
-    if (!response.ok) throw new Error('Qualification evidence unavailable');
-    const qualifications = qualificationIndex(await response.json(), jobs);
-    if (!qualifications.size) throw new Error('Qualification evidence unavailable');
-    return {jobs, qualifications};
-  }).catch(error => {
-    catalog = undefined;
-    throw error;
-  });
+async function readCatalogFile(name) {
+  const response = await fetch(new URL(`./data/${name}.json`, import.meta.url), {credentials: 'omit'});
+  if (!response.ok) throw new Error('Catalog unavailable');
+  return response.json();
+}
+
+function loadCatalog() {
+  catalog ??= Promise.all(['jobs', 'companies'].map(readCatalogFile))
+    .then(([payload, companies]) => validateJobs(payload, companies.companies))
+    .catch(error => {
+      catalog = undefined;
+      throw error;
+    });
   return catalog;
+}
+
+let qualificationFile;
+function loadQualifications() {
+  qualificationFile ??= readCatalogFile('resume-qualifications').catch(() => {
+    qualificationFile = undefined;
+    return null;
+  });
+  return qualificationFile;
 }
 
 function updateSummary() {
@@ -155,6 +162,7 @@ function clearResults() {
 
 function clearSession() {
   run++;
+  matching = false;
   extraction?.abort();
   extraction = undefined;
   fileInput.value = '';
@@ -167,11 +175,25 @@ function clearSession() {
   clearResults();
 }
 
+for (const input of [profileInput, stateInput, arrangementInput]) {
+  input.addEventListener('input', () => {
+    if (!matching) return;
+    run++;
+    matching = false;
+    findButton.disabled = Boolean(extraction);
+    get('match-status').textContent = 'Your résumé or filters changed. Run the match again.';
+  });
+}
+
 fileInput.addEventListener('change', async () => {
   extraction?.abort();
   const file = fileInput.files[0];
   fileInput.value = '';
   if (!file) return;
+  run++;
+  matching = false;
+  clearResults();
+  get('match-status').textContent = '';
   const controller = new AbortController();
   extraction = controller;
   const timeout = setTimeout(() => controller.abort(new DOMException('Read timed out', 'TimeoutError')), 15_000);
@@ -207,29 +229,34 @@ findButton.addEventListener('click', async () => {
   }
   if (feedback.size && !window.confirm('Start a new match run and clear feedback from this run?')) return;
   const current = ++run;
+  matching = true;
   clearResults();
   findButton.disabled = true;
   get('match-status').textContent = 'Checking the verified job catalog…';
   try {
-    const {jobs, qualifications} = await loadCatalog();
+    const [jobs, qualificationData] = await Promise.all([loadCatalog(), loadQualifications()]);
     if (current !== run) return;
     matches = rankMatches(jobs, readProfile(profileInput.value), {
-      state: stateInput.value, arrangement: arrangementInput.value, qualifications,
+      state: stateInput.value, arrangement: arrangementInput.value,
+      qualifications: qualificationIndex(qualificationData, jobs),
     });
     if (!matches.length) {
-      get('match-status').textContent = 'No current jobs with available qualification evidence matched your résumé and filters.';
+      get('match-status').textContent = 'No current jobs matched the experience and filters you selected. Try another work arrangement, a wider location, or add specific duties to your résumé text.';
       return;
     }
     get('match-status').textContent = matches.length < 20
-      ? `Only ${matches.length} current jobs had enough evidence to recommend.` : 'Found 20 evidence-based recommendations.';
+      ? `${matches.length} current ${matches.length === 1 ? 'job matched' : 'jobs matched'} your experience.` : 'Found 20 evidence-based recommendations.';
     get('match-list').append(...matches.map(matchCard));
     updateSummary();
     get('match-results').hidden = false;
     get('results-heading').focus();
   } catch {
-    if (current === run) get('match-status').textContent = 'The local job catalog or qualification evidence could not be loaded. Try again.';
+    if (current === run) get('match-status').textContent = 'The job catalog could not be loaded. Try again.';
   } finally {
-    if (current === run) findButton.disabled = Boolean(extraction);
+    if (current === run) {
+      matching = false;
+      findButton.disabled = Boolean(extraction);
+    }
   }
 });
 
