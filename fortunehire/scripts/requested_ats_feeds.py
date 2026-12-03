@@ -15,6 +15,8 @@ GREENHOUSE = "job-boards.greenhouse.io"
 GREENHOUSE_API = "boards-api.greenhouse.io"
 BOARDS = {
     "cresta": (GREENHOUSE, "cresta", "Cresta", "cresta.com"),
+    "chime": (GREENHOUSE, "chime", "Chime Financial, Inc", "chime.com"),
+    "reddit": (GREENHOUSE, "reddit", "Reddit", "redditinc.com"),
     "anthropic": (GREENHOUSE, "anthropic", "Anthropic", "www.anthropic.com"),
     "ramp": (ASHBY, "ramp", "Ramp", "ramp.com"),
     "supabase": (ASHBY, "supabase", "Supabase", "supabase.com"),
@@ -59,6 +61,16 @@ def original_date(value):
     except (TypeError, ValueError):
         pass
     return ""
+
+
+def greenhouse_role_url(url, company, req):
+    """Normalize only Chime's reviewed alias for its exact Greenhouse posting."""
+    if company == "chime" and url in (
+        f"https://boards.greenhouse.io/chime/jobs/{req}?gh_jid={req}",
+        f"https://{GREENHOUSE}/chime/jobs/{req}?gh_jid={req}",
+    ):
+        return f"https://{GREENHOUSE}/chime/jobs/{req}"
+    return url
 
 
 def greenhouse_json(client, board, suffix=""):
@@ -172,8 +184,8 @@ def discover(client, client_factory):
         if not isinstance(rows, list) or (data.get("meta") or {}).get("total") != len(rows):
             raise ValueError("Incomplete public Greenhouse job inventory")
         for row in rows:
-            url = row.get("absolute_url", "")
             req = str(row.get("id", ""))
+            url = greenhouse_role_url(row.get("absolute_url", ""), company, req)
             posted = original_date(row.get("first_published"))
             if posted and row.get("internal_job_id") and role(url) == (company, req):
                 found[req], dates[req] = url, posted
@@ -209,10 +221,14 @@ def greenhouse_source(body, row, company, req, url):
     title = doc.find("h1")
     form = doc.find("form", id="application-form")
     title_text = " ".join(text(title).split()) if title else ""
+    form_action = f"/{board}/jobs/{req}"
+    valid_actions = {form_action}
+    if company == "chime":
+        valid_actions.add(f"{form_action}?gh_jid={req}")
     if (row.get("id") != int(req) or row.get("company_name") != name
-            or role(row.get("absolute_url", "")) != (company, req)
+            or role(greenhouse_role_url(row.get("absolute_url", ""), company, req)) != (company, req)
             or not title_text or title_text != " ".join(str(row.get("title", "")).split())
-            or not form or form["attrs"].get("action") != f"/{board}/jobs/{req}"):
+            or not form or form["attrs"].get("action") not in valid_actions):
         raise ValueError("Conflicting Greenhouse job identity or missing application")
     posted = original_date(row.get("first_published"))
     if not posted:
@@ -220,7 +236,7 @@ def greenhouse_source(body, row, company, req, url):
     labels = re.split(r"[|;]", (row.get("location") or {}).get("name") or "")
     locations = []
     for label in labels:
-        city, separator, state = label.strip().rpartition(",")
+        city, separator, state = label.strip().removesuffix(", USA").rpartition(",")
         if separator and US_OFFICES.get(city.strip()) == state.strip():
             locations.append({"address": {"addressCountry": "US", "addressRegion": state.strip(),
                                           "addressLocality": city.strip()}})
@@ -251,7 +267,17 @@ def greenhouse_source(body, row, company, req, url):
                             if item.get("name") == "Employment Type"}
         if len(employment_types) == 1:
             source["employmentType"] = employment_types.pop()
-    if not row.get("requisition_id"):
+    if company == "reddit" and [label.strip() for label in labels] == ["Remote - United States"]:
+        source.update(jobLocationType="TELECOMMUTE", _verifiedUsRemoteLocation=True)
+    if company in {"chime", "reddit"}:
+        # Multiple location-specific postings can share the same requisition.
+        source["identifier"] = {"value": req}
+        if company == "chime":
+            team = next((item.get("value") for item in (row.get("metadata") or [])
+                         if item.get("name") == "Careers Page - Team"), None)
+            if isinstance(team, str):
+                source["occupationalCategory"] = team
+    if company in {"chime", "reddit"} or not row.get("requisition_id"):
         source["_identifierType"] = "posting-id"
     deadline = original_date(row.get("application_deadline"))
     if deadline:

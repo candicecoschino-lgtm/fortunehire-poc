@@ -1,14 +1,14 @@
 # FortuneHire proof of concept
 
-**Directory branding:** the company directory uses locally hosted official-site brand icons for 76 of the 83 reviewed employers. Adobe, Cresta, Databricks, Intel, Slalom, Stripe, and Warner Bros. Discovery retain the initials fallback because a suitable icon could not be approved or obtained. Sources and review dates are recorded in `public/data/company-logos.json` and linked from each card. Icons load as they come into view; company initials remain the fallback if a file is unavailable. The directory makes no external logo-service requests. This visual update does not change job collection.
+**Directory branding:** the company directory uses locally hosted official-site brand icons for 78 of the 85 reviewed employers. Adobe, Cresta, Databricks, Intel, Slalom, Stripe, and Warner Bros. Discovery retain the initials fallback because a suitable icon could not be approved or obtained. Sources and review dates are recorded in `public/data/company-logos.json` and linked from each card. Icons load as they come into view; company initials remain the fallback if a file is unavailable. The directory makes no external logo-service requests. This visual update does not change job collection.
 
-**Automation pilot:** 59 reviewed employers have enabled first-party career-page and public-search connections, with twice-daily GitHub checks and bounded U.S. collection. See [FEED-EXPANSION.md](FEED-EXPANSION.md) for the 52-employer audit and [AUTOMATION.md](AUTOMATION.md) for limits and lifecycle behavior. The company directory and connected job coverage are separate.
+**Automation pilot:** 61 reviewed employers have enabled first-party career-page and public-search connections, with twice-daily GitHub checks and bounded U.S. collection. See [FEED-EXPANSION.md](FEED-EXPANSION.md) for the 52-employer audit and [AUTOMATION.md](AUTOMATION.md) for limits and lifecycle behavior. The company directory and connected job coverage are separate.
 
-**Current product:** the main page is now an individual-job board with State and Work arrangement first, plus company, industry, sector, job type, posted minimum pay and travel filtering. See [JOB-BOARD-SPEC.md](JOB-BOARD-SPEC.md) for current behavior and [JOB-DATA-REVIEW.md](JOB-DATA-REVIEW.md) for coverage, sourcing and maintenance. The 83-company directory is preserved at `public/companies.html`. The directory-specific notes below describe that secondary page.
+**Current product:** the main page is now an individual-job board with State and Work arrangement first, plus company, industry, sector, job type, posted minimum pay and travel filtering. See [JOB-BOARD-SPEC.md](JOB-BOARD-SPEC.md) for current behavior and [JOB-DATA-REVIEW.md](JOB-DATA-REVIEW.md) for coverage, sourcing and maintenance. The 85-company directory is preserved at `public/companies.html`. The directory-specific notes below describe that secondary page.
 
 A static, independent employer directory. Search names and combine company, industry, headquarters state, and headquarters city filters. Open the employer's own career page to find jobs and work arrangements. No accounts, personal data, uploads, or tracking. Directory filters describe headquarters; job filters use evidence from individual employer postings.
 
-**Coverage:** 83 reviewed employers, including 72 from the 2026 Fortune 500 and eleven additional companies. Every record links to its company profile and official careers page and shows its review date. Cards with verified Fortune 500 membership also link to the ranking source. No rankings, financial figures, or company descriptions are republished. Brand icons are sourced separately as described above.
+**Coverage:** 85 reviewed employers, including 72 from the 2026 Fortune 500 and thirteen additional companies. Every record links to its company profile and official careers page and shows its review date. Cards with verified Fortune 500 membership also link to the ranking source. No rankings, financial figures, or company descriptions are republished. Brand icons are sourced separately as described above.
 
 ## Preview and checks
 
@@ -34,10 +34,10 @@ Quick alternative: drag the **public** folder into Netlify's manual deployment f
 
 ## Deployment smoke checks
 
-- Header and cards load; there are 83 companies with no filters. Check desktop and a narrow phone window.
+- Header and cards load; there are 85 companies with no filters. Check desktop and a narrow phone window.
 - Search `micro` → Microsoft; change case → same result.
 - Clear. Select General Merchandisers + Washington → Costco Wholesale.
-- Select Apple + Minnesota → no results. Clear all filters restores 83 cards.
+- Select Apple + Minnesota → no results. Clear all filters restores 85 cards.
 - Select Atlanta → Coca-Cola, Delta Air Lines, Home Depot and UPS. This is headquarters filtering, not job location filtering.
 - Sort Z–A. Copy the URL into a fresh tab and reload: selections, sorting and results persist.
 - Tab through controls, open a source disclosure with the keyboard, and follow an official career link. It should open a new tab with the employer's site.

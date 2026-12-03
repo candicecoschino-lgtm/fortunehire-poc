@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "83 reviewed employers, including 72 from the 2026 Fortune 500 and eleven additional companies.",
+  "coverage": "85 reviewed employers, including 72 from the 2026 Fortune 500 and thirteen additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1373,6 +1373,44 @@
         {
           "label": "Principal place of business (SEC filing)",
           "url": "https://www.sec.gov/Archives/edgar/data/1829334/000182933426000001/xslFormDX01/primary_doc.xml"
+        }
+      ]
+    },
+    {
+      "id": "chime",
+      "name": "Chime",
+      "industry": "Financial Technology",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/chime",
+      "profileSource": "https://investors.chime.com/static-files/3839390c-6ed2-4eab-b27c-7bd415721432",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "The employer’s careers site lists openings on this public Greenhouse tenant. Headquarters verified in the company’s annual filing.",
+      "supportingSources": [
+        {
+          "label": "Employer careers site",
+          "url": "https://careers.chime.com/"
+        }
+      ]
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "industry": "Internet Services and Retailing",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/reddit",
+      "profileSource": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000062/redditinc10-k2025.pdf",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "The employer’s careers site lists openings on this public Greenhouse tenant. Headquarters verified in the company’s annual filing.",
+      "supportingSources": [
+        {
+          "label": "Employer careers site",
+          "url": "https://redditinc.com/careers"
         }
       ]
     }

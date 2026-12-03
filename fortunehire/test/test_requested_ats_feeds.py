@@ -59,6 +59,37 @@ def greenhouse_detail(**fields):
 
 
 class RequestedAtsFeedTests(TestCase):
+    def test_chime_posting_keeps_exact_location_id_when_requisition_is_shared(self):
+        url = f"https://{ats.GREENHOUSE}/chime/jobs/12345"
+        alias = "https://boards.greenhouse.io/chime/jobs/12345?gh_jid=12345"
+        row = greenhouse_detail(company_name="Chime Financial, Inc", absolute_url=alias,
+                                location={"name": "Chicago, IL, USA"})
+        page = '<h1>Synthetic role</h1><form id="application-form" action="/chime/jobs/12345?gh_jid=12345"></form>'
+        client = Mock(host=ats.GREENHOUSE, ats_company="chime")
+        api = Mock()
+        api.get.return_value = (200, json.dumps({"jobs": [row], "meta": {"total": 1}}))
+        self.assertEqual(public_search(client, Mock(return_value=api)), {"12345": url})
+        data = ats.greenhouse_source(page, row, "chime", "12345", url)
+        self.assertEqual(data["identifier"], {"value": "12345"})
+        self.assertEqual(data["_identifierType"], "posting-id")
+        self.assertEqual(data["jobLocation"][0]["address"]["addressRegion"], "IL")
+        with self.assertRaises(ValueError):
+            ats.greenhouse_source(page, dict(row, absolute_url=alias.replace("gh_jid=12345", "gh_jid=54321")),
+                                  "chime", "12345", url)
+
+    def test_reddit_uses_explicit_us_remote_label_and_posting_id(self):
+        url = f"https://{ats.GREENHOUSE}/reddit/jobs/12345"
+        row = greenhouse_detail(company_name="Reddit", absolute_url=url,
+                                location={"name": "Remote - United States"})
+        page = '<h1>Synthetic role</h1><form id="application-form" action="/reddit/jobs/12345"></form>'
+        data = ats.greenhouse_source(page, row, "reddit", "12345", url)
+        self.assertEqual(data["jobLocationType"], "TELECOMMUTE")
+        self.assertTrue(data["_verifiedUsRemoteLocation"])
+        self.assertEqual(data["identifier"], {"value": "12345"})
+        canada = ats.greenhouse_source(page, dict(row, location={"name": "Remote - Canada"}),
+                                      "reddit", "12345", url)
+        self.assertNotIn("_verifiedUsRemoteLocation", canada)
+
     def test_supabase_uses_careers_inventory_and_only_exact_listed_role_ids(self):
         url = f"https://jobs.ashbyhq.com/supabase/{ASHBY_ID}"
         job = {"id": ASHBY_ID, "jobUrl": url, "applyUrl": url + "/application",

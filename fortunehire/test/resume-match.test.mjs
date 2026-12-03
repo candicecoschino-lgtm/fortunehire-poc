@@ -12,7 +12,7 @@ const job = (id, duties, overrides = {}) => ({
   ...overrides,
 });
 
-test('qualification mode ranks demonstrated work on an Amazon equivalency path and skips stale or missing evidence', () => {
+test('matching uses current qualifications and falls back to verified duties when evidence is stale or missing', () => {
   const amazon = job('amazon-123', [], {sourceHash: 'current'});
   const stale = job('stale', ['Develop Python tools for data pipelines.'], {sourceHash: 'changed'});
   const uncovered = job('uncovered', ['Develop Python tools for data pipelines.']);
@@ -28,9 +28,15 @@ test('qualification mode ranks demonstrated work on an Amazon equivalency path a
     [amazon.id]: {catalogSourceHash: 'current', evidence},
     [stale.id]: {catalogSourceHash: 'old', evidence},
   }}, jobs);
-  const [match, ...others] = rankMatches(jobs, readProfile('Built data pipelines using Python.'), {qualifications}, today);
-  assert.deepEqual(others, []);
-  assert.equal(match.job.id, amazon.id);
+  const results = rankMatches(jobs, readProfile('Built data pipelines using Python.'), {qualifications}, today);
+  const match = results.find(result => result.job.id === amazon.id);
+  const dutyMatches = results.filter(result => result.job.id !== amazon.id);
+  assert.deepEqual(dutyMatches.map(result => result.job.id), ['stale', 'uncovered']);
+  for (const result of dutyMatches) {
+    assert.equal(result.category, 'Needs verification');
+    assert.deepEqual(result.requirements, []);
+    assert.equal(result.duties.length, 1);
+  }
   assert.deepEqual(match.requirements.map(({status}) => status), ['Related experience', 'Unverified']);
   assert.equal(match.requirements[0].posting, degree);
   assert.equal(match.preferred[0].posting, 'Python');
@@ -135,6 +141,10 @@ test('current verified catalog rules apply and strict state selection excludes u
   ];
   assert.deepEqual(rankMatches(jobs, profile, {state: 'Washington'}, today).map(result => result.job.id),
     ['inferred-wa', 'nationwide', 'verified-wa']);
+  assert.deepEqual(rankMatches(jobs, profile, {state: 'Texas', arrangement: 'remote-state'}, today).map(result => result.job.id),
+    ['other-remote']);
+  assert.deepEqual(rankMatches(jobs, profile, {state: 'Texas', arrangement: 'remote'}, today).map(result => result.job.id),
+    ['nationwide']);
   assert.deepEqual(rankMatches(jobs, profile, {state: 'Washington', arrangement: 'on-site'}, today).map(result => result.job.id),
     ['verified-wa']);
 });

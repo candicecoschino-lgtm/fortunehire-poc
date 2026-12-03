@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
-  "coverage": "All 83 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "updatedAt": "2026-12-03",
+  "coverage": "All 85 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
-    "connected": 59,
+    "connected": 61,
     "paused": 1,
     "verification-needed": 17
   },
@@ -1118,6 +1118,24 @@
       "nextStep": "Monitor the existing capped refresh for listing freshness and geographic evidence.",
       "officialCareerUrl": "https://supabase.com/careers#positions",
       "reviewedAt": "2026-12-02"
+    },
+    {
+      "companyId": "chime",
+      "company": "Chime",
+      "status": "connected",
+      "reason": "Official Greenhouse first-published dates and exact application pages verified.",
+      "nextStep": "Monitor scheduled collection, posting freshness and role coverage.",
+      "officialCareerUrl": "https://job-boards.greenhouse.io/chime",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "reddit",
+      "company": "Reddit",
+      "status": "connected",
+      "reason": "Official Greenhouse first-published dates and exact application pages verified.",
+      "nextStep": "Monitor scheduled collection, posting freshness and role coverage.",
+      "officialCareerUrl": "https://job-boards.greenhouse.io/reddit",
+      "reviewedAt": "2026-12-03"
     }
   ]
 }

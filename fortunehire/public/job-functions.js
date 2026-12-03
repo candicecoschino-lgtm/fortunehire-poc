@@ -130,6 +130,10 @@ function verifiedPortalFunction(job, duties) {
     const software=duties.filter(duty=>/\bsoftware (?:engineering|architecture|development)\b|\b(?:build|write|maintain) .{0,45}\bcode\b/i.test(duty));
     if (software.length) return makeResult('software','responsibilities',software);
   }
+  if (job.companyId==='reddit' && /^(?:creative strategist|manager, creative strategy)$/i.test(title.trim())) {
+    const advertising=duties.filter(duty=>/\bcampaign concepts?\b.*\bmarketing\b|\bsupporting (?:priority )?advertisers\b/i.test(duty));
+    if (advertising.length) return makeResult('marketing','responsibilities',advertising);
+  }
   if (job.companyId==='ge-vernova') {
     if (/\btool crib (?:attendant|technician)\b/i.test(title)) return makeResult('logistics','job title',[title]);
     if (/\bcores and castings materials internship\b/i.test(title)) {
