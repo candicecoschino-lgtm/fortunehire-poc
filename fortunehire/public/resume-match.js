@@ -2,7 +2,6 @@ import {dutyRules} from './function-duties.js';
 import {isSearchCurrent, matchesState, todayInNewYork} from './jobs.js';
 
 export const MATCH_LIMIT = 20;
-export const FEEDBACK_LABELS = ['Relevant', 'Maybe', 'Not Relevant'];
 export const MAX_PROFILE_LENGTH = 60_000;
 
 // Task concepts describe work that can carry across occupations and industries.
@@ -13,19 +12,27 @@ const activities = {
   'Process improvement': /\b(?:process improvement|continuous improvement|workflow (?:improvement|redesign|optimization)|improv\w* (?:\w+ ){0,3}(?:processes|workflows|cycle time)|reduc\w* (?:\w+ ){0,3}(?:bottlenecks|rework|cycle times?)|standardiz\w* (?:\w+ ){0,3}(?:processes|workflows|procedures)|streamlin\w* (?:\w+ ){0,3}(?:processes|workflows|operations))\b/i,
   'Technology rollout and adoption': /\b(?:(?:software|systems?|technology|platform|CRM) rollout|technology adoption|product adoption|platform adoption|user adoption|customer adoption|roll(?:ed|ing)? out (?:\w+ ){0,4}(?:software|tools?|systems?|platforms?|CRM|technology)|implement\w* (?:\w+ ){0,4}(?:software|platforms?|CRM|systems?)|change management|go-live readiness)\b/i,
   'Customer relationship ownership': /\b(?:(?:customer|client|account) (?:relationships?|retention|renewals?|outcomes?)|account (?:plans?|portfolios?)|business reviews? (?:with|for) (?:customers?|clients?)|manag\w* (?:\w+ ){0,3}(?:customer|client) accounts?)\b/i,
+  'Sales execution': dutyRules.sales,
+  'Sales leadership': /\b(?:lead\w*|led|manag\w*|oversaw|coach\w*|supervis\w*|build\w*|built|develop\w*)\b.{0,65}\b(?:sales teams?|sales managers?|sales reps?|sales representatives?|sales agents?|account executives?|licensed agents?)\b/i,
+  'Revenue operations': /\b(?:revenue operations|sales operations|sales forecast\w*|revenue forecast\w*|quota planning|pipeline forecast\w*|pipeline management|lead rout\w*|sales performance|sales analytics|sales reporting)\b/i,
+  'CRM administration': /\b(?:custom fields|CRM workflows?|CRM configuration|CRM administration|Salesforce Data Loader|CRM data integrity)\b/i,
   'Service onboarding': /\b(?:(?:customer|client|user|merchant|partner) onboarding|onboard\w* (?:\w+ ){0,3}(?:customers?|clients?|users?|merchants?|partners?)|implementation plans?)\b/i,
   'Operational performance': /\b(?:operational (?:metrics|performance|KPIs?)|performance metrics|key performance indicators|track\w* (?:\w+ ){0,3}(?:KPIs?|metrics|service levels?)|manag\w* (?:\w+ ){0,3}(?:daily operations|workflows|service levels?))\b/i,
-  'Inventory and logistics': /\b(?:inventory (?:management|control|reconciliation|planning)|reconcil\w* (?:\w+ ){0,3}(?:inventory|stock)|coordinat\w* (?:\w+ ){0,3}(?:shipments?|deliveries|freight)|material planning)\b/i,
+  'Inventory and logistics': /\b(?:inventory (?:management|control|reconciliation|planning)|reconcil\w* (?:\w+ ){0,3}(?:inventory|stock)|coordinat\w* (?:\w+ ){0,3}(?:shipments?|deliveries|freight)|material planning|transportation planning)\b/i,
   'Quality assurance': /\b(?:quality (?:audits?|assurance|control|checks?)|root cause analysis|corrective actions?|inspect\w* (?:\w+ ){0,3}(?:equipment|products?|components?))\b/i,
   'Budget oversight': /\b(?:budget (?:planning|management|tracking|variance)|manag\w* (?:\w+ ){0,4}budgets?|forecast\w* (?:\w+ ){0,3}(?:costs?|expenses|spend))\b/i,
   'Safety procedures': /\b(?:safety (?:audits?|inspections?|training|procedures)|hazard assessments?|incident investigations?)\b/i,
-  'Software engineering': /\b(?:writ\w*|wrote|cod\w*|debug\w*|develop\w*|build\w*|built|test\w*)\b.{0,45}\b(?:code|software|APIs?|web services?|firmware|backend|front[- ]?end|applications?)\b|\b(?:code reviews?|software architecture|CI\/CD|software development)\b/i,
+  'Software engineering': /\b(?:writ\w*|wrote|cod\w*|debug\w*|develop\w*|build\w*|built|test\w*)\b.{0,45}\b(?:code|source code|software (?:components?|services?)|APIs?|web services?|firmware|backend|front[- ]?end|applications?|Apex triggers?|Lightning Web Components?)\b|\b(?:code reviews?|software architecture|CI\/CD|software development)\b/i,
 };
 
 const technicalActivities = {
   data: 'Data and analysis', it: 'IT systems',
   healthcare: 'Clinical care', engineering: 'Engineering design and validation',
-  finance: 'Financial operations', legal: 'Legal work', cyber: 'Security operations',
+  finance: 'Financial operations', success: 'Customer relationship ownership',
+  healthcareAdmin: 'Healthcare administration', hr: 'Human resources', service: 'Customer support',
+  product: 'Product management', procurement: 'Procurement', trades: 'Skilled trades',
+  manufacturing: 'Manufacturing', research: 'Research', logistics: 'Inventory and logistics',
+  legal: 'Legal work', cyber: 'Security operations',
   marketing: 'Marketing', communications: 'Communications', creative: 'Design and creative production',
 };
 
@@ -40,6 +47,7 @@ const baseVerbs = {
   operated: 'operate', performed: 'perform', negotiated: 'negotiate', resolved: 'resolve',
   audited: 'audit', tested: 'test', executed: 'execute', forecasted: 'forecast', processed: 'process',
   conducted: 'conduct', assessed: 'assess', implemented: 'implement',
+  building: 'build', developing: 'develop', managing: 'manage',
 };
 
 const eligibilityOnly = /\b(?:citizen(?:ship)?|nationality|(?:u\.?s\.?|foreign) nationals?|nationals? of|permanent residen(?:ts?|cy)|green[- ]?card|immigration status|clearance|work authori[sz]ation|authori[sz]ed to work|eligible to work|visa sponsorship|export control)\b/i;
@@ -50,7 +58,29 @@ const travelWork = /\btravel (?:booking|industry|management (?:software|system)|
 const travelAvailability = /\b(?:(?:ability|willingness) to travel|(?:must|expected to) travel|(?:frequent|occasional|overnight) travel|travel (?:up to|as required)|\d+\s*%\s+(?:of )?travel)\b/i;
 const degree = /\b(?:degree|bachelor|master|doctorate|phd|bs|ba|ms|mba)\b/i;
 const educationAlternative = /\b(?:or|in[- ]lieu of)\b[^.;]*\b(?:equivalent|comparable|substitute|(?:relevant|professional|work|practical) experience|\d+\s*(?:\+|or more)?\s*years?)\b|\bequivalent combination\b/i;
-const specificSkills = /\b(?:sql|python|rust|java(?:script)?|typescript|kubernetes|terraform|linux|aws|azure|gcp|salesforce|servicenow|sap|ccnp|ccna|pmp|cdl|autocad|workday|tableau|snowflake|epic|hris|devops|ci\/cd)\b|\bc\+\+/gi;
+const technicalSubjects = /\b(?:sql|python|rust|java(?:script)?|typescript|kubernetes|terraform|linux|aws|azure|gcp|ccnp|ccna|pmp|cdl|autocad|tableau|snowflake|hris|devops|ci\/cd|vmware|vsphere|vcenter|vsan|esxi|apex|soql|sosl|lwc|lightning web components|rest|soap)\b|\bc\+\+/gi;
+const subjectAliases = {'lightning web components': 'lwc'};
+const generalActivities = new Set(['Training and coaching', 'People management', 'Project delivery',
+  'Process improvement', 'Operational performance', 'Budget oversight', 'Safety procedures']);
+const roleActivities = {
+  software: ['Software engineering'],
+  it: ['IT systems'],
+  cyber: ['Security operations'],
+  data: ['Data and analysis'],
+  engineering: ['Engineering design and validation'],
+  healthcare: ['Clinical care'],
+  legal: ['Legal work'],
+  trades: ['Skilled trades'],
+  research: ['Research'],
+  sales: ['Sales execution', 'Sales leadership', 'Revenue operations', 'Customer relationship ownership'],
+  success: ['Customer relationship ownership', 'Service onboarding', 'Technology rollout and adoption'],
+  marketing: ['Marketing'],
+  finance: ['Financial operations', 'Budget oversight'],
+  logistics: ['Inventory and logistics'],
+  projects: ['Project delivery'],
+  operations: ['Operational performance', 'Process improvement'],
+};
+
 const genericPhrases = new Set(['best practices', 'equivalent practical', 'equivalent professional',
   'oral communication', 'written communication', 'attention detail', 'fast paced', 'high school']);
 
@@ -71,12 +101,12 @@ function terms(text) {
 }
 
 function concepts(text) {
-  const matches = Object.keys(activities).filter(key => activities[key].test(text));
+  const matches = new Set(Object.keys(activities).filter(key => activities[key].test(text)));
   const baseText = text.replace(/\b\w+\b/g, word => Object.hasOwn(baseVerbs, word.toLowerCase()) ? baseVerbs[word.toLowerCase()] : word);
   for (const [key, label] of Object.entries(technicalActivities)) {
-    if (dutyRules[key]?.test(baseText)) matches.push(label);
+    if (dutyRules[key]?.test(baseText)) matches.add(label);
   }
-  return matches;
+  return [...matches];
 }
 
 export function readProfile(text) {
@@ -90,7 +120,7 @@ export function readProfile(text) {
       knownGaps.add(normalized(gap[1]));
     } else if (!unverified.test(fact)) {
       const demonstrated = action.test(fact);
-      facts.push({fact, normalized: normalized(fact), demonstrated, concepts: demonstrated ? concepts(fact) : [], terms: demonstrated ? terms(fact) : new Set()});
+      facts.push({fact, normalized: normalized(fact), demonstrated, concepts: demonstrated ? concepts(fact) : [], terms: demonstrated ? terms(fact) : new Set(), subjects: subjects(fact)});
     }
   }
   return {facts, knownGaps};
@@ -111,7 +141,8 @@ function requirementStatus(posting, profile) {
 }
 
 function inMatchScope(statement) {
-  return !eligibilityOnly.test(statement)
+  return !/^(?:when you join|benefits and resources|successful completion of (?:an? )?interview|reliable,? punctual attendance)\b/i.test(statement)
+    && !eligibilityOnly.test(statement)
     && (!travelAvailability.test(statement) || travelWork.test(statement))
     && (!logisticsOnly.test(statement) || travelWork.test(statement))
     && (!baselineOnly.test(statement) || commercialDriving.test(statement)
@@ -131,65 +162,90 @@ export function qualificationIndex(payload, jobs) {
   return result;
 }
 
+function subjects(text) {
+  return [...new Set([...text.matchAll(technicalSubjects)].map(([match]) => {
+    const subject = normalized(match);
+    return subjectAliases[subject] || subject;
+  }))];
+}
+
+function postingActivity(text) {
+  return {text, concepts: concepts(text), terms: [...terms(text)].filter(value => !genericPhrases.has(value)),
+    subjects: subjects(text)};
+}
+
+function compareActivity(posting, item) {
+  if (!item.demonstrated || (posting.subjects.length && !posting.subjects.some(subject => item.subjects.includes(subject)))) return;
+  const shared = posting.concepts.filter(concept => item.concepts.includes(concept));
+  const phrases = posting.terms.filter(term => item.terms.has(term));
+  const specific = shared.filter(concept => !generalActivities.has(concept));
+  if (!shared.length && phrases.length < 2) return;
+  return {shared, phrases, specific, weight: Math.min(2, specific.length) * 4
+    + Math.min(2, shared.length - specific.length) + Math.min(2, phrases.length) * 2};
+}
+
 function qualificationStatus({text, types = []}, profile) {
   const alternative = degree.test(text) && educationAlternative.test(text);
-  const credential = Array.isArray(types) && (types.includes('license') || types.includes('certification'));
+  const credential = (Array.isArray(types) && (types.includes('license') || types.includes('certification')))
+    || /\b(?:certification|licensure|certificate|[a-z]+ license)\b/i.test(text);
   const criterion = text.replace(/\s*(?:\((?:required|preferred)\)|(?:is |are )?(?:required|preferred))\.?$/i, '').trim();
-  if (!alternative) {
-    const exact = requirementStatus(criterion, profile);
-    if (exact.status === 'Gap' || !credential && exact.status === 'Supported by your profile') {
-      return {...exact, posting: text};
-    }
-    if (degree.test(text)) {
-      const degreeFact = profile.facts.find(item => item.normalized === normalized(criterion));
-      return degreeFact ? {posting: text, status: 'Named in résumé', fact: degreeFact.fact}
-        : {posting: text, status: 'Unverified'};
-    }
+  const exact = requirementStatus(criterion, profile);
+  if (exact.status === 'Gap' && !alternative) return {...exact, posting: text};
+  if (credential || degree.test(text) && !alternative) {
+    const named = profile.facts.find(item => item.normalized === normalized(criterion));
+    return named ? {posting: text, status: 'Named in résumé', fact: named.fact}
+      : {posting: text, status: 'Unverified'};
   }
-  const phrases = [...terms(text)].filter(value => !genericPhrases.has(value));
-  const skills = [...text.matchAll(specificSkills)].map(match => normalized(match[0]));
-  const fact = profile.facts.find(item => {
-    if (!item.demonstrated && !credential) return false;
-    // Related work can support an equivalency path without verifying the
-    // employer's duration, credential or other conditions.
-    const experience = alternative
-      ? item.normalized.split(/\b(?:earned|completed|received|graduated with)\b/, 1)[0]
-      : item.normalized;
-    const padded = ' ' + experience + ' ';
-    return [...skills, ...phrases].some(phrase => padded.includes(' ' + phrase + ' '));
-  });
-  return fact ? {posting: text, status: fact.demonstrated ? 'Related experience' : 'Named in résumé', fact: fact.fact}
+  if (exact.status === 'Supported by your profile' && !alternative) return {...exact, posting: text};
+  const posting = postingActivity(text);
+  let best;
+  for (const item of profile.facts) {
+    const pair = compareActivity(posting, item);
+    if (!pair || (!pair.specific.length && pair.phrases.length < 2)) continue;
+    if (!best || pair.weight > best.weight) best = {...pair, fact: item.fact};
+  }
+  return best ? {posting: text, status: 'Related experience', fact: best.fact}
     : {posting: text, status: 'Unverified'};
 }
 
-function pairEvidence(postings, profile, frequency, catalogSize) {
-  const found = [];
-  for (const posting of postings) {
-    const postingConcepts = concepts(posting);
-    const postingTerms = [...terms(posting)].filter(term => frequency.get(term) <= Math.max(5, catalogSize / 12));
-    let best;
-    for (const item of profile.facts) {
-      if (!item.demonstrated) continue;
-      const shared = postingConcepts.filter(concept => item.concepts.includes(concept));
-      const phrases = postingTerms.filter(term => item.terms.has(term));
-      if (!shared.length && !phrases.length) continue;
-      const weight = Math.min(2, shared.length) * 3 + Math.min(2, phrases.length) * 3;
-      if (!best || weight > best.weight) best = {posting, fact: item.fact, shared, phrases, weight};
-    }
-    if (best) found.push(best);
+function coreActivities(job, postings) {
+  // Catalog classifications can miss specialist titles or classify infrastructure as software.
+  if (/\b(?:VMware|vSphere)\b/i.test(job.title)) return ['IT systems'];
+  if (/\b(?:salesforce|software|full[- ]stack|back[- ]?end|front[- ]?end|application)\s+(?:developer|engineer)\b/i.test(job.title)) {
+    return ['Software engineering'];
   }
+  if (Object.hasOwn(roleActivities, job.primaryJobFunction)) return roleActivities[job.primaryJobFunction];
+  return [...new Set(postings.flatMap(posting => posting.concepts))].filter(value => !generalActivities.has(value));
+}
+
+function pairEvidence(job, statements, profile, frequency, catalogSize) {
+  const postings = statements.map(postingActivity);
+  const core = coreActivities(job, postings);
+  const candidates = [];
+  for (const posting of postings) {
+    posting.terms = posting.terms.filter(term => (frequency.get(term) || 0) <= Math.max(5, catalogSize / 12));
+    for (const item of profile.facts) {
+      const match = compareActivity(posting, item);
+      if (!match) continue;
+      const coreMatch = core.length ? core.some(concept => match.shared.includes(concept)) : true;
+      candidates.push({...match, core: coreMatch, fact: item.fact, factKey: item.normalized, posting: posting.text});
+    }
+  }
+
   const pairs = [];
   const usedFacts = new Set();
-  const usedConcepts = new Set();
-  for (const pair of found.sort((a, b) => b.weight - a.weight)) {
-    const evidence = [...pair.shared, ...pair.phrases];
-    if (usedFacts.has(pair.fact) || evidence.every(item => usedConcepts.has(item))) continue;
+  const usedPostings = new Set();
+  const usedSignals = new Set();
+  for (const pair of candidates.sort((a, b) => Number(b.core) - Number(a.core) || b.weight - a.weight)) {
+    const signals = [...pair.shared, ...pair.phrases];
+    if (usedFacts.has(pair.factKey) || usedPostings.has(pair.posting) || signals.every(signal => usedSignals.has(signal))) continue;
     pairs.push(pair);
-    usedFacts.add(pair.fact);
-    for (const item of evidence) usedConcepts.add(item);
+    usedFacts.add(pair.factKey);
+    usedPostings.add(pair.posting);
+    for (const signal of signals) usedSignals.add(signal);
     if (pairs.length === 3) break;
   }
-  return pairs;
+  return pairs.some(pair => pair.core) ? pairs : [];
 }
 
 function eligible(job, options, today) {
@@ -208,39 +264,31 @@ export function rankMatches(jobs, profile, options = {}, today = todayInNewYork(
   const matches = [];
   for (const job of candidates) {
     const context = job.functionContext;
-    const duties = pairEvidence(context?.duties || [], profile, frequency, candidates.length);
     const evidence = options.qualifications?.get(job.id) || [];
+    const required = evidence.filter(item => item.kind === 'required');
+    const hasDuties = Boolean(context?.duties?.length);
+    // Some listings only expose qualifications. Require the same work evidence
+    // for those listings and disclose where the evidence came from.
+    const statements = hasDuties ? context.duties : required
+      .map(item => item.text)
+      .filter(text => !degree.test(text) || educationAlternative.test(text));
+    const duties = pairEvidence(job, statements, profile, frequency, candidates.length);
+    if (!duties.length) continue;
     const requirements = evidence.length
-      ? evidence.filter(item => item.kind === 'required').map(item => qualificationStatus(item, profile))
+      ? required.map(item => qualificationStatus(item, profile))
       : (context?.requiredSkills || []).map(item => requirementStatus(item, profile));
     const preferred = evidence.length
       ? evidence.filter(item => item.kind === 'preferred').map(item => qualificationStatus(item, profile)).filter(item => item.fact)
       : (context?.preferredSkills || []).map(item => requirementStatus(item, profile))
         .filter(item => item.status === 'Supported by your profile');
-    const supported = requirements.filter(item => item.status === 'Supported by your profile').length;
-    const related = requirements.filter(item => ['Related experience', 'Named in résumé'].includes(item.status)).length;
     const gaps = requirements.filter(item => item.status === 'Gap').length;
-    if (!duties.length && !supported && !related && !preferred.length) continue;
-    const strong = evidence.length && requirements.length && supported === requirements.length;
+    const strong = evidence.length && requirements.length
+      && requirements.every(item => item.status === 'Supported by your profile');
     const category = strong ? 'Strong evidence' : 'Needs verification';
-    const strength = duties.reduce((sum, duty) => sum + duty.weight, 0)
-      + Math.min(3, supported) * 4 + Math.min(3, related) * 2 + Math.min(2, preferred.length);
-    matches.push({job, duties, requirements, preferred, category, gaps, strength});
+    const strength = duties.reduce((sum, duty) => sum + duty.weight + (duty.core ? 4 : 0), 0);
+    matches.push({job, duties, requirements, preferred, category, gaps, strength, hasDuties});
   }
   return matches.sort((a, b) => a.gaps - b.gaps || b.strength - a.strength
+    || Number(b.hasDuties) - Number(a.hasDuties)
     || b.job.postedAt.localeCompare(a.job.postedAt) || a.job.id.localeCompare(b.job.id)).slice(0, MATCH_LIMIT);
-}
-
-export function summarizeFeedback(matches, feedback) {
-  const counts = Object.fromEntries(FEEDBACK_LABELS.map(label => [label, 0]));
-  let topFiveRelevant = 0;
-  let beyondTitleRelevant = 0;
-  matches.forEach(({job}, index) => {
-    const entry = feedback.get(job.id);
-    if (!entry || !FEEDBACK_LABELS.includes(entry.label)) return;
-    counts[entry.label]++;
-    if (entry.label === 'Relevant' && index < 5) topFiveRelevant++;
-    if (entry.label === 'Relevant' && entry.beyondTitle) beyondTitleRelevant++;
-  });
-  return {counts, topFiveRelevant, beyondTitleRelevant, reviewed: Object.values(counts).reduce((a, b) => a + b, 0)};
 }
