@@ -135,7 +135,7 @@
       ]
     },
     "abbott-31159541": {
-      "catalogSourceHash": "aade8395525a2ff7fbb80be30246c222737a38834f8e8c4f8d4d37c6a7c3e810",
+      "catalogSourceHash": "addb01efb90aa53f91f12beaa32d557cac94ab535d63b96b2feb258d8c2cc697",
       "evidence": [
         {
           "kind": "required",
@@ -157,26 +157,6 @@
           "kind": "required",
           "text": "Competency in catheterizaion lab and operating room protocol and procedures.",
           "types": []
-        }
-      ]
-    },
-    "abbott-31161276": {
-      "catalogSourceHash": "b506c611e4cda5320c90d488f6298c5b84a7439dc3ec0dfeda6aa21acc9e1478",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "High school diploma or GED",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Valid CDL license or be able to obtain a CDL license within 6 months",
-          "types": [
-            "experience",
-            "license"
-          ]
         }
       ]
     },
@@ -1117,52 +1097,8 @@
         }
       ]
     },
-    "abbott-31167583": {
-      "catalogSourceHash": "2440c046face32fd039a9795b5d058d3375fa519349b7a8cd89611b2de41cb92",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "High school diploma or GED",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "A high level of attention to detail",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Ability to communicate pertinent line information to both production and support group personnel",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Ability to read and follow work order documents",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Troubleshoot equipment breakdowns",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Should possess a good mechanical aptitude and solid problem-solving skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in a plant production environment (preferably within drug, food or beverage manufacturing)",
-          "types": [
-            "specialized_experience"
-          ]
-        }
-      ]
-    },
     "abbott-31167646": {
-      "catalogSourceHash": "5702de792a4c16a18e166a3555cf1f0185d732f1f9118bf54eac1f1815305901",
+      "catalogSourceHash": "7de08d4ed54a2a9cf24bfa72bfb24c839b9b708222af64571c7813e0c193d24e",
       "evidence": [
         {
           "kind": "preferred",
@@ -1524,7 +1460,7 @@
       ]
     },
     "abbott-31167899": {
-      "catalogSourceHash": "bbeed06ccb215dd2316452764284d698ba921b547bf31b224aa4264056e63d2c",
+      "catalogSourceHash": "1ac034b78d31cc47dac13eebeef7b2c069297a5da66755e876b880d28136df36",
       "evidence": [
         {
           "kind": "required",
@@ -2218,7 +2154,7 @@
       ]
     },
     "abbott-31168059": {
-      "catalogSourceHash": "7da50c387a493629cfc91dbf26ba9c9a95ff2d5e483b6594d3b8dfa7482b5af3",
+      "catalogSourceHash": "ca0a56fa2442aebaf140e0b52d53cca1fe6890072cd0a4032fc0041dcf7875e7",
       "evidence": [
         {
           "kind": "required",
@@ -2343,7 +2279,7 @@
       ]
     },
     "abbott-31168167": {
-      "catalogSourceHash": "011eaf6682cdc7209c01d74fa72d7eb1e4a79bf1c65ea52ca0a7c2d89ca60063",
+      "catalogSourceHash": "2518271675cd52d0f848818de79cb00fb61f665aa1efa3fc36961dcccafd171e",
       "evidence": [
         {
           "kind": "required",
@@ -2374,7 +2310,7 @@
       ]
     },
     "abbott-31168185": {
-      "catalogSourceHash": "172e5c77ae912931df09378f92533a85c1f0961d8ec75b1637809a76c9c28bb7",
+      "catalogSourceHash": "31156dca88395ff0f77f6e90a448ebb14692223d1df1dcb77337501c8d85adf2",
       "evidence": [
         {
           "kind": "required",
@@ -3053,77 +2989,6 @@
           "kind": "preferred",
           "text": "Must be able to work in an environment that involves walking, stooping, bending, and climbing to access equipment.",
           "types": []
-        }
-      ]
-    },
-    "amazon-10609799": {
-      "catalogSourceHash": "8a8259378c32605a2f3f7c8447b8b8d659c0dfc004a29e03c12d0202289fbb5a",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor's degree or above in electrical engineering, computer engineering, or equivalent",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor's degree in Electrical Engineering/Communications Engineering, or experience with modern ASIC/FPGA design and verification tools",
-          "types": [
-            "education",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience in developing link and system level simulators using MATLAB, Python, or C++",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience with RF lab equipment including VNA, power meters, spectrum analyzers, vector signal generators",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Master's degree, or experience in wireless system design and architecture, system integration, and RF system analysis",
-          "types": [
-            "education",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience with analog, digital, and high-speed circuit design",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "5+ years of hardware development, test lab, space/aerospace maintenance or hands-on engineering environment experience",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Master's degree in electrical engineering, computer science, mathematics or physics",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience participating in or leading technical collaborations and creating alignment across diverse groups (e.g., hardware engineering, software engineering, program management)",
-          "types": [
-            "technical_competency"
-          ]
         }
       ]
     },
@@ -5357,54 +5222,6 @@
             "experience",
             "specialized_experience",
             "technical_competency"
-          ]
-        }
-      ]
-    },
-    "amazon-10615117": {
-      "catalogSourceHash": "ba4b1faa9e3513a29a409e584eb369e4177b82f0ef24c92f90c7798188e9f29d",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "5+ years of non-internship professional software development experience",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of programming with at least one software programming language experience",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience as a mentor, tech lead or leading an engineering team",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of leading design or architecture (design patterns, reliability and scaling) of new and existing systems experience",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "5+ years of full software development life cycle, including coding standards, code reviews, source control management, build processes, testing, and operations experience",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor's degree in computer science or equivalent",
-          "types": [
-            "education"
           ]
         }
       ]
@@ -9022,7 +8839,7 @@
       ]
     },
     "anthropic-11918": {
-      "catalogSourceHash": "cb7ed70921c4f9d5f29920fb557e8152ed1e50b7e49bca2a8c9e7ec8e6e2af70",
+      "catalogSourceHash": "e8b9267a86132f2b0f80bd1b69b1354af4883c804776d87c480cc98d818da23d",
       "evidence": [
         {
           "kind": "required",
@@ -14224,7 +14041,7 @@
       ]
     },
     "apple-200695545-3956": {
-      "catalogSourceHash": "b627b2e521a4fa44b148ee68041dfb96361584f8d7bd8225b9a51987fcf5d621",
+      "catalogSourceHash": "b2aec3f2a7ae0e5809dfe1c384a8a1cc046dbed546a2c00858aa88473d39372e",
       "evidence": [
         {
           "kind": "required",
@@ -14232,13 +14049,6 @@
           "types": [
             "experience",
             "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree in accounting, finance or related field",
-          "types": [
-            "education"
           ]
         },
         {
@@ -14253,18 +14063,33 @@
         },
         {
           "kind": "required",
+          "text": "Strong Excel skills, with Tableau & AI tool based reporting",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
           "text": "Driven by a strong work ethic",
           "types": []
         },
         {
           "kind": "required",
-          "text": "Enthusiastic, willingness to learn new technologies, and spaces",
+          "text": "Enthusiastic, willingness to learn new technologies, and",
           "types": []
         },
         {
-          "kind": "required",
+          "kind": "preferred",
           "text": "Detail oriented and highly organized",
           "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Significant experience with enterprise software systems (SAP)",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
         },
         {
           "kind": "preferred",
@@ -14289,18 +14114,6 @@
         {
           "kind": "preferred",
           "text": "Demonstrated ability to build relationships with and influence business partners",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong Excel skills, with Tableau & AI tool based reporting a strong plus",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Capable of grasping essentials in unstructured complex situations",
           "types": []
         }
       ]
@@ -18620,7 +18433,7 @@
       ]
     },
     "apple-200697542-0836": {
-      "catalogSourceHash": "fe2844e36aa02fc2f0459a59abca347df1f7e376d9b97d4b18a2182cfebd6191",
+      "catalogSourceHash": "61e45e9f8803bbbf28922440ef064d7a6fbd18b5b53dc583c190a0a2ed2c13f1",
       "evidence": [
         {
           "kind": "required",
@@ -19180,520 +18993,6 @@
             "specialized_experience",
             "technical_competency"
           ]
-        }
-      ]
-    },
-    "att-r-129305": {
-      "catalogSourceHash": "1185b87284f88b657db5a44b397d503dc1fc092ec735fd69555f234f5a4b1c11",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Generative AI and LLM architecture",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: AI agents and agentic workflows",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Model Context Protocol (MCP)",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Agent/tool construction and API invocation",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: RAG and enterprise grounding",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Embeddings and semantic/vector search",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Prompt engineering and structured outputs",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Agent identity and authorization",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Multi-agent orchestration concepts",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: AI security and responsible AI",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Evaluation and testing of AI systems",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Human-in-the-loop architectures",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: AI observability and monitoring",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Candidates should be able to design an enterprise AI solution end to end, not simply demonstrate familiarity with AI tools.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "7+ years of progressively responsible technology experience; prefer 12+",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "7+ years in enterprise architecture, solution architecture, platform architecture, or equivalent technical leadership.",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience defining target architectures, reference patterns, technical standards, and technology roadmaps.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong ability to evaluate architecture alternatives based on security, scalability, maintainability, cost, and business value.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Workday / ServiceNow",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "6+ years of significant Workday and/or ServiceNow experience.",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Deep expertise in at least one platform with sufficient knowledge of the other to design cross-platform enterprise solutions.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience exposing enterprise platform functions securely through APIs and integration services.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "7+ years of integration experience covering multiple enterprise integration patterns. Prefer 12+",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong API architecture and governance experience.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience across synchronous, asynchronous, event-driven, batch, ETL and file-based integrations.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Data & Analytics",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong understanding of enterprise data architectures and technologies including:",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Databricks",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Palantir",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Power BI",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "PySpark",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "SQL/RDBMS",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Data engineering",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Lakehouse patterns",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Data governance and lineage",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Semantic/vector retrieval and AI-ready data",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong understanding of:",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "OAuth 2.0",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "OpenID Connect",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "SAML 2.0",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Microsoft Entra ID",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "SSO",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "RBAC/ABAC",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Service identities",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Secrets and credential management",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "API authorization",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Agent identity/delegated authorization",
-          "types": []
-        }
-      ]
-    },
-    "att-r-129305-1": {
-      "catalogSourceHash": "2a5b0dc817f82022a0068f86f410dde85306a384b99fc1c8ae8ef9be58678bb8",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Generative AI and LLM architecture",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: AI agents and agentic workflows",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Model Context Protocol (MCP)",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Agent/tool construction and API invocation",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: RAG and enterprise grounding",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Embeddings and semantic/vector search",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Prompt engineering and structured outputs",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Agent identity and authorization",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Multi-agent orchestration concepts",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: AI security and responsible AI",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Evaluation and testing of AI systems",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: Human-in-the-loop architectures",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated practical knowledge of: AI observability and monitoring",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Candidates should be able to design an enterprise AI solution end to end, not simply demonstrate familiarity with AI tools.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "7+ years of progressively responsible technology experience; prefer 12+",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "7+ years in enterprise architecture, solution architecture, platform architecture, or equivalent technical leadership.",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience defining target architectures, reference patterns, technical standards, and technology roadmaps.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong ability to evaluate architecture alternatives based on security, scalability, maintainability, cost, and business value.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Workday / ServiceNow",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "6+ years of significant Workday and/or ServiceNow experience.",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Deep expertise in at least one platform with sufficient knowledge of the other to design cross-platform enterprise solutions.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience exposing enterprise platform functions securely through APIs and integration services.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "7+ years of integration experience covering multiple enterprise integration patterns. Prefer 12+",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong API architecture and governance experience.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience across synchronous, asynchronous, event-driven, batch, ETL and file-based integrations.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Data & Analytics",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong understanding of enterprise data architectures and technologies including:",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Databricks",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Palantir",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Power BI",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "PySpark",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "SQL/RDBMS",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Data engineering",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Lakehouse patterns",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Data governance and lineage",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Semantic/vector retrieval and AI-ready data",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong understanding of:",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "OAuth 2.0",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "OpenID Connect",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "SAML 2.0",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Microsoft Entra ID",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "SSO",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "RBAC/ABAC",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Service identities",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Secrets and credential management",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "API authorization",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Agent identity/delegated authorization",
-          "types": []
         }
       ]
     },
@@ -33261,34 +32560,6 @@
         }
       ]
     },
-    "cardinal-health-f35cf0b3-e984-4c7e-b905-597b42dc9d15": {
-      "catalogSourceHash": "2c57140da53f3ede1c77b7ddbdbf15fb64d0f1b072a2053aa607858c6a7420c1",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "High School diploma, GED or equivalent, or equivalent work experience, preferred.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Previous material handling equipment experience (PIT) preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Radio frequency (RF) scanner and/or voice to pick experience highly preferred.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Maintains appropriate licenses, training and certifications",
-          "types": []
-        }
-      ]
-    },
     "cardinal-health-f37c916b-9d1d-48b4-919e-788d3719f523": {
       "catalogSourceHash": "5c15f1d6333c896f2ce64e8af4448bd9e0adf76278d3ec5b52e234ad4b205d50",
       "evidence": [
@@ -33386,30 +32657,6 @@
           "types": [
             "experience"
           ]
-        }
-      ]
-    },
-    "cardinal-health-fa227e8b-be65-4158-a054-fba9d5c7a9fd": {
-      "catalogSourceHash": "104cb21b91c39accbf0b6493664710dfe196d288e0ccc85bf1b14823dc74e8f6",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "High School Diploma or GED preferred",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "2 years related work experience and/or training preferred",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Maintains appropriate licenses, training, and certifications.",
-          "types": []
         }
       ]
     },
@@ -34697,75 +33944,8 @@
         }
       ]
     },
-    "caterpillar-r0000406965": {
-      "catalogSourceHash": "34a0b90c38cba7302c4d637d5a4e065966ff5d24e9546edb5080b2fefcc80c1f",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Basic computer experience (ability to read standard work documents and enter data)",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Required to read/write and interpret documents.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Knowledge of engines and components",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience with basic tooling (hand tools, air tools, pneumatic tools, etc.)",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience using Microsoft Office applications such as Word and Excel",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Prior use of hoists.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must have excellent verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Print reading experience",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Prior disassembly experience",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must be able to wear proper PPE.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must be able to stand for up to 10+ hours per shift.",
-          "types": [
-            "physical"
-          ]
-        }
-      ]
-    },
     "caterpillar-r0000407661": {
-      "catalogSourceHash": "927cca643c98daa4e49220c66141d7a44b415a65792734994f429908a2c368e6",
+      "catalogSourceHash": "d1ea353b965659af84ec07789353a9cb28111b32fb139b882997d2595c3a468c",
       "evidence": [
         {
           "kind": "preferred",
@@ -35010,7 +34190,7 @@
       ]
     },
     "cencora-r2617318": {
-      "catalogSourceHash": "8f96ed05c6568bfa8473902a621727841dc174477dbbc40fa6cddca0e645c19b",
+      "catalogSourceHash": "8da0962f47e060def758c4e9f63d384062d752b5d015c877dac5cbb0c9564d0f",
       "evidence": [
         {
           "kind": "required",
@@ -38118,82 +37298,6 @@
         }
       ]
     },
-    "centene-1678391": {
-      "catalogSourceHash": "70fec651a89b76f44837ae9d58eb63b4c95b18ef7fc85200c2cc3782c06da70d",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "Advanced SQL experience, including complex queries, data transformation, reconciliation, and query optimization, strongly preferred.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Python experience, including pandas, reusable workflows, automated validation, and process automation, strongly preferred.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Healthcare quality and regulatory reporting experience, including HEDIS, CMS, NCQA, and/or state regulatory requirements, strongly preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Snowflake experience, including querying, transforming, and analyzing large, complex healthcare datasets, highly preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with data validation, quality controls, data lineage, and audit-ready deliverables highly preferred.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with Git/GitLab, version control, and technical peer review preferred.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience utilizing AI-assisted workflows with independent validation of generated code and outputs preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with Power BI and Excel preferred.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree in business, economics, statistics, mathematics, actuarial science, public health, health informatics, healthcare administration, finance or related field or equivalent experience. Master's degree preferred.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Healthcare analytics experience preferred.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of statistical, analytical, or data mining techniques including basic data modeling, trend analysis, and root-cause analysis preferred.",
-          "types": []
-        }
-      ]
-    },
     "centene-1678393": {
       "catalogSourceHash": "3f35ca7a40d72abf5454915efd889db91ca06cc58fa624dba83620a99429438c",
       "evidence": [
@@ -38647,6 +37751,220 @@
           "types": [
             "license"
           ]
+        }
+      ]
+    },
+    "chainguard-pos-002071": {
+      "catalogSourceHash": "de4b9605c279639f247ce8d51a3178256c261da35f72fdb79bf5bfa1bff5de32",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience with AWS, Azure, or GCP; AWS EKS experience is a plus.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        }
+      ]
+    },
+    "chainguard-pos-100209": {
+      "catalogSourceHash": "f56682a71abc9e135e5b819f9440b36089c177629cb798f380daa0d19781f78f",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience with security-sensitive launches: pentests, access controls, vulnerability disclosure, or regulated customers.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with AI or agentic developer products.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Hands-on use of AI tools to speed up your own work, such as building dashboards, automations, or status updates.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "A genuine love for open source and secure-by-default systems.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "You'll shape how the modern software supply chain stays secure as AI changes how software gets built.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "You'll work on one of Chainguard's newest and fastest-growing product areas, with direct exposure to engineering, product, and executive leadership.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "You'll work with sharp people who want to do the right thing and actually do. We trust each other, value autonomy, and aren't afraid to laugh while pushing the envelope (securely, of course).",
+          "types": []
+        }
+      ]
+    },
+    "chainguard-pos-100450": {
+      "catalogSourceHash": "7f5c7dd32d1ed4a2e4eabb34b23fbc9bdb7c600a35956ce0b7c5886e3ab84590",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Must be based in the Southern U.S., with prior experience covering the region.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience in cybersecurity or developer tools.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Established relationships with regional technology communities, industry associations, event organizers, or channel partners across the Southern U.S.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "A team-first mentality—you take ownership of your region, but operate with a “front of the jersey” mindset and contribute to the broader field marketing team’s success.",
+          "types": []
+        }
+      ]
+    },
+    "chainguard-pos-280116": {
+      "catalogSourceHash": "987fe406519c41a9bdf8e0cc81a101232676b53f84731066d47e26c4650e8015",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Offensive security or open source software experience is a plus",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Comfort with ambiguity and a roadmap that can resequence quickly; prior experience at a fast-moving or late-stage startup is a strong plus",
+          "types": []
+        }
+      ]
+    },
+    "chainguard-pos-500264": {
+      "catalogSourceHash": "411d87a9fea6760ed36d218185a20bd4cf50d98b88706e877fb4ce46a56bc922",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "People management experience, or a track record of leading and mentoring program contributors",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Built a skill badge, certification or credentialing program from the ground up, including assessment design",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with hands-on lab platforms and learning management systems",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Maintainer or leading contributor to an open-source project, ideally in the DevOps or application security space",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity supporting account-based programs alongside a go-to-market team",
+          "types": []
+        }
+      ]
+    },
+    "chainguard-pos-500265": {
+      "catalogSourceHash": "ecfc010905c72ed96c14bd40a177f8f76ab6296b4843b9c336ac98c313f6211a",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "DevRel leadership experience, as both a program lead and people manager",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Maintainer or leading contributor to an open-source project, ideally in the DevOps or application security space",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with our ecosystem partners",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity supporting account-based programs alongside a go-to-market team",
+          "types": []
+        }
+      ]
+    },
+    "chainguard-pos-500391": {
+      "catalogSourceHash": "f1360464a6a11677af1e52fea8f7937da8dd922a6997133d334b5b7f4d34e9d0",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "5+ years in solutions engineering, partner solutions architecture, sales engineering, or a similar customer-facing technical role (consulting experience welcome).",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Strong hands-on experience with cloud platforms (AWS, Azure, GCP), containers and Kubernetes, and software supply chain or cloud security.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience working at or with a GSI or consulting firm, and an understanding of how practices sell and deliver: pursuits, SOWs, delivery models, utilization, and certification.",
+          "types": [
+            "certification",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Proven track record enabling partners through training, workshops, and joint solution development, ideally at scale across large, distributed teams.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Experience with large-scale modernization or migration work, such as container adoption, platform engineering, or application modernization.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Comfortable working across product, engineering, sales, marketing, and partner managers, and across a matrixed partner organization.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Excellent communication and presentation skills: can explain complex technical topics to both engineers and executives, and enjoys public-facing activities (workshops, webinars, conferences).",
+          "types": []
         }
       ]
     },
@@ -39107,7 +38425,7 @@
       ]
     },
     "charter-communications-2026-91594": {
-      "catalogSourceHash": "e067d64591aa737e3897a224a8fda87573bbd263c76fc8dc4fa16ec677a8f40f",
+      "catalogSourceHash": "181715710ae76b109ab3e5806cbb7223218f4084d168fbe4a0e2aeb49b72e7c8",
       "evidence": [
         {
           "kind": "preferred",
@@ -39645,7 +38963,7 @@
       ]
     },
     "charter-communications-2026-93474": {
-      "catalogSourceHash": "40ddc0cdd005fe9ae774c63c65847619b7abf22e5934f8388485196e9d9758b9",
+      "catalogSourceHash": "5707b5e04aa231f6baa600d98f014b1c7c9f88f77573f7d6a7939ae183e924ac",
       "evidence": [
         {
           "kind": "preferred",
@@ -42527,7 +41845,7 @@
       ]
     },
     "cigna-26014390": {
-      "catalogSourceHash": "be3e8962813bf5d2c2d9387d2110cb98b4cf4eff7818756eb57e8fbaf11c2c8a",
+      "catalogSourceHash": "155d8265eeb9083ac47027ff50c0c04d00f1ca1c9b8ef3abccbeb441ce0a3043",
       "evidence": [
         {
           "kind": "required",
@@ -44105,7 +43423,7 @@
       ]
     },
     "cisco-2027735": {
-      "catalogSourceHash": "57c1f83f7486ed336e626bbd77a6d2489cc9a0f3fb9f92708d3c4b001eaa44a0",
+      "catalogSourceHash": "f71e013c0575de2991f8749deb0cda4b6a40773abd07ad5834fb2deb266780de",
       "evidence": [
         {
           "kind": "required",
@@ -48131,6 +47449,88 @@
         }
       ]
     },
+    "clickhouse-1b957026-846a-4f96-8387-84ef3f2daa4d": {
+      "catalogSourceHash": "32a3efbf9ffc0a27e58eaea9ca1ef9bda431a77e7dcb2139b89063991a9ceae1",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience with professional services automation (PSA) tools",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Salesforce experience",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "A background at a database, data, or cloud company",
+          "types": []
+        }
+      ]
+    },
+    "clickhouse-d2d57fe8-0fe1-4436-b646-d361493e3b9b": {
+      "catalogSourceHash": "cda10a497dc7a5bb57ee04e14c5f26f02e83659a054b0ad63ab37a794e622a49",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Comfort with the modern data stack: columnar databases, streaming ingestion (Kafka, Kinesis), cloud infrastructure, and SQL-heavy analytics workflows. Hands-on experience with ClickHouse, DuckDB, Druid, Pinot, BigQuery, Snowflake, or similar is a strong plus.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        }
+      ]
+    },
+    "clickhouse-d3f6fad4-f282-41dc-8e99-ee04fc4476d6": {
+      "catalogSourceHash": "47032b96b70d10870cb6643c33198d381af6ee1ba2f7b0994bc669c194a4cecb",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "experience in database, data analytics, cloud infrastructure or developer-focused companies.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Proven track record running large-scale conferences, sponsored booths or hosted events, and managing several programs at once.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience managing meeting programs and working closely with Sales on goals and follow-up.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Excellent project management skills, with strong vendor, agency and budget management.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience building repeatable playbooks, templates or kits that other teams can use.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Analytical mindset, with the ability to measure event impact and report on it clearly.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Ability to work independently in a fast-paced, remote-first environment, and comfort with ambiguity and shifting priorities.",
+          "types": []
+        }
+      ]
+    },
     "comcast-r443531": {
       "catalogSourceHash": "7814d3945170230929942af4bd7d801bb9e1725d6cedefbf21f8f464bcecb1c8",
       "evidence": [
@@ -48338,19 +47738,6 @@
           "text": "Required Education Years of Experience: Bachelor’s Degree",
           "types": [
             "education"
-          ]
-        }
-      ]
-    },
-    "comcast-r447910": {
-      "catalogSourceHash": "34a227e924bd76f3ec109d995a3bcf9be2afe157088a3772c59827b9363472e0",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "While possessing the stated degree is preferred, Comcast also may consider applicants who hold some combination of coursework and experience, or who have extensive related professional experience.",
-          "types": [
-            "education",
-            "experience"
           ]
         }
       ]
@@ -48609,19 +47996,6 @@
           "text": "Regular, consistent and punctual attendance; ability to work nights, weekends and variable schedules as necessary.",
           "types": []
         },
-        {
-          "kind": "preferred",
-          "text": "While possessing the stated degree is preferred, Comcast also may consider applicants who hold some combination of coursework and experience, or who have extensive related professional experience.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        }
-      ]
-    },
-    "comcast-r448743": {
-      "catalogSourceHash": "7c71123e2718d11a794655de06278122c63b93d1f0064009a14a7043102b84a6",
-      "evidence": [
         {
           "kind": "preferred",
           "text": "While possessing the stated degree is preferred, Comcast also may consider applicants who hold some combination of coursework and experience, or who have extensive related professional experience.",
@@ -49304,7 +48678,7 @@
       ]
     },
     "comcast-r449739": {
-      "catalogSourceHash": "a19bd42afd938beca3ca504385d441c9e0213a9c30522f83e97c7a143f6675c4",
+      "catalogSourceHash": "3bfa4b17b3c3dc22076abb5ab27ab8a27ed25f978a39ca2b7912fb157e6a66a2",
       "evidence": [
         {
           "kind": "required",
@@ -49367,7 +48741,7 @@
       ]
     },
     "comcast-r449796": {
-      "catalogSourceHash": "c07e4ee9d8f9884736eb726b6485c6816fd31e27e0fcef7993127cec8910d277",
+      "catalogSourceHash": "70289b81f2bfced5cebd81aa6f83f86e26ae25f69e4ea5ebc3c9c8a09019b7cb",
       "evidence": [
         {
           "kind": "required",
@@ -50048,6 +49422,121 @@
           "kind": "required",
           "text": "Ability to remain professional when working with sensitive situations.",
           "types": []
+        }
+      ]
+    },
+    "cribl-jr100787": {
+      "catalogSourceHash": "1084e2252c87e8236c60f4a38ef529543ea51e3d896bcc73340496d6bd52f260",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Familiarity with agent frameworks, orchestration layers, and integrating external tools and data sources into LLM-based systems (MCP or equivalent experience is a plus)",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Hands-on Kubernetes in production",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Terraform or similar infrastructure-as-code for cloud provisioning",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Temporal or other workflow-platform experience",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Deeper AWS / cloud-native ops fluency (IAM, networking, running production workloads end to end)",
+          "types": [
+            "technical_competency"
+          ]
+        }
+      ]
+    },
+    "cribl-jr100793": {
+      "catalogSourceHash": "9151b0408cee570651f36032b7a8dc361d0f24d5334db9486f984bf7086c9a7d",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "8+ years of channel and field marketing experience; B2G SaaS start-up experience preferred.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience in cybersecurity is a plus.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Residence in DC/MD/VA area preferred",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "20-35% Travel required",
+          "types": []
+        }
+      ]
+    },
+    "cribl-jr100801": {
+      "catalogSourceHash": "9602a9fec838e1c09722db2a267fe8429b90e41f0c58dcd8157ed6d63c17ef09",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Production Cribl experience at scale or Cribl certification.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience in a data, analytics, or AI platform field organization, or leading technical workstreams at a consultancy or global systems integrator.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Exposure to platforms customers migrate from (such as Splunk, Elastic, QRadar, Sentinel, Chronicle, or Sumo Logic), though deep internals on any single vendor are not required.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "OpenTelemetry at enterprise scale, regulated or public-sector delivery (FedRAMP, IL4/IL5, PCI, HIPAA), published reference architectures or talks, and familiarity with MSA/SOW delivery mechanics.",
+          "types": []
+        }
+      ]
+    },
+    "cribl-jr100802": {
+      "catalogSourceHash": "8065c96060da682b2b35f6608bcf34baa3bd139102cdf8f47f9216f1edf38ef7",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Ability to thrive in a dynamic, fast-growing environment while working independently and remotely from other members of your team",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Relevant software industry experience in any of the following: IT systems, enterprise or infrastructure management, application development and management, security, and/or analytics",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
         }
       ]
     },
@@ -65316,18 +64805,6 @@
         }
       ]
     },
-    "disney-10164423": {
-      "catalogSourceHash": "3b3fc3cfd635feeebfeee905dcf81da47c9999ae4a7cc756075c2294f4d2f79f",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "Completion of coursework or practical projects related to media systems, networking, electronics, software, cloud computing, or audio/video production is preferred.",
-          "types": [
-            "technical_competency"
-          ]
-        }
-      ]
-    },
     "disney-10164427": {
       "catalogSourceHash": "cdc4cfdedee4577a3eb702042bc6a44b1a62f3130a32a726fbc4d32dc6edfe94",
       "evidence": [
@@ -72022,76 +71499,6 @@
         }
       ]
     },
-    "elevance-health-58dd99b012017536fb43133e0808d2eb": {
-      "catalogSourceHash": "1dc19e078bd8a7c859e646a42974502963ac7815387b769185090b90ba6cf7f8",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Requires a Bachelor’s degree in Computer Science, Information Technology, or related field and a minimum of 15 years of experience in software engineering, deep expertise in distributed systems and large-scale architecture, or any combination of education and experience, which would provide an equivalent background.",
-          "types": [
-            "education",
-            "experience",
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience delivering production-grade AI/ML systems at scale, building agentic systems or complex LLM-based applications, modernizing large, complex legacy systems, and delivering high-quality systems also required.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong programming expertise in Python, Java, or similar required.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Deep experience with APIs, microservices, and event-driven architectures, cloud platforms, and CI/CD and DevOps practices required.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Advanced experience designing and leading distributed systems and large-scale architectures is strongly preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience establishing enterprise technology standards and influencing technical direction across multiple teams or business domains is preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience serving as a technical authority for software engineering practices, architecture, platform strategy, and modern application architectures, including APIs, microservices, cloud technologies, and DevOps practices, is strongly preferred.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience delivering production-grade AI/ML systems at scale, building agentic systems or complex LLM-based applications, modernizing large, complex legacy systems, and delivering high-quality systems is preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Strong programming expertise in Python, Java, or similar technology is preferred.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Deep experience with APIs, microservices, and event-driven architectures, cloud platforms, and CI/CD and DevOps practices is preferred.",
-          "types": [
-            "specialized_experience"
-          ]
-        }
-      ]
-    },
     "elevance-health-59ac0069b99b0ef0206d87a8c11dc468": {
       "catalogSourceHash": "709a7ffc2034cf03e72a796ce6db1f7cc4c0a0fa7243e8e9dc04ad939a7305a0",
       "evidence": [
@@ -72266,114 +71673,6 @@
           "kind": "preferred",
           "text": "Preferred Skills, Experiences and Capabilities: Ability to travel preferred.",
           "types": []
-        }
-      ]
-    },
-    "elevance-health-6354bba468f7bfde4a942d18b3201f4d": {
-      "catalogSourceHash": "90d5a491667e31c93c5e7bc3c1002f98c8dc0320440872c2db31548fd9a00164",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Requires a H.S. diploma or equivalent and a minimum of 1 year experience or any combination of education and experience which would provide an equivalent background.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: Understanding of managed care or Medicaid/Medicare strongly preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: Previous experience in healthcare industry and customer service is a plus.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: An associate degree in Arts or Science is preferred.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: One year of experience working with authorizations is desired.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: Previous experience working with LTSS members or Medicaid is strongly preferred.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "For URAC accredited areas, the following professional competencies apply: Associates in this role are expected to have strong oral, written and interpersonal communication skills, problem-solving skills, facilitation skills, and analytical skills.",
-          "types": []
-        }
-      ]
-    },
-    "elevance-health-67b899663834cce96da669b8eda3ec5a": {
-      "catalogSourceHash": "a1236d2d9d288761d54256d95ac898de11527127d6da60d95d62e037c354761a",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Requires B.A./B.S Degree and 2 years experience in behavioral healthcare quality improvement and/or data analysis; or any combination of education and experience, which would provide an equivalent background.",
-          "types": [
-            "education",
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: Strong analytical and problem-solving skills, including the ability to interpret complex data, identify trends, conduct root cause analysis, and translate findings into actionable recommendations.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience in performance measurement, data analysis, healthcare quality improvement, or operational reporting",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "preferably within behavioral health programs.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: Advanced Microsoft Excel skills, including pivot tables, VLOOKUP/XLOOKUP, data validation, and analysis of large datasets.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience collaborating with cross-functional clinical, operational, and technical teams to understand business processes and reporting needs.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: Strong written and verbal communication skills, with experience presenting data and performance results to clients, leadership, or external stakeholders.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience with SQL, Power BI, Tableau, or similar data analysis and visualization tools preferred.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
         }
       ]
     },
@@ -72862,38 +72161,6 @@
         }
       ]
     },
-    "elevance-health-84f2cc7827c0bf15431dd8f8e5ae76ce": {
-      "catalogSourceHash": "71d22575318cff7bafa5a7901456f61f41a81a1e6e8c28322ae13aa79b651201",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Requires a high school diploma or a GED equivalent and a minimum of 3 years of related customer service experience; or any combination of education and experience which would provide an equivalent background.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Active and current life and health Insurance license in good standing required.",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: BA/BS preferred.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities, and Experiences: Sales and/or territory management experience preferred.",
-          "types": []
-        }
-      ]
-    },
     "elevance-health-8604dfe165405052b64555b7ea40b209": {
       "catalogSourceHash": "e78fb4f225eb64b31fa36b0a28d0991ff7b19847c51a60ff070b7aeb4c355c61",
       "evidence": [
@@ -72946,18 +72213,6 @@
           "types": [
             "education",
             "certification"
-          ]
-        }
-      ]
-    },
-    "elevance-health-88ffa25352901992bdfe46910641c998": {
-      "catalogSourceHash": "530f877eee9b2ae4e338fccf0ce0c6a6c2cc3eedb955ce11df52c7bafec48b8c",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Requires a BA/BS degree and to have passed a minimum of one Society of Actuaries (SOA) or Casualty Actuarial Society (CAS) actuarial exam; or any combination of education and experience, which would provide an equivalent background.",
-          "types": [
-            "education"
           ]
         }
       ]
@@ -74789,7 +74044,7 @@
       ]
     },
     "elevance-health-d10a626c5281a62e75486f8d03d3b66f": {
-      "catalogSourceHash": "c207aef215e05559767e721c8dbc397427a2e5de82b7c00cead0f177a35ad7f2",
+      "catalogSourceHash": "079db171f9627e23007a70bfe8c608e459443a6c9fe594059b74c3c8cc758c07",
       "evidence": [
         {
           "kind": "required",
@@ -75110,7 +74365,7 @@
       ]
     },
     "elevance-health-dc1d7dd574229e4370fbeb2daa3a7bd0": {
-      "catalogSourceHash": "d4a699137749c0217edd9bd33d7a4a5b5398f789101aab669a08690742027daf",
+      "catalogSourceHash": "af44e6afb465aa5ece382c32a020a97fd6d166ef13549176d83b552eb017bd39",
       "evidence": [
         {
           "kind": "required",
@@ -75311,62 +74566,6 @@
         {
           "kind": "required",
           "text": "We are unable to accommodate LCSW-A, LCMHC-A or any other associate level licenses.",
-          "types": []
-        }
-      ]
-    },
-    "elevance-health-ea852df294ecb013e38aa83512369181": {
-      "catalogSourceHash": "f4cd6d51986fadda050613f0dbeaf02578b6f664ae31a63e8b0b56b0f70ba795",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Requires a BA/BS in a related field and minimum of 3 years experience in external client facing program management; or any combination of education and experience, which would provide an equivalent background.",
-          "types": [
-            "education",
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience supporting individuals with disabilities and/or behavioral health needs in obtaining and maintaining competitive integrated employment in community-based settings is preferred.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Knowledge of Wisconsin Department of Health Services (DHS) requirements related to employment services and Self-Directed Supports (SDS) is preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience coordinating or managing employment support programs and self-directed services for Medicaid members is preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Understanding of person-centered planning, member choice, and individualized employment and support services is preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience collaborating with state agencies, community employment providers, service coordinators, and other stakeholders to support member employment goals is preferred.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: IDT support and training, focused on vocational employment",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Preferred Skills, Capabilities and Experiences: Ability to monitor program outcomes, ensure compliance with contractual requirements, tracking and trending data.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Skills, Capabilities and Experiences: Experience providing technical assistance, education, and guidance to members, providers, and internal teams regarding employment services is preferred.",
           "types": []
         }
       ]
@@ -75825,7 +75024,7 @@
       ]
     },
     "elevance-health-fc68b4ba2618ad2a12a9f3da4bc66af5": {
-      "catalogSourceHash": "8bd5dd6963ecbc0b2f866f65703f16e4d1fe88ff13e423430d4ad179c1f4435d",
+      "catalogSourceHash": "b7909093dc179a8be82ff483664c1d01380b860aa84b7b32c9210b845c4c6322",
       "evidence": [
         {
           "kind": "required",
@@ -77260,7 +76459,7 @@
       ]
     },
     "fedex-p25-93694-33": {
-      "catalogSourceHash": "8467a3d5caf521f1e3e9d386e5ca62a27471ca6b8d2dacde18f6b68da88b8b84",
+      "catalogSourceHash": "59170fbd6596dc1fb4521ca66bc266b35466a9f4ca9fd63d11e9cb7d9c8fa090",
       "evidence": [
         {
           "kind": "required",
@@ -77277,7 +76476,7 @@
       ]
     },
     "fedex-p25-93780-19": {
-      "catalogSourceHash": "a98a949d0c361ed363b78b2626de4a27a0381ddce393671cae45a84390e76734",
+      "catalogSourceHash": "d3b7781cd071603d9513afa23b9123adaed426c7fa58131a9c3879b65191eb5b",
       "evidence": [
         {
           "kind": "required",
@@ -77294,7 +76493,7 @@
       ]
     },
     "fedex-p25-93790-26": {
-      "catalogSourceHash": "fc381d047aab0886f53dd46622f7db8b834b5cacfc63e930f331e7b89cefe938",
+      "catalogSourceHash": "fa99d539c7b4819e6d49caff6cdbdd95d8d9dbec35aac15f3d4a92bfae0c2310",
       "evidence": [
         {
           "kind": "required",
@@ -77311,7 +76510,7 @@
       ]
     },
     "fedex-p25-93831-10": {
-      "catalogSourceHash": "ee62970b3a264108275d6cbd332c2f7fc595f69cda2ceddb6b4140e5caea59e9",
+      "catalogSourceHash": "f88b5d0e9ab1f538319c30abd52c3ac94f5c213065f02f14a0748508943ad8f6",
       "evidence": [
         {
           "kind": "required",
@@ -77328,7 +76527,7 @@
       ]
     },
     "fedex-p25-93845-14": {
-      "catalogSourceHash": "f227e3df21e46984391003c91b09a7c98a2fdf2d7663bce2cee14304c1a7c31e",
+      "catalogSourceHash": "8f6d21149192667b7556ec597422c5de91ec2f6908aafada148cb031074c7061",
       "evidence": [
         {
           "kind": "required",
@@ -77345,7 +76544,7 @@
       ]
     },
     "fedex-p25-93862-24": {
-      "catalogSourceHash": "4ada64aabc3dc52f3eae9896660212988e1dacee404a46e8b0666d7b9af4f3de",
+      "catalogSourceHash": "c1d74adfa9bec25346f80673d5781022f79be0c1fbcab7c0f15f9d046a9e4abd",
       "evidence": [
         {
           "kind": "required",
@@ -77362,7 +76561,7 @@
       ]
     },
     "fedex-p25-93910-42": {
-      "catalogSourceHash": "0e625c0e3b184a047c6faaa75652695f2c057995f292b188801d278a96c799bd",
+      "catalogSourceHash": "119bf7a2d554ef069daca8485f1682a4f4b37e6700c88823e79727636554e27b",
       "evidence": [
         {
           "kind": "required",
@@ -77379,7 +76578,7 @@
       ]
     },
     "fedex-p25-93947-15": {
-      "catalogSourceHash": "8eae02e932b16e2f08ba693c6f22da002e198f134b8b131ff2ccddd7c5b14cc5",
+      "catalogSourceHash": "5f752070ed002aa6bf0c5a79d9070e1d9c154560a3f147c956e1ac185ea55d00",
       "evidence": [
         {
           "kind": "required",
@@ -77499,23 +76698,6 @@
     },
     "fedex-p25-94380-6": {
       "catalogSourceHash": "bc167ee51c3d3e9d247b6d591f3fc2154595bb3be1e4e1d791a2f0ba5ddb4f31",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Knowledge, Skills and Abilities",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Able to lift 50 lbs. without assistance from the ground to chest level and ability to maneuver packages of any weight above 50 lbs. using appropriate equipment and/or assistance from another person. Able to walk and stand for designated work hours. Able to bend and squat for designated work hours. Able to maneuver packages above shoulder level. Ability to maneuver packages in enclosed spaces and stack packages above one’s head if required at location. Able to work in all weather conditions if required at work location. Able to climb stairs and ladders if required at work location. Able to successfully complete all basic and re-currency training. The ability to communicate both timely and effectively, in a noisy operations environment, is required.",
-          "types": [
-            "physical"
-          ]
-        }
-      ]
-    },
-    "fedex-p25-94420-20": {
-      "catalogSourceHash": "17db7589146304c497dd27f6f549a7abc012a12009e76379d744fb13d4d4d2b0",
       "evidence": [
         {
           "kind": "required",
@@ -79850,115 +79032,6 @@
         }
       ]
     },
-    "ford-74328": {
-      "catalogSourceHash": "5de6acef04f992cfa4efcb8a8b2f179628ea99b49e1de1669d2705da426cfc16",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor's degree or equivalent combination of relevant education and experience.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of experience in a field, dealership, service, or customer-facing automotive environment.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of experience with warranty administration, warranty policy, claims operations, service engineering, or a related area within Ford or another automotive manufacturer.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of experience with vehicle warranty coverage, warranty claims processes, policy interpretation, and dealer operations.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years of experience managing multiple priorities, projects, deadlines, and stakeholder requests in a fast-paced environment; program management strength",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience developing, administering, or communicating warranty policies, procedures, manuals, and customer-facing warranty guides.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working directly with dealerships on warranty, service, policy, or claims-related matters.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of emissions warranty requirements, branded-title determinations, warranty reinstatements/cancellations, or warranty start-date administration.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with business planning, budget management, purchase orders, and supplier management.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience partnering with Legal, Quality, Product Development, Marketing, Safety, Service Engineering, or other cross-functional automotive teams.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrated critical-thinking, analytical, problem-solving, and decision-making skills.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to interpret ambiguous situations, evaluate risk, and make sound, timely policy recommendations.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong collaboration and relationship-building skills, with the ability to work effectively across cross-functional and global teams.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Proficiency with Microsoft Office tools, including Excel, PowerPoint, Word, and Outlook.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Excellent written and verbal communication skills, with the ability to communicate complex policy requirements clearly to a variety of audiences.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience managing a team of direct reports",
-          "types": [
-            "specialized_experience"
-          ]
-        }
-      ]
-    },
     "ford-74333": {
       "catalogSourceHash": "129791dd282b2c85a1c720939a199015255f358bd9364ce1e6c10de82dfdd62e",
       "evidence": [
@@ -81675,92 +80748,6 @@
         }
       ]
     },
-    "ford-74517": {
-      "catalogSourceHash": "f7dfc48ffebe67244417e620c912e655dd3357af908b847d01395095a3919997",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "High School Diploma or GED",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "1 or more years’ experience working in a manufacturing environment (internship and coop experience will be considered)",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Effective oral and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "2 or more years in the automotive industry",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Lean Manufacturing and Six Sigma experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "8D and 5Why corrective action and problem solving skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Solid understanding of Lean Tools – 5S, Kanban, Poka-yoke, and Value Stream Mapping",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with DMAIC and DMADV (DFSS) Project Methodology experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of TQM and Kaizen Methods",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "FMEA, PPAP, and DOEs experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Validated experience with Visual Factory Management",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Ergonomic analysis knowledge and experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Successful candidate must be able to demonstrate leadership behaviors combined with outstanding interpersonal, teambuilding, and communication skills",
-          "types": []
-        }
-      ]
-    },
     "ford-74520": {
       "catalogSourceHash": "910f9d6f87d19f178190e5e75af055ce42caebeaae494bb334915d1f831aea58",
       "evidence": [
@@ -82464,37 +81451,6 @@
           "kind": "preferred",
           "text": "Strong verbal and written English communication skills, with the ability to prepare clear technical documentation and effectively communicate engineering information, risks, and recommendations to cross-functional teams, suppliers, and leadership.",
           "types": []
-        }
-      ]
-    },
-    "ford-74620": {
-      "catalogSourceHash": "62e0e913c897046b93920da059ae27acb8cb940e7320a751c6b6a793b0a1fd3b",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "Familiarity with automotive cybersecurity standards and regulations, such as ISO/SAE 21434 and UNECE R155/R156.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with Threat Analysis and Risk Assessment (TARA) methodologies.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Relevant professional certifications (e.g., CISSP, CSSLP, CEH, or automotive-specific security certifications).",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s or Master’s degree in Computer Science, Computer Engineering, Cybersecurity, Electrical Engineering, or a related field.",
-          "types": [
-            "education"
-          ]
         }
       ]
     },
@@ -83204,7 +82160,7 @@
       ]
     },
     "ford-74803": {
-      "catalogSourceHash": "4ef96981927d7e73bf675de5b45249fc3caae2c007dcc92350122c3be86659ac",
+      "catalogSourceHash": "97882e352b7a3abefb554fb54c9712757c484a484ccc1b5b34ee3290bf6481ad",
       "evidence": [
         {
           "kind": "required",
@@ -84347,86 +83303,6 @@
             "specialized_experience",
             "technical_competency"
           ]
-        }
-      ]
-    },
-    "ge-vernova-r5059202": {
-      "catalogSourceHash": "0f35e89df7a4d4bb404145d1c9f5cc0560e06ac498bc598e2b854ac6bffe4e74",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor's degree in Electrical Engineering, Computer Engineering, Computer Science, or a related technical discipline.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "8 years of relevant engineering experience in software/instrument verification and validation, test automation, or embedded systems.",
-          "types": [
-            "experience",
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "This role requires use of technical data subject to U.S. government export control restrictions, and this posting is only for U.S. persons including U.S. citizens, lawful permanent residents, and protected individuals (e.g., certain refugees and asylees). GE Vernova will require proof of status prior to employment.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience developing and executing software module, integration, system, or instrument verification and validation tests.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with independent verification and validation, requirements-based testing, or verification of safety-critical embedded systems.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with software development or test automation using at least one of the following: Python, C, C++, or a comparable programming language.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience troubleshooting hardware/software integration issues, including reading electrical schematics, wiring diagrams, or system design documentation.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience developing automated test solutions, test fixtures, or simulation environments.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with FPGA/PLD design verification (e.g., SystemVerilog, UVM) or development/testing tools such as GitLab or LDRA.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in nuclear I&C or other safety-critical industries.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "This role requires access to U.S. export-controlled information. If applicable, final offers will be contingent on ability to obtain authorization for access to U.S. export-controlled information from the U.S. Government.",
-          "types": []
         }
       ]
     },
@@ -91219,98 +90095,6 @@
         }
       ]
     },
-    "general-motors-jr-202624082": {
-      "catalogSourceHash": "7727bcd5337a8508d072172061ad9d879a24591f8a2f86aa7b05440b6cb54793",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree in a related field or demonstrated equivalent professional experience",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years' experience in Sales, Marketing, or related fields with a proven track record of driving revenue growth",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Proficiency in Microsoft Excel, including data analysis, reporting, and visualization tools",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must possess and maintain the ability to legally operate a motor vehicle in accordance with the licensing requirements of the states in which work is performed",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Drives results and leads change with confidence and clarity",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Builds and maintains strong internal and external relationships",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrates strategic business planning capabilities to align dealership goals with broader organizational objectives",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrates strong problem-solving skills by identifying root causes, developing actionable solutions, and implementing improvements that enhance dealership performance and customer satisfaction",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Applies analytical thinking to solve complex problems and make data-informed decisions",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Leverage data analytics tools to extract actionable insights that drive revenue growth, optimize operational performance, and elevate the customer experience",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Excellent oral and written communication skills, with the ability to inform and persuade effectively",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Communicates persuasively and informatively across all levels",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "The ability to manage multiple tasks, adapt and thrive in a changing environment where there is a degree of ambiguity",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Takes initiative and thrives in dynamic environments",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Openness to relocate across districts and markets to broaden business knowledge, gain diverse experiences, and support organizational needs",
-          "types": []
-        }
-      ]
-    },
     "general-motors-jr-202624136": {
       "catalogSourceHash": "75d9716c023d64ff3ccac30fc5f444e956011682f706df0fc060b0dc03bf2cf7",
       "evidence": [
@@ -95039,7 +93823,7 @@
       ]
     },
     "general-motors-jr-202624887": {
-      "catalogSourceHash": "2771ca4de139f958a93c93e152f23d72aebcec47b50cc80d3e987ca6c8503a76",
+      "catalogSourceHash": "0f991f63c7fdd14e9863f1eb0508fd1e4ce77906a9afa12ed53cd85bf537cf62",
       "evidence": [
         {
           "kind": "required",
@@ -96035,454 +94819,6 @@
         {
           "kind": "required",
           "text": "Minimum Years of Work Experience: 6",
-          "types": [
-            "experience"
-          ]
-        }
-      ]
-    },
-    "home-depot-24128404": {
-      "catalogSourceHash": "b99351740dd7c0ff3e295b57ead1a8b82fd695180d2d2de9ad29442b32007529",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Must be 18 years of age or older",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally permitted to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior retail operations and leadership experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to communicate and present information to various groups within the organization",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong interpersonal skills, team oriented, and results driven with a sense of urgency",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong time management skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to learn new information and processes quickly",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Customer focused and driven to succeed",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to demonstrate stewardship of organizational culture",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of Adult Learning Principles",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using Microsoft Office tools (e.g., Outlook, PowerPoint, Excel, Copilot, Teams, Forms, OneNote)",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using technology platforms (i.e., computers, tablets, mobile devices, etc.)",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "At least 3 years prior experience in related field is a plus (Training and Development, Leadership & Organizational development, Human Resources)",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a high school diploma and/or GED.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a bachelor's degree program or equivalent degree in a field of study related to the job.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Minimum Years of Work Experience: 5",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Years of Work Experience: 3",
-          "types": [
-            "experience"
-          ]
-        }
-      ]
-    },
-    "home-depot-24128405": {
-      "catalogSourceHash": "7bcc8688fbda789adba50e35e99053795ea5f58b398269e10885205fc0084c1b",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Must be 18 years of age or older",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally permitted to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior retail operations and leadership experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to communicate and present information to various groups within the organization",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong interpersonal skills, team oriented, and results driven with a sense of urgency",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong time management skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to learn new information and processes quickly",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Customer focused and driven to succeed",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to demonstrate stewardship of organizational culture",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of Adult Learning Principles",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using Microsoft Office tools (e.g., Outlook, PowerPoint, Excel, Copilot, Teams, Forms, OneNote)",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using technology platforms (i.e., computers, tablets, mobile devices, etc.)",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "At least 3 years prior experience in related field is a plus (Training and Development, Leadership & Organizational development, Human Resources)",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a high school diploma and/or GED.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a bachelor's degree program or equivalent degree in a field of study related to the job.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Minimum Years of Work Experience: 5",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Years of Work Experience: 3",
-          "types": [
-            "experience"
-          ]
-        }
-      ]
-    },
-    "home-depot-24128406": {
-      "catalogSourceHash": "08638ddeb716ff64917b090a55c5476d89fb5c7e2e164ebd07d664d4f95adb70",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Must be 18 years of age or older",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally permitted to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior retail operations and leadership experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to communicate and present information to various groups within the organization",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong interpersonal skills, team oriented, and results driven with a sense of urgency",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong time management skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to learn new information and processes quickly",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Customer focused and driven to succeed",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to demonstrate stewardship of organizational culture",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of Adult Learning Principles",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using Microsoft Office tools (e.g., Outlook, PowerPoint, Excel, Copilot, Teams, Forms, OneNote)",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using technology platforms (i.e., computers, tablets, mobile devices, etc.)",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "At least 3 years prior experience in related field is a plus (Training and Development, Leadership & Organizational development, Human Resources)",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a high school diploma and/or GED.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a bachelor's degree program or equivalent degree in a field of study related to the job.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Minimum Years of Work Experience: 5",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Years of Work Experience: 3",
-          "types": [
-            "experience"
-          ]
-        }
-      ]
-    },
-    "home-depot-24134146": {
-      "catalogSourceHash": "45af2215628cf66c064b1d2ddbfc9bc1c18e70b649fa6823ea5842d1f4024283",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Must be 18 years of age or older",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally permitted to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior retail operations and leadership experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to communicate and present information to various groups within the organization",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong interpersonal skills, team oriented, and results driven with a sense of urgency",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong time management skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to learn new information and processes quickly",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Customer focused and driven to succeed",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to demonstrate stewardship of organizational culture",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of Adult Learning Principles",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using Microsoft Office tools (e.g., Outlook, PowerPoint, Excel, Copilot, Teams, Forms, OneNote)",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Skilled at using technology platforms (i.e., computers, tablets, mobile devices, etc.)",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "At least 3 years prior experience in related field is a plus (Training and Development, Leadership & Organizational development, Human Resources)",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a high school diploma and/or GED.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a bachelor's degree program or equivalent degree in a field of study related to the job.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Minimum Years of Work Experience: 5",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Preferred Years of Work Experience: 3",
           "types": [
             "experience"
           ]
@@ -99914,33 +98250,86 @@
       ]
     },
     "home-depot-24278033": {
-      "catalogSourceHash": "1a18703757699a70f0f40949d9efbdff3b1c60359da5746df7f289817c7f8fd3",
+      "catalogSourceHash": "c81941d0973e9a597bf983bd4b60512b3422fd7f01b91a6f17b4e87513065c67",
       "evidence": [
         {
           "kind": "required",
-          "text": "Must be eighteen years of age or older.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally permitted to work in the United States.",
+          "text": "Must be 18 years of age or older.",
           "types": [
-            "work_eligibility"
+            "experience"
           ]
         },
         {
           "kind": "required",
-          "text": "The knowledge, skills and abilities typically acquired through the completion of a bachelor's degree program or equivalent degree in a field of study related to the job.",
+          "text": "Must pass a background check.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must pass a pre-employment test, if applicable.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Education Required",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "The knowledge, skills and abilities typically acquired through completing a bachelor's degree program or equivalent degree in a field of study related to the job.",
           "types": [
             "education"
           ]
         },
         {
           "kind": "required",
-          "text": "Minimum Years of Work Experience: 5",
+          "text": "Years of Relevant Work Experience",
           "types": [
             "experience"
           ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Exceptional communication and interpersonal skills.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Background in communications, public relations or like fields.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience working with Quorum, Viva Engage, Teams, Canva, InDesign or other communication and design tools.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor’s degree in communications, graphic design, English or related concentrations.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Proficiency in AP style of writing.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Typically reports to the Senior Manager, Internal Communications.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "This position may have one or more direct reports.",
+          "types": []
         }
       ]
     },
@@ -103419,7 +101808,7 @@
       ]
     },
     "humana-r-437065": {
-      "catalogSourceHash": "0425c023d412c73c50dad3f35b2a480fddef76ee2e08dcd942b538b1f8ae356d",
+      "catalogSourceHash": "b5d1147805398da03af00cad60f9ffd8a7500ce444d9ee72af5122c9f6c198c8",
       "evidence": [
         {
           "kind": "required",
@@ -103485,40 +101874,6 @@
         {
           "kind": "preferred",
           "text": "Experience with PLC (Programmable logic controller)",
-          "types": [
-            "specialized_experience"
-          ]
-        }
-      ]
-    },
-    "humana-r-437163": {
-      "catalogSourceHash": "38e6061f789335fe14cf0ea6453aadb0e55891b2d14e925db6f1d9601260bce5",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor's degree in finance, accounting, or related field",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2 + years of experience with SQL, Access",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated proficiency with Microsoft Excel",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with PowerBI",
           "types": [
             "specialized_experience"
           ]
@@ -106442,67 +104797,6 @@
         {
           "kind": "preferred",
           "text": "**Note: this role requires five days in the office (Mon-Fri) and will not support Hybrid options.",
-          "types": []
-        }
-      ]
-    },
-    "jpmorgan-chase-210800305": {
-      "catalogSourceHash": "d944a4e842dfb66ac8d37e57c431d9debde9306f371c76c1758623f9cfad1688",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Proficiency in utilizing tools to measure staff performance and to manage daily activities.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong analytical skills to interpret data models and draw actionable insights.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proven customer service experience, identifying system enhancements and implementing solutions.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Effective collaboration skills, fostering a team environment to achieve shared goals.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Proficiency in utilizing Excellerate to measure performance and manage daily activities.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong understanding of LMOS principles.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Credit Card or Fraud related experience.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with AI and automation tools to streamline fraud detection.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong mentoring skills to support team development.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strategic mindset to analyze complex systems and develop solutions.",
           "types": []
         }
       ]
@@ -114241,114 +112535,6 @@
         }
       ]
     },
-    "mckesson-jr0156776": {
-      "catalogSourceHash": "92c24cdc9122a35f817994129292136cf1076f0626167edd62d0aa7ad8da1240",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "10+ years of relevant professional experience in compliance, audit, information security, technology risk, or related functions.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree in Business, Information Security, Risk Management, Compliance, Audit, Technology, or a related field, or equivalent experience.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Advanced knowledge of external audit requirements for SOC 1 and SOC 2 reports.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience with issuance of both SOC 1 and SOC 2.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience developing, implementing, or managing policies, standards, processes, controls, or compliance operating models.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience supporting audits, risk assessments, control testing, issue remediation, compliance reporting, or compliance readiness.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience communicating GRC risks, findings, and recommendations to senior leaders or executive stakeholders in a complex or regulated environment.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience leading cross-functional initiatives, process improvements, or transformation efforts.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Working knowledge of AICPA SOC standards, GRC, IRM, compliance monitoring, policy management, risk mitigation, and audit methodologies.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Big 4 audit or public accounting experience with SOC 1 and SOC 2 reports.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "End to end SOC report experience; scoping to issuance.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with GRC automation platforms, Integrated Risk Management tools, compliance analytics, RegTech, or policy management platforms.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of common compliance frameworks, regulatory requirements, risk management standards, and control environments.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in healthcare, distribution, technology, financial services, or another regulated industry.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong executive communication, presentation, influencing, and stakeholder management skills.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Relevant certifications such as CISA, CISM, CISSP, CPA, CIA, or similar credentials.",
-          "types": [
-            "certification"
-          ]
-        }
-      ]
-    },
     "mckesson-jr0156833": {
       "catalogSourceHash": "69aaddf8b72ed981f7ca6b12d6c506d012108d2705cd81ab50e0520571e03640",
       "evidence": [
@@ -115332,7 +113518,7 @@
       ]
     },
     "mckesson-jr0157357": {
-      "catalogSourceHash": "a920b852f63922640f3ab5bd5b4115e3db1fd76e0db7b1f2baec90b0be39b14b",
+      "catalogSourceHash": "c8fe3d294cc42674770c55199686bdae46afecbc405cafef6db21bffa4358256",
       "evidence": [
         {
           "kind": "required",
@@ -119454,28 +117640,6 @@
         }
       ]
     },
-    "nationwide-3d281f204f479c103495f0de552ca4d6": {
-      "catalogSourceHash": "76eb5e2b6addffdf8f2887f05e35f86753495ff6a6d3a3f8ee6e6cf587f3b0e9",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "High school studies. Undergraduate studies desirable.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Participation in technical coursework such as LOMA, CLU, ChFC desirable.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Customer service experience required.",
-          "types": []
-        }
-      ]
-    },
     "nationwide-3d73b381f8d416f259e8fe43dd3293bc": {
       "catalogSourceHash": "ea06483a8cf0b3f9b2e649adf6a9645f88dd37e8b0737e76ddc572685062668c",
       "evidence": [
@@ -120480,41 +118644,6 @@
             "certification",
             "license"
           ]
-        }
-      ]
-    },
-    "nationwide-c821b25a6cc71c69523f7e5ef3632168": {
-      "catalogSourceHash": "7af631fbce9cc2ea3711ead9d636b4503f98c3cf01b433697249eef23c709fd5",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree in marketing, business administration or related field; graduate degree highly desirable.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "License/Certification/Designation: Technical insurance designations such as CPCU, CLU, ChFC, FLMI considered a plus.",
-          "types": [
-            "certification",
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "If an associate fails to acquire required licenses/registrations within the time period designated by the business unit, the associate will be ineligible to continue in the position.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior marketing development and project leadership exposure/experience preferred.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge, Abilities and Skills: In-depth knowledge of marketing methodologies, insurance and/or financial services products including regulatory environment, distribution systems, and customers preferred.",
-          "types": []
         }
       ]
     },
@@ -122363,16 +120492,6 @@
         }
       ]
     },
-    "nike-r-97999": {
-      "catalogSourceHash": "e349cdfd10356a0d3b72ed1cf0154d987d62bc7765e76745e8daeda65c51b3af",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Must be at least 18 (U.S)",
-          "types": []
-        }
-      ]
-    },
     "nike-r-98185": {
       "catalogSourceHash": "e09d7e2a636d18100510455e304b4fca57c648e8225ddf2d60cf203cec0c3f62",
       "evidence": [
@@ -123120,105 +121239,6 @@
             "specialized_experience",
             "technical_competency"
           ]
-        }
-      ]
-    },
-    "oracle-343890": {
-      "catalogSourceHash": "7ed7e854a81c0165b64dedaf6a67f072f0f18c0e6c137e310ebce7bde40938b8",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "7-9+ years of experience in project controls, scheduling, construction project management, technical program management, or portfolio controls",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "preferably in data centers, mission-critical facilities, high-tech infrastructure, or complex industrial construction.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Advanced hands-on experience with Primavera P6 and/or Oracle Primavera Cloud, including the ability to build, status, analyze, and govern CPM schedules.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong understanding of critical path method, float management, sequencing logic, schedule constraints, milestones, baseline management, forecast management, and recovery scheduling.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience integrating contractor, subcontractor, supplier, manufacturing, logistics, commissioning, QA/QC, operations, and turnover schedules.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Working knowledge of cost tracking, forecasting, variance analysis, change control, risk management, milestone reporting, and project controls governance.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Ability to validate project status, constraints, progress, and readiness conditions in the field and reconcile field conditions with schedule forecasts.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience maintaining risk registers, dependency trackers, action logs, mitigation plans, executive dashboards, and reporting packages.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong analytical skills with the ability to work with large datasets and translate complex schedule and controls information into clear, actionable insights.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Familiarity with procurement tracking, supplier readiness, logistics coordination, prefab, OSA, manufacturing, or industrialized delivery models.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong communication, stakeholder management, organization, attention to detail, follow-through, and cross-functional leadership skills.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "PMP, PMI-SP, PSP, AACE, or related project controls certification.",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience leading schedule governance across a portfolio of simultaneous projects.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with data center construction, commissioning, startup, turnover, QA/QC readiness gates, or mission-critical operations.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience developing automated dashboards, project controls analytics, or standardized reporting using business intelligence, database, or advanced spreadsheet tools.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrated ability to mentor project controls team members and build scalable scheduling practices.",
-          "types": []
         }
       ]
     },
@@ -125046,114 +123066,6 @@
         }
       ]
     },
-    "oracle-351274": {
-      "catalogSourceHash": "48f0676a8c6c3fab4fac4b7ec341e7c5de4b443f31e7b48e5977cd5ab3ee62f4",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "10+ years of experience in business operations, program management, business analysis, engineering operations, strategy and operations, or a related function within a complex organization.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience directly with senior and executive leadership, including developing and presenting executive-level insights, recommendations, operating reviews, or decision materials.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Knowledge of cloud products, cloud infrastructure, or large-scale technology environments.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proven ability to lead cross-functional programs and initiatives involving multiple stakeholders, competing priorities, dependencies, and evolving requirements.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience identifying gaps in existing processes and successfully driving process improvement and organizational change.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong analytical capabilities with demonstrated ability to maintain, interpret, and synthesize operational or business data into meaningful, actionable outcomes.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong business judgment and the ability to operate effectively when processes, requirements, ownership, or available data are incomplete or ambiguous.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Advanced proficiency with Excel or comparable tools for business analysis, modeling, reporting, and data management.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong PowerPoint and executive presentation skills, including the ability to simplify complex information and communicate a clear narrative to leadership.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Excellent written and verbal communication skills with demonstrated ability to influence technical and non-technical stakeholders at multiple organizational levels.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong organizational and program-management skills, including the ability to establish structure, manage competing priorities, and drive work through completion.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated ability to work independently, take ownership, and maintain momentum in a fast-moving environment.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working in cloud infrastructure, cloud products, hyperscale technology, or another large-scale technical environment.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Understanding of cloud business models, infrastructure capacity, consumption, resource planning, or engineering operations.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience supporting business planning, operational reviews, workforce planning, capacity planning, or resource allocation.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience creating dashboards or data visualizations using Oracle Analytics or comparable business intelligence tools.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working with large or imperfect datasets and establishing processes that improve data quality, consistency, and decision usefulness.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with AI/ML, high-performance computing, or other emerging infrastructure workloads is beneficial.",
-          "types": []
-        }
-      ]
-    },
     "oracle-351276": {
       "catalogSourceHash": "9f327bf04249fb0f070a02de0c83b8f21d7d8aa8210f9a7b9f123e0f9eb767a0",
       "evidence": [
@@ -125185,114 +123097,6 @@
         {
           "kind": "required",
           "text": "Demonstrated experience identifying gaps in existing processes and successfully recommending process improvement.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong analytical capabilities with demonstrated ability to maintain, interpret, and synthesize operational or business data into meaningful, actionable outcomes.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong business judgment and the ability to operate effectively when processes, requirements, ownership, or available data are incomplete or ambiguous.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Advanced proficiency with Excel or comparable tools for business analysis, modeling, reporting, and data management.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong PowerPoint and executive presentation skills, including the ability to simplify complex information and communicate a clear narrative to leadership.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Excellent written and verbal communication skills with demonstrated ability to influence technical and non-technical stakeholders at multiple organizational levels.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong organizational and program-management skills, including the ability to establish structure, manage competing priorities, and drive work through completion.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated ability to work independently, take ownership, and maintain momentum in a fast-moving environment.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working in cloud infrastructure, cloud products, hyperscale technology, or another large-scale technical environment.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Understanding of cloud business models, infrastructure capacity, consumption, resource planning, or engineering operations.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience supporting business planning, operational reviews, workforce planning, capacity planning, or resource allocation.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience creating dashboards or data visualizations using Oracle Analytics or comparable business intelligence tools.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working with large or imperfect datasets and establishing processes that improve data quality, consistency, and decision usefulness.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with AI/ML, high-performance computing, or other emerging infrastructure workloads is beneficial.",
-          "types": []
-        }
-      ]
-    },
-    "oracle-351277": {
-      "catalogSourceHash": "01457081e02868b6f8eb73184193a317f40a5cc9dcd74b11910cd427c7d6ddd4",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "10+ years of experience in business operations, program management, business analysis, engineering operations, strategy and operations, or a related function within a complex organization.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience directly with senior and executive leadership, including developing and presenting executive-level insights, recommendations, operating reviews, or decision materials.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Knowledge of cloud products, cloud infrastructure, or large-scale technology environments.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proven ability to lead cross-functional programs and initiatives involving multiple stakeholders, competing priorities, dependencies, and evolving requirements.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience identifying gaps in existing processes and successfully driving process improvement and organizational change.",
           "types": []
         },
         {
@@ -125736,7 +123540,7 @@
       ]
     },
     "oracle-351570": {
-      "catalogSourceHash": "6c70742224b2cb35b15ad53cbb54deac73bc16aa1a046f3d88f6a0f005a28731",
+      "catalogSourceHash": "5fff21a9ddbc46f2330d90ccc90bb58d007725e9d8f06d7ecc9ff0359e3e610e",
       "evidence": [
         {
           "kind": "preferred",
@@ -125794,7 +123598,7 @@
       ]
     },
     "oracle-351572": {
-      "catalogSourceHash": "fbba614c0142000aa623722b1e3b66e5172df38a893e1b0074316c87ae90c825",
+      "catalogSourceHash": "9ea5e30d76ff854945e7620e79b04a3e8a8f3936d3f8409b4db8335f9d0b02bc",
       "evidence": [
         {
           "kind": "required",
@@ -125874,7 +123678,7 @@
       ]
     },
     "oracle-351674": {
-      "catalogSourceHash": "2610566c15087326bda0bf5f9bed081925ca35ffca59683a69538bba86f6eed6",
+      "catalogSourceHash": "94544128e7285edb74f16f99e4975b150bd75918c95671c7d9ec110b27984472",
       "evidence": [
         {
           "kind": "required",
@@ -125887,7 +123691,7 @@
       ]
     },
     "oracle-351690": {
-      "catalogSourceHash": "c8accb7f4f0e010714aa1121ab176df471eec074e98b6f79d4d82a3a9b7bc18a",
+      "catalogSourceHash": "31585f03c7d72e5a50f8c7f117bbb9984cffee1d4b7995f91e2e30cc7c15b3e2",
       "evidence": [
         {
           "kind": "preferred",
@@ -125933,7 +123737,7 @@
       ]
     },
     "oracle-352157": {
-      "catalogSourceHash": "5ad4cbfc27d072ad68f1de029fe1e5c02fba2a67541871ff73b3adc20eea04cb",
+      "catalogSourceHash": "5e65028ccd4eb930912233b0d89b75221e50f197801478154738ea017a4d2bfc",
       "evidence": [
         {
           "kind": "required",
@@ -126057,7 +123861,7 @@
       ]
     },
     "oracle-352642": {
-      "catalogSourceHash": "11b687c8f8c841738959420f3710a2c2f2b4c2bae3f64323410e871c595fcd5a",
+      "catalogSourceHash": "388ca96ef3cbd988bbe1dce577e85e59d864d75dee4bb43933c3ccabd31ecb61",
       "evidence": [
         {
           "kind": "preferred",
@@ -127130,68 +124934,6 @@
         }
       ]
     },
-    "phillips-66-1452405400": {
-      "catalogSourceHash": "df7ca55bef2303e5dfd13dee5fe85b624b232d6c44d6007865171fb339845275",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Legally authorized to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "High School Diploma or GED equivalent",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "3 or more year(s) of midstream, energy/petrochemical, and/or International Organization for Standardization (ISO) regulated industry experience",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Intermediate or greater proficiency with Microsoft Excel",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree or higher",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working with technical and operations teams",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Proficient in Allegro",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Candidates for regular U.S. positions must be a U.S. citizen or national, or an alien admitted as permanent resident, refugee, asylee or temporary resident under 8 U.S.C. 1160(a) or 1255(a)(1). Individuals with temporary visas such as E, F-1, H-1, H-2, L, B, J, or TN or who need sponsorship for work authorization now or in the future, are not eligible for hire.",
-          "types": [
-            "work_eligibility"
-          ]
-        }
-      ]
-    },
     "phillips-66-1452429000": {
       "catalogSourceHash": "5b225394fa14682e4bb2246516ca6347509a07c725769eef2e6e27758a49ca64",
       "evidence": [
@@ -127267,188 +125009,6 @@
           "types": [
             "specialized_experience"
           ]
-        },
-        {
-          "kind": "required",
-          "text": "Candidates for regular U.S. positions must be a U.S. citizen or national, or an alien admitted as permanent resident, refugee, asylee or temporary resident under 8 U.S.C. 1160(a) or 1255(a)(1). Individuals with temporary visas such as E, F-1, H-1, H-2, L, B, J, or TN or who need sponsorship for work authorization now or in the future, are not eligible for hire.",
-          "types": [
-            "work_eligibility"
-          ]
-        }
-      ]
-    },
-    "phillips-66-1452451800": {
-      "catalogSourceHash": "da1ae5f05efbfe91f9a73169c654f64439028ab1179751a4021b8ed1d75a7c96",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Legally authorized to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree or higher",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "10 or more years of experience in Commercial, Finance, or Business Support roles",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Advanced or greater skills in data collection, analysis, and interpretation",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Intermediate or greater proficiency with SAP",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in mid or back office functions associated with Commercial, Marketing, or Midstream at Phillips 66",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with SAP",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong communication skills and able to convey complex information clearly to diverse audiences",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrated ability to manage complexity, ensure accountability, and optimize work processes across multiple global functional areas with the ability to hold teams accountable to meet commitments",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience coordinating or mentoring others in a data-driven environment",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Proven track record of delivering actionable insights that drive business outcomes",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with compliance standards and operational risk management",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strategic mindset with the ability to anticipate future trends and shape reporting strategies",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Candidates for regular U.S. positions must be a U.S. citizen or national, or an alien admitted as permanent resident, refugee, asylee or temporary resident under 8 U.S.C. 1160(a) or 1255(a)(1). Individuals with temporary visas such as E, F-1, H-1, H-2, L, B, J, or TN or who need sponsorship for work authorization now or in the future, are not eligible for hire.",
-          "types": [
-            "work_eligibility"
-          ]
-        }
-      ]
-    },
-    "phillips-66-1452456800": {
-      "catalogSourceHash": "c86eae1ccddd13daac09316c7d4dbda4503749901feccea79df8c699b64e9858",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Legally authorized to work in the United States",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree or higher",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5 or more years of experience in Commercial, Finance, or Business Support roles",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Advanced or greater skills in data collection, analysis, and interpretation",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Intermediate or greater proficiency with SAP",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in mid or back office functions associated with Commercial, Marketing, or Midstream at Phillips 66",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with SAP",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong communication skills, able to convey complex information clearly to diverse audiences",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrated ability to manage complexity, ensure accountability, and optimize work processes",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience coordinating or mentoring others in a data-driven environment",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Proven track record of delivering actionable insights that drive business outcomes",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with compliance standards and operational risk management",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strategic mindset with the ability to anticipate future trends and shape reporting strategies",
-          "types": []
         },
         {
           "kind": "required",
@@ -131069,7 +128629,7 @@
       ]
     },
     "reddit-8417622": {
-      "catalogSourceHash": "b757bc105aa5dd5f1a1416381f3f65594ec1ad69ccfcf5baab45d437558a997c",
+      "catalogSourceHash": "4d03dfc491dadc51afb2397a95d322be0e087bdb24f07c62b14db836a9eac039",
       "evidence": [
         {
           "kind": "required",
@@ -137667,6 +135227,174 @@
         }
       ]
     },
+    "tailscale-532": {
+      "catalogSourceHash": "1f4f4fc2a0c48028f1a638e544e8e6243fa386a88fad59829c8e2c6306478728",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience at a developer-focused, infrastructure, security, or B2B SaaS company.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Active presence in technical communities such as r/homelab, r/selfhosted, Discord servers, or similar.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "An existing network of technical creators or familiarity with the technical creator landscape.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with influencer discovery tools or creator databases.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with HubSpot, Salesforce, Clay, or Jira.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity with FTC disclosure guidelines and content usage rights.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Willingness and ability to travel occasionally to support events and creator meetups.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "As a company, we strive to maintain fair and equitable compensation practices within our team across all roles and all levels. Tailscale's compensation package includes base salary, equity, and comprehensive benefits. The salary range displayed on each job posting represents the target range for a new hire's base salary. Individual offers may vary based on experience and skill set.",
+          "types": []
+        }
+      ]
+    },
+    "tailscale-536": {
+      "catalogSourceHash": "faf57d73f50d0ff5f2e4b6733874568c05c4740926dd0b30ae5b51c7004263b7",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Front-end literacy (HTML/CSS) to collaborate effectively on implementation",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with static site generators (we use a custom Markdown setup)",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity with networking or infrastructure concepts (VPNs, DNS, firewalls, routing)",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with AI-assisted design or content tools",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience designing developer-facing documentation (technical guides, reference material, troubleshooting, tutorials)",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "As a company, we strive to maintain fair and equitable compensation practices within our team across all roles and all levels. Tailscale's compensation package includes base salary, equity, and comprehensive benefits. The salary range displayed on each job posting represents the target range for a new hire's base salary. Individual offers may vary based on experience and skill set.",
+          "types": []
+        }
+      ]
+    },
+    "tailscale-541": {
+      "catalogSourceHash": "c48eb8207f9e3f66186285864b77c3d3ca0441d0149d339afe40d8cdb2a33d56",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Familiarity with employment practices across multiple jurisdictions; U.S., Canada, UK, and EMEA experience is a plus",
+          "types": []
+        }
+      ]
+    },
+    "tailscale-543": {
+      "catalogSourceHash": "a1f44585b93a3889b0d4268b3654911fe50a657d8cd56f4783f17aef09f90207",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience designing or administering sales/revenue variable compensation plans.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience standing up a compensation function or band structure from scratch, ideally while scaling from 500 to 1,000+ employees.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Workday or comparable HRIS experience; AI, automation, or BI tools (e.g., Python, SQL, Tableau).",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "As a company, we strive to maintain fair and equitable compensation practices within our team across all roles and all levels. Tailscale's compensation package includes base salary, equity, and comprehensive benefits. The salary range displayed on each job posting represents the target range for a new hire's base salary. Individual offers may vary based on experience and skill set.",
+          "types": []
+        }
+      ]
+    },
+    "tailscale-547": {
+      "catalogSourceHash": "8cb50b6d7cbdc71d19d6e60fed3a9f84c860f95c1c91d60022e23a09a6f1b3c5",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Working knowledge of benefits across US, Canada, EMEA required",
+          "types": []
+        }
+      ]
+    },
+    "tailscale-548": {
+      "catalogSourceHash": "3541843062f40181a01b7e516830e8b4601af99a4fa62250ceb56b1de17678b9",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience opening new countries, including EOR-to-entity transitions.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Public-company or pre-IPO experience with controls and audit expectations.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Professional credentials such as SHRM-SCP, CIPD, or CIPP/E.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience designing or deploying agentic AI automation.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "As a company, we strive to maintain fair and equitable compensation practices within our team across all roles and all levels. Tailscale's compensation package includes base salary, equity, and comprehensive benefits. The salary range displayed on each job posting represents the target range for a new hire's base salary. Individual offers may vary based on experience and skill set.",
+          "types": []
+        }
+      ]
+    },
     "target-r0000440740": {
       "catalogSourceHash": "0476128d3fb2c97e538158382cc9817552265614a8d3bcafd9a23d7f030c48eb",
       "evidence": [
@@ -138755,8 +136483,124 @@
         }
       ]
     },
+    "temporal-255057fe-6618-4d6a-8b80-090ce34b7228": {
+      "catalogSourceHash": "1970e32ffa084014edbe6991d4d24878cba2a77292906ee400f3b79a9cdf28bd",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Working knowledge of distributed systems, workflow orchestration, or durable execution concepts.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with serverless platforms, container orchestration, or cloud compute products.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity with agentic AI patterns and the challenges of running agents in production.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity with HTML, CSS, and JavaScript, and comfort reading code.",
+          "types": [
+            "technical_competency"
+          ]
+        }
+      ]
+    },
+    "temporal-372eafe1-5e1d-414b-8e71-56c8b30a78dc": {
+      "catalogSourceHash": "e63354bdacca48193745311317aa98c74455efe96b98b9f808d264ec87ecb5a8",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience with identity governance and access lifecycle automation (for example Okta Identity Governance, group rules, access certifications)",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with zero trust networking (for example Cloudflare Zero Trust) and endpoint detection and response tooling",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Infrastructure-as-code experience (for example Terraform) applied to IT systems",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience building AI-powered workflows or agents for IT operations (for example MCP servers, or LLM-driven ticket triage and onboarding automation)",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience supporting security and compliance programs from the IT side",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience at a fast-growing, remote-first company, or one that serves developers",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience standing up or opening a new office, including vendor and circuit coordination",
+          "types": []
+        }
+      ]
+    },
+    "temporal-b734b636-e3fc-45ac-8eb9-e34d7d4812ad": {
+      "catalogSourceHash": "da75f9827fbe5d43e1dff5ca72f8e7de42d9ee9c3a10c54cc5c45bf2eb2720fa",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Experience supporting a CMO, Marketing leadership team, or executive whose scope spans Marketing, Sales, Product, and developer-facing teams.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience in a high-growth B2B technology or developer-focused company.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience coordinating executive speaking preparation, customer engagements, or leadership and board-review materials.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Fluency with Google Workspace, Notion, Slack, Zoom, and expense or travel platforms; thoughtful use of AI tools to streamline preparation, drafting, and follow-up while protecting confidential information.",
+          "types": []
+        }
+      ]
+    },
+    "temporal-fc3931d3-b259-4a22-91f5-d5a16751ecbc": {
+      "catalogSourceHash": "f0ca166d0e56706e24180e3902a8689aa4fa08575cf9eba2f0492a0cb4e8a787",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Prior exposure to database, cloud, and infrastructure technology is a plus",
+          "types": []
+        }
+      ]
+    },
     "uber-technologies-304430": {
-      "catalogSourceHash": "d708d9e5ed9cb548f92c19b64ee4f0cde750dced0d754d1689235ec12da74d21",
+      "catalogSourceHash": "977db37242c63b3e6fe2fd088080a1f9e0157bf85c48404deec6cadfa8dfb38a",
       "evidence": [
         {
           "kind": "required",
@@ -142829,7 +140673,7 @@
       ]
     },
     "united-airlines-fa2026-lq-gre-4": {
-      "catalogSourceHash": "14cb0e60cb769e9839b6c701d595902bc297f96017b5b1db7a21ca399ae40853",
+      "catalogSourceHash": "34f18eab0a72abafa750874ef578cb0a885d93ee9ed48a161cd066474a2fbee3",
       "evidence": [
         {
           "kind": "preferred",
@@ -143059,7 +140903,7 @@
       ]
     },
     "united-airlines-iad00001987": {
-      "catalogSourceHash": "1bc796a4869074842e9efa1bfa3cb987aac52fab9960af13f390bf09fb938aee",
+      "catalogSourceHash": "8c1e4fb91cb0430b46fca41716386d8b2262c63001c342436f38c5033b8863df",
       "evidence": [
         {
           "kind": "required",
@@ -143801,7 +141645,7 @@
       ]
     },
     "united-airlines-whq00026795": {
-      "catalogSourceHash": "7529a142e5de21aa78179fe60b4f0647d51497e8f2a6807469e724267f242d3c",
+      "catalogSourceHash": "941cdd1315c8ba12df87ca39e73af5b9633b396ea91b1678c951afeb166542b3",
       "evidence": [
         {
           "kind": "required",
@@ -145420,7 +143264,7 @@
       ]
     },
     "united-airlines-whq00027070": {
-      "catalogSourceHash": "c9483d921a0fba51adfaeea3e64d9877a3d52669a5b0dd921ec461875403e899",
+      "catalogSourceHash": "dd21ca01a23e5723440d356032fe3e4ddfcb18349fcf7300e96e13185580e0a4",
       "evidence": [
         {
           "kind": "required",
@@ -145538,7 +143382,7 @@
       ]
     },
     "united-airlines-whq00027099": {
-      "catalogSourceHash": "0d4fc9ba8ff898b2ee719b9f5a225aa0df1d88a4524fe5d3f75afd6662108299",
+      "catalogSourceHash": "316b60bfce69183f5c452fae81adcc0db95f563ecdf6887fc3466df441775c7e",
       "evidence": [
         {
           "kind": "required",
@@ -147893,7 +145737,7 @@
       ]
     },
     "unitedhealth-group-2399881": {
-      "catalogSourceHash": "ca90f9330dcd4566f70b56c9bf64b7664bcf7e9006d7e3be84fdf29d654b2f6a",
+      "catalogSourceHash": "bbb34934d6acc09b70ca67cdf37d1ebe3ea3e8712cd3ba62fad72ef724e30db4",
       "evidence": [
         {
           "kind": "required",
@@ -148004,7 +145848,7 @@
       ]
     },
     "unitedhealth-group-2400436": {
-      "catalogSourceHash": "cc7ed655af86c7fcf33f249c39a485d89fb752d679dade485550b4a914b71245",
+      "catalogSourceHash": "67d7e4f26a229eb9c1d1e829bee06e63b92efc2d92d0cc91191dc26975113d3f",
       "evidence": [
         {
           "kind": "required",
@@ -149999,69 +147843,6 @@
         }
       ]
     },
-    "unitedhealth-group-2403199": {
-      "catalogSourceHash": "82fd85ba0dce5afec382d0bf4dd0be82e82bbd1cce27e7e55ec4fcfa608fa847",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "5+ years of experience working across a matrix environment to deliver financial goals",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of work experience in strategic and business development roles, ideally in related industry (Pharmacy Benefit Management, Pharmaceuticals, Life Sciences, etc.)",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of experience developing product pricing & utilizing financial modeling in making rate decisions",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of experience interacting with executive leadership",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "5+ years of experience leading a team of direct reports",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with large scale negotiations (min 2B/contract or greater)",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with client presentations (verbal and PowerPoint creation)",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Sales Experience",
-          "types": []
-        }
-      ]
-    },
     "unitedhealth-group-2403218": {
       "catalogSourceHash": "b670ecf53dfd233fcc14f5927c724f32fe5160965342d03ebd9c7fd61b5b5b10",
       "evidence": [
@@ -150848,37 +148629,6 @@
         }
       ]
     },
-    "unitedhealth-group-2403880": {
-      "catalogSourceHash": "bdff9367bf86202a2ea8acccf182a58f14b8b34fc6e31bd804d39d478320c60f",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "High school education or equivalent experience",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "1+ years of scheduling experience in a health care setting using an online scheduling system",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Working knowledge of state and federal regulations governing OASIS visits, supervisory, and reassessment visits",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Proven exceptional organizational, customer service, communication, and decision-making skills",
-          "types": []
-        }
-      ]
-    },
     "unitedhealth-group-2403926": {
       "catalogSourceHash": "6b700c6a4622866e469a059994b78598d88ca2b878aa08586dfcee1d89fe694c",
       "evidence": [
@@ -151206,7 +148956,7 @@
       ]
     },
     "unitedhealth-group-2403977": {
-      "catalogSourceHash": "6d2ac04c149d7cdbb2d19f7b1730f53ac550a5b2c79e5a31c7a602dfae54ec6e",
+      "catalogSourceHash": "8d4229f689fc75f2b869f8cb38e2e60070bc399c6047b1db13e04a2b931793b9",
       "evidence": [
         {
           "kind": "required",
@@ -151608,7 +149358,7 @@
       ]
     },
     "unitedhealth-group-2404166": {
-      "catalogSourceHash": "fe8012ad1ea6aa41e6bb43c18258b9ec6cd8c7e4695cf8879c26c3b34dca6b21",
+      "catalogSourceHash": "63e420c91686151f5834b639f65a7aba5a7f0588dd2326a83b108099d0cf3564",
       "evidence": [
         {
           "kind": "required",
@@ -151755,7 +149505,7 @@
       ]
     },
     "unitedhealth-group-2404167": {
-      "catalogSourceHash": "e67f308eec6d3dfe8384e5949d3070f6d7ec3c47759609d5ca350ea4f1efafa1",
+      "catalogSourceHash": "6cf4c0e9dcaa785f07176ce8ba78cd082e025331cbd361ce840aedb849c90405",
       "evidence": [
         {
           "kind": "required",
@@ -151931,7 +149681,7 @@
       ]
     },
     "unitedhealth-group-2404168": {
-      "catalogSourceHash": "a54cbe43e1def51347cbde540d5455be12ab228f7a31dc483f4e88392c5a05a1",
+      "catalogSourceHash": "587af017bbc2cea186591e729d5223096655fa7b99fb4d3804f5229d15a0549e",
       "evidence": [
         {
           "kind": "required",
@@ -152248,7 +149998,7 @@
       ]
     },
     "unitedhealth-group-2404588": {
-      "catalogSourceHash": "24a9ee77c6730cb0b8e46c351ef78c394a1819c498cc8c18f94dfde840f705a6",
+      "catalogSourceHash": "144f43a77648ecc2311d283a7d6f2f092c488fb37a2b536f065fcb11bd991cc9",
       "evidence": [
         {
           "kind": "required",
@@ -153059,32 +150809,6 @@
         {
           "kind": "required",
           "text": "If less than one year of experience, approval from regional clinical leaders is required as well as appropriate mentoring and/or participating in a residency program",
-          "types": [
-            "experience"
-          ]
-        }
-      ]
-    },
-    "unitedhealth-group-2405022": {
-      "catalogSourceHash": "95fa89d7add5b9c414a4447f1fa5a08206bed09fa4d884a86dace937be53769a",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Current LPN license, specific to the state(s) you are assigned to work",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Current CPR certification",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "1+ years of LPN or LVN experience",
           "types": [
             "experience"
           ]
@@ -154807,7 +152531,7 @@
       ]
     },
     "ups-496e66a9-8113-44bb-a1c9-82f318adedba": {
-      "catalogSourceHash": "fe714c57b3d87c9d21ab28cbc6aa3f86e9f11889d0715d5062b3197646969dc6",
+      "catalogSourceHash": "aff654189642fcbd3fd19f78ff762258992181a152f54b72647d68f164ccd3ea",
       "evidence": [
         {
           "kind": "required",
@@ -163503,7 +161227,7 @@
       ]
     },
     "verizon-r-1104507": {
-      "catalogSourceHash": "356da38563ca3d35f062d1158942fac32d8afe3107589445db4af86185b7249f",
+      "catalogSourceHash": "47b41fd825215029ef0001b795990a17c617d6e7e2c9ce5c2f6f2e6b8dc6f2bf",
       "evidence": [
         {
           "kind": "required",
@@ -163716,7 +161440,7 @@
       ]
     },
     "verizon-r-1104562": {
-      "catalogSourceHash": "a512f8be1e4afa1d53dbe7ea8aca6104a1e23d3ab08aa5c97774140710622702",
+      "catalogSourceHash": "93c44e83fabab40ce9e8b0d6d1e1f72dbd592dbb6688e73b98c15d8827a12d15",
       "evidence": [
         {
           "kind": "required",
@@ -163806,7 +161530,7 @@
       ]
     },
     "verizon-r-1104567": {
-      "catalogSourceHash": "73d85d4dffa48f9a7063a938d0cc2e72f7a05245c9daf6413817dcb825c0d82e",
+      "catalogSourceHash": "4d4e8f0d8c3c86eaf6076421130a0a07c51251338beb2f9bf3244dd2ff5c7d5a",
       "evidence": [
         {
           "kind": "required",
@@ -163888,7 +161612,7 @@
       ]
     },
     "verizon-r-1104569": {
-      "catalogSourceHash": "2fbc712562b0d559b83efbbab0ae3cd2a72c36a6391f54369bcf55309a6bfd4e",
+      "catalogSourceHash": "2a9ef5d2385a3ab98315b8a5b2356cf4b63c9d7edfccfd9473381b63ebdb72bc",
       "evidence": [
         {
           "kind": "required",
@@ -163980,7 +161704,7 @@
       ]
     },
     "verizon-r-1104579": {
-      "catalogSourceHash": "0739c44fd6c7d034652e663b2d9aef53e0b4ada9a8aa0fe4d37191caeab71165",
+      "catalogSourceHash": "96426ed60b1d2387c9db367a95e72103c3a753967b78b2a958be17cc98b935ca",
       "evidence": [
         {
           "kind": "required",
@@ -164594,26 +162318,6 @@
         }
       ]
     },
-    "walmart-r-2722177": {
-      "catalogSourceHash": "7b51a1538f268191daf8c823a36b5ff7dd3199f72df5dd185014da047613d0b9",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "6 months experience as a Walmart associate OR 1 year's work experience or coursework in criminal justice, loss prevention/asset protection, safety, compliance, or security-related field (for example, Military, Public Safety, Compliance, Criminal Justice)",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Microsoft Office Suite; SharePoint and OneDrive, Work experience or coursework in criminal justice, loss prevention/asset protection, safety, compliance, or security-related field (for example, Military, Public Safety, Compliance, Criminal Justice).",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        }
-      ]
-    },
     "walmart-r-2722241": {
       "catalogSourceHash": "624d3c8d8a6196d06ee9be1e9b8d356d727dca916a9a4527e7ae921abb8bd126",
       "evidence": [
@@ -164774,36 +162478,6 @@
           "kind": "preferred",
           "text": "Retail experience including operating front end equipment (for example, cash register), Working with mobile retail applications",
           "types": []
-        }
-      ]
-    },
-    "walmart-r-2722418": {
-      "catalogSourceHash": "6c64f6cf3d6d9ef6801ea9782c389e36898a2211a7c3bda37d309b957084c80a",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "2 years’ of college; OR 1 year’s retail experience and 1 year’s supervisory experience; OR 2 years’ general work experience and 1 year’s",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "supervisory experience.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "current state issued Certificate of Eligibility.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor of Science in Business Management and Leadership through Live Better U and Bellevue University, General work experience supervising 5 or more direct reports to include the responsibility of performance management, mentoring, hiring, and firing",
-          "types": [
-            "education",
-            "experience"
-          ]
         }
       ]
     },
@@ -165377,31 +163051,6 @@
           "types": [
             "specialized_experience"
           ]
-        }
-      ]
-    },
-    "walmart-r-2724115": {
-      "catalogSourceHash": "c51b2dbb6a0615a841d968b37a208258e324e361ec0c5b7011a696f9fec540f6",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "90 days of prior experience with Forklift Certification. Ability to safely utilize pallet jacks.",
-          "types": [
-            "certification",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be 18 years of age or older.",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Customer Service Experience, Retail Experience, Supervising a team",
-          "types": []
         }
       ]
     },
