@@ -1,5 +1,8 @@
 name: Refresh official jobs
 on:
+  push:
+    branches:
+      - codex/fortunehire-company-release
   workflow_dispatch:
 permissions:
   contents: write
