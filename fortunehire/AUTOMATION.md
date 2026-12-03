@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 61 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 64 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -145,3 +145,7 @@ Supabase uses the public careers inventory for discovery and its employer-linked
 ## Chime and Reddit
 
 The employer-linked Greenhouse boards provide discovery and first-published dates. Each candidate must match the employer, title, posting ID and application form on its individual page. Chime’s older Greenhouse links normalize to the exact posting on the current board. Both feeds key records by public posting ID because multiple locations can share one employer requisition. Reddit’s explicit U.S. remote label supports nationwide matching subject to any residency limits stated on the posting.
+
+## Chainguard, Temporal, and Cribl
+
+The existing capped refresh checks Chainguard and Cribl against public Greenhouse first-published dates. Chainguard uses the individual Greenhouse application page. Cribl uses its exact employer-hosted application route with the matching Greenhouse posting ID. Temporal uses the public Ashby board for discovery and matches each role and application using Ashby’s posted date and role workplace field. Its inventory does not expose dates, so first-seen ordering prioritizes checks while role dates control publication. Regional labels establish U.S. scope only where supported. State eligibility stays unknown without precise employer evidence.

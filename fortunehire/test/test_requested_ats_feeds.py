@@ -59,6 +59,45 @@ def greenhouse_detail(**fields):
 
 
 class RequestedAtsFeedTests(TestCase):
+    def test_cribl_verifies_own_exact_posting_with_matching_greenhouse_identity(self):
+        url = "https://cribl.io/job-detail/?gh_jid=12345"
+        row = greenhouse_detail(company_name="Cribl", absolute_url=url,
+                                location={"name": "Remote - Chicago, Illinois"})
+        flight = '<script>self.__next_f.push(' + json.dumps([1, json.dumps({"data": row}, separators=(",", ":"))]) + ')</script>'
+        meta = '<link rel="canonical" href="https://cribl.io/job-detail/12345/"><title>Synthetic role</title>'
+        source = ats.greenhouse_source(meta + flight, row, "cribl", "12345", url)
+        self.assertEqual((source["jobLocationType"], source["_verifiedUsRemoteLocation"]), ("TELECOMMUTE", True))
+        self.assertNotIn("applicantLocationRequirements", source)
+        with self.assertRaisesRegex(ValueError, "Conflicting Greenhouse"):
+            ats.greenhouse_source(meta + flight.replace("7654", "7655"), row, "cribl", "12345", url)
+        self.assertEqual(ats.role(url), ("cribl", "12345"))
+        self.assertIsNone(ats.role(url + "&other=1"))
+
+    def test_chainguard_only_uses_explicit_us_remote_locations(self):
+        for label, expected in (("California - Remote", ["California"]), ("United States - Remote", [])):
+            with self.subTest(label=label):
+                source = {}
+                ats.greenhouse_remote_location(source, "chainguard", ["Canada - Remote", label])
+                self.assertTrue(source["_verifiedUsRemoteLocation"])
+                self.assertEqual([x["name"] for x in source.get("applicantLocationRequirements", [])], expected)
+        outside = {}
+        ats.greenhouse_remote_location(outside, "chainguard", ["United Kingdom - Remote"])
+        self.assertFalse(outside)
+
+    def test_temporal_exact_role_workplace_supersedes_generic_schema(self):
+        url = f"https://jobs.ashbyhq.com/temporal/{ASHBY_ID}"
+        for workplace, arrangement, remote_scope in (("Hybrid", "hybrid", "unknown"), ("Remote", "remote", "unknown")):
+            with self.subTest(workplace=workplace):
+                detail = ashby_page("temporal", locationName="San Francisco, California",
+                                    workplaceType=workplace,
+                                    schema_fields={"jobLocationType": "TELECOMMUTE",
+                                                   "applicantLocationRequirements": {"@type": "Country", "name": "United States"}})
+                client = Mock(host=ats.ASHBY, ats_company="temporal")
+                client.get.return_value = (200, detail)
+                _, body = public_fetch(client, url, Mock())
+                job = collector.normalize_posting(body, url, "temporal", NOW)
+                self.assertEqual((job["arrangement"], job["remoteScope"]), (arrangement, remote_scope))
+
     def test_chime_posting_keeps_exact_location_id_when_requisition_is_shared(self):
         url = f"https://{ats.GREENHOUSE}/chime/jobs/12345"
         alias = "https://boards.greenhouse.io/chime/jobs/12345?gh_jid=12345"
