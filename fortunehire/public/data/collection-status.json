@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-03T18:00:05.521517+00:00",
+  "attemptedAt": "2026-12-03T22:21:41.161341+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
@@ -1288,6 +1288,56 @@
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "chainguard": {
+      "discovered": 105,
+      "checked": 20,
+      "added": 12,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 5,
+      "outsidePostingWindow": 2,
+      "warnings": [
+        {
+          "url": "https://job-boards.greenhouse.io/chainguard/jobs/4733191006",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        }
+      ],
+      "errors": [],
+      "activeTracked": 12,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T22:18:28.747356+00:00"
+    },
+    "temporal": {
+      "discovered": 74,
+      "checked": 7,
+      "added": 0,
+      "changed": 4,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 7,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T22:20:49.809638+00:00"
+    },
+    "cribl": {
+      "discovered": 76,
+      "checked": 11,
+      "added": 0,
+      "changed": 11,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 11,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T22:21:41.161341+00:00"
     }
   }
 }

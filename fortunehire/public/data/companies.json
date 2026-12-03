@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "85 reviewed employers, including 72 from the 2026 Fortune 500 and thirteen additional companies.",
+  "coverage": "88 reviewed employers, including 72 from the 2026 Fortune 500 and sixteen additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1411,6 +1411,75 @@
         {
           "label": "Employer careers site",
           "url": "https://redditinc.com/careers"
+        }
+      ]
+    },
+    {
+      "id": "chainguard",
+      "name": "Chainguard",
+      "industry": "Software Supply Chain Security",
+      "headquarters": {
+        "city": "Kirkland",
+        "state": "Washington"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/chainguard",
+      "profileSource": "https://www.chainguard.dev/about-us",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Chainguard is a remote-first software supply chain security company. A WIPO decision identifies Kirkland as its headquarters.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://www.chainguard.dev/careers"
+        },
+        {
+          "label": "Headquarters or business address",
+          "url": "https://www.wipo.int/amc/en/domains/decisions/pdf/2026/d2026-1143.pdf"
+        }
+      ]
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "industry": "Application Infrastructure Software",
+      "headquarters": {
+        "city": "Bellevue",
+        "state": "Washington"
+      },
+      "careerUrl": "https://jobs.ashbyhq.com/temporal",
+      "profileSource": "https://temporal.io/brand",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Temporal builds durable execution infrastructure. Its privacy policy lists its Bellevue business address. The careers page and Ashby board list matching Temporal roles.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://temporal.io/careers"
+        },
+        {
+          "label": "Headquarters or business address",
+          "url": "https://temporal.io/global-privacy-policy"
+        }
+      ]
+    },
+    {
+      "id": "cribl",
+      "name": "Cribl",
+      "industry": "Telemetry and Data Infrastructure",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://cribl.io/careers/#open-roles",
+      "profileSource": "https://cribl.io/press-kit/",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Cribl builds telemetry infrastructure and identifies the Bay Area as its headquarters, with an office in San Francisco.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://cribl.io/careers/#open-roles"
+        },
+        {
+          "label": "Headquarters or business address",
+          "url": "https://cribl.io/blog/cribl-recognized-as-one-of-the-top-5-bay-area-best-places-to-work/"
         }
       ]
     }

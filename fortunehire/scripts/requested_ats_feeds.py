@@ -12,8 +12,12 @@ from employer_adapters import Document, text
 
 ASHBY = "jobs.ashbyhq.com"
 GREENHOUSE = "job-boards.greenhouse.io"
+CRIBL = "cribl.io"
 GREENHOUSE_API = "boards-api.greenhouse.io"
 BOARDS = {
+    "chainguard": (GREENHOUSE, "chainguard", "Chainguard", "www.chainguard.dev"),
+    "cribl": (CRIBL, "cribl", "Cribl", CRIBL),
+    "temporal": (ASHBY, "temporal", "Temporal Technologies", "temporal.io"),
     "cresta": (GREENHOUSE, "cresta", "Cresta", "cresta.com"),
     "chime": (GREENHOUSE, "chime", "Chime Financial, Inc", "chime.com"),
     "reddit": (GREENHOUSE, "reddit", "Reddit", "redditinc.com"),
@@ -38,7 +42,12 @@ US_HINTS = {*map(str.casefold, US_OFFICES), "us remote", "united states"}
 
 def role(url):
     target = urlsplit(url)
-    if target.scheme != "https" or target.query or target.fragment:
+    if target.scheme != "https" or target.fragment:
+        return None
+    if target.netloc == CRIBL and target.path == "/job-detail/":
+        match = re.fullmatch(r"gh_jid=([0-9]+)", target.query)
+        return ("cribl", match[1]) if match else None
+    if target.query:
         return None
     for company, (host, board, _, _) in BOARDS.items():
         if target.netloc != host:
@@ -64,7 +73,7 @@ def original_date(value):
 
 
 def greenhouse_role_url(url, company, req):
-    """Normalize only Chime's reviewed alias for its exact Greenhouse posting."""
+    """Normalize reviewed aliases for exact Greenhouse-backed postings."""
     if company == "chime" and url in (
         f"https://boards.greenhouse.io/chime/jobs/{req}?gh_jid={req}",
         f"https://{GREENHOUSE}/chime/jobs/{req}?gh_jid={req}",
@@ -177,7 +186,7 @@ def discover(client, client_factory):
     if client.host != host:
         raise ValueError("Unexpected employer ATS host")
     found, dates = {}, {}
-    if host == GREENHOUSE:
+    if host in (GREENHOUSE, CRIBL):
         client.greenhouse_api = client_factory(GREENHOUSE_API)
         status, data = greenhouse_json(client.greenhouse_api, board)
         rows = data.get("jobs") if status == 200 else None
@@ -200,11 +209,15 @@ def discover(client, client_factory):
         rows = (ashby_data(body, company).get("jobBoard") or {}).get("jobPostings")
         if not isinstance(rows, list):
             raise ValueError("Missing public Ashby job inventory")
+        hints = US_HINTS
+        if company == "temporal":
+            hints = US_HINTS | {"united states (remote)", "san francisco, california", "seattle, washington",
+                                "atlanta, georgia", "chicago, illinois"}
         for row in rows:
             req = row.get("id", "")
             locations = [row, *(row.get("secondaryLocations") or [])]
             if re.fullmatch(UUID, req) and any(
-                str(location.get("locationName", "")).casefold() in US_HINTS for location in locations
+                str(location.get("locationName", "")).casefold() in hints for location in locations
             ):
                 found[req] = f"https://{host}/{board}/{req}"
     if not found:
@@ -213,6 +226,51 @@ def discover(client, client_factory):
     client.discovery_limited = True
     client.discovery_warnings = []
     return found
+
+
+CHAINGUARD_REMOTE_STATES = {"California", "Georgia", "Illinois", "Massachusetts", "New York",
+                            "Tennessee", "Texas", "Washington DC"}
+CRIBL_REMOTE_METROS = {
+    "Austin, Texas", "Chicago, Illinois", "New York City, New York", "San Francisco, California",
+    "Boston, Massachusetts", "Atlanta, Georgia", "Miami, Florida", "Houston, Texas", "Cincinnati, Ohio",
+    "St. Louis, Missouri", "Tallahassee, Florida", "Nashville, Tennessee", "Orlando, Florida", "Washington, D.C.",
+}
+
+
+def greenhouse_remote_location(source, company, labels):
+    labels = [label.strip() for label in labels]
+    if company == "chainguard":
+        states = [label.removesuffix(" - Remote") for label in labels if label.endswith(" - Remote")]
+        states = ["DC" if state == "Washington DC" else state for state in states if state in CHAINGUARD_REMOTE_STATES]
+        us_remote = "United States - Remote" in labels
+    else:
+        states = []
+        metros = [label.removeprefix("Remote - ") for label in labels if label.startswith("Remote - ")]
+        us_remote = "Remote - United States" in labels or bool(set(metros) & CRIBL_REMOTE_METROS)
+    if states or us_remote:
+        # A U.S. label establishes country, while many roles require regional
+        # residence. Leave state scope unknown unless the role specifies it.
+        source.update(jobLocationType="TELECOMMUTE", _verifiedUsRemoteLocation=True,
+                      _remoteLocationNote="Employer location: " + "; ".join(labels))
+        if states:
+            source["applicantLocationRequirements"] = [{"@type": "State", "name": state} for state in states]
+
+
+def cribl_matches_role(body, row):
+    doc = Document(body)
+    canonical = doc.find("link", rel="canonical")
+    title = doc.find("title")
+    if (not canonical or canonical["attrs"].get("href") != f'https://{CRIBL}/job-detail/{row["id"]}/' or not title
+            or " ".join(text(title).split()) != " ".join(row["title"].split())):
+        return False
+    for script in re.findall(r'<script>self\.__next_f\.push\((\[.*?\])\)</script>', body, re.S):
+        payload = json.loads(script)[1]
+        for match in re.finditer(r'"data":(?=\{)', payload):
+            detail, _ = json.JSONDecoder().raw_decode(payload[match.end():])
+            keys = ("id", "internal_job_id", "absolute_url", "company_name", "title", "first_published")
+            if all(detail.get(key) == row.get(key) for key in keys):
+                return True
+    return False
 
 
 def greenhouse_source(body, row, company, req, url):
@@ -227,8 +285,9 @@ def greenhouse_source(body, row, company, req, url):
         valid_actions.add(f"{form_action}?gh_jid={req}")
     if (row.get("id") != int(req) or row.get("company_name") != name
             or role(greenhouse_role_url(row.get("absolute_url", ""), company, req)) != (company, req)
-            or not title_text or title_text != " ".join(str(row.get("title", "")).split())
-            or not form or form["attrs"].get("action") not in valid_actions):
+            or (not cribl_matches_role(body, row) if company == "cribl" else
+                not title_text or title_text != " ".join(str(row.get("title", "")).split())
+                or not form or form["attrs"].get("action") not in valid_actions)):
         raise ValueError("Conflicting Greenhouse job identity or missing application")
     posted = original_date(row.get("first_published"))
     if not posted:
@@ -242,10 +301,15 @@ def greenhouse_source(body, row, company, req, url):
                                           "addressLocality": city.strip()}})
     source = {
         "@type": "JobPosting", "identifier": {"value": row.get("requisition_id") or req},
-        "title": title_text, "url": url, "jobLocation": locations, "datePosted": posted,
+        "title": row["title"].strip() if company == "cribl" else title_text, "url": url, "jobLocation": locations, "datePosted": posted,
         "description": html.unescape(row.get("content") or ""),
         "_adapter": "greenhouse-public-first-published",
     }
+    if company in ("chainguard", "cribl"):
+        greenhouse_remote_location(source, company, labels)
+        departments = row.get("departments") or []
+        if len(departments) == 1 and departments[0].get("name"):
+            source["occupationalCategory"] = departments[0]["name"]
     if company == "cresta":
         cresta_locations = {
             f"{city}, United, States (Hybrid)": (city, state)
@@ -277,6 +341,9 @@ def greenhouse_source(body, row, company, req, url):
                          if item.get("name") == "Careers Page - Team"), None)
             if isinstance(team, str):
                 source["occupationalCategory"] = team
+    if company == "cribl" and row.get("requisition_id") == "PIPELINE":
+        source["identifier"] = {"value": req}
+        source["_identifierType"] = "posting-id"
     if company in {"chime", "reddit"} or not row.get("requisition_id"):
         source["_identifierType"] = "posting-id"
     deadline = original_date(row.get("application_deadline"))
@@ -369,7 +436,13 @@ def ashby_source(body, company, req, url, ramp_posting=None):
             ramp_locations(row, ramp_posting, url, req)
     if company == "supabase":
         supabase_location(row, posting)
-    if not row.get("jobLocationType"):
+    if company == "temporal":
+        label = str(posting.get("locationName") or "").strip()
+        if posting.get("workplaceType") == "Remote" and label and label != "United States (Remote)":
+            row["_remoteLocationNote"] = "Employer location: " + label
+    if company == "temporal" or not row.get("jobLocationType"):
+        # Temporal emits TELECOMMUTE on some office-based postings. The
+        # exact posting's workplace field distinguishes remote from hybrid.
         kind = {"OnSite":"ON_SITE", "Hybrid":"HYBRID", "Remote":"TELECOMMUTE"}.get(posting.get("workplaceType"))
         if kind:
             row["jobLocationType"] = kind
@@ -381,7 +454,7 @@ def fetch(client, url, body):
     if not company or company != client.ats_company:
         raise ValueError("Unexpected individual employer ATS route")
     _, board, _, _ = BOARDS[company]
-    if client.host == GREENHOUSE:
+    if client.host in (GREENHOUSE, CRIBL):
         status, row = greenhouse_json(client.greenhouse_api, board, f"/{req}")
         if status != 200:
             raise ValueError("Greenhouse role detail unavailable")
@@ -393,7 +466,7 @@ def fetch(client, url, body):
         if source is None:
             return 404, ""  # A matching posting explicitly marked unlisted.
         status, application = client.get(url.rstrip("/") + "/application")
-        if company == "supabase" and status in (404, 410):
+        if company in ("supabase", "temporal") and status in (404, 410):
             return status, ""
         if status != 200:
             raise ValueError("Public Ashby application unavailable")

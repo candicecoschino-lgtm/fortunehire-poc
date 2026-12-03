@@ -556,7 +556,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
     remote_restriction = ''
-    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit'):
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl'):
         from location_worksite import explicit_remote_states
         allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
         if allowed:
@@ -1027,7 +1027,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
         except Exception as error:
             return failure(company, error)
     def collect_with_host_pacing(company):
-        host = ats.GREENHOUSE if company=='stripe' else SOURCES[company][0]
+        host = ats.GREENHOUSE if company in ('stripe','cribl') else SOURCES[company][0]
         if host not in ats_locks:
             return collect(company)
         with ats_locks[host]:
@@ -1036,7 +1036,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             result = collect(company)
             error = next((row['error'] for row in result[3]['errors']
                           if re.search(r'\bHTTP (?:401|403|429)\b', row['error'])), None)
-            if error and (company!='stripe' or ats.GREENHOUSE_API in error):
+            if error and (company not in ('stripe','cribl') or ats.GREENHOUSE_API in error):
                 denied[host] = error
             return result
 
