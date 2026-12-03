@@ -1,237 +1,239 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-03T17:44:58.117912+00:00",
+  "attemptedAt": "2026-12-03T18:00:05.521517+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
     "citigroup": {
-      "discovered": 3072,
+      "discovered": 3081,
       "checked": 24,
-      "added": 0,
+      "added": 2,
       "changed": 0,
       "closed": 0,
-      "skipped": 6,
-      "outsidePostingWindow": 6,
+      "skipped": 5,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "activeTracked": 4,
+      "activeTracked": 6,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "boeing": {
-      "discovered": 1054,
-      "checked": 62,
-      "added": 19,
-      "changed": 1,
-      "closed": 2,
-      "skipped": 0,
-      "outsidePostingWindow": 8,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 60,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": false,
+    "att": {
+      "errors": [
+        {
+          "error": "Unexpected sitemap format; manual adapter review required"
+        }
+      ],
       "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
     },
     "chevron": {
-      "discovered": 111,
+      "discovered": 117,
       "checked": 32,
-      "added": 3,
+      "added": 0,
       "changed": 0,
       "closed": 0,
-      "skipped": 14,
-      "outsidePostingWindow": 3,
-      "warnings": [
-        {
-          "url": "https://careers.chevron.com/job/houston/senior-events-activation-advisor/38138/103489288368",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
+      "skipped": 15,
+      "outsidePostingWindow": 2,
+      "warnings": [],
       "errors": [],
       "activeTracked": 15,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "unitedhealth-group": {
-      "discovered": 6516,
-      "checked": 100,
-      "added": 9,
-      "changed": 9,
-      "closed": 1,
-      "skipped": 4,
-      "outsidePostingWindow": 5,
-      "warnings": [
-        {
-          "url": "https://careers.unitedhealthgroup.com/job/hyderabad/digital-product-mgr/34088/104113459888",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
-      "errors": [],
-      "unavailable": 4,
-      "activeTracked": 94,
-      "pendingClosureChecks": 3,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "att": {
-      "discovered": 2017,
-      "checked": 100,
-      "added": 2,
+    "boeing": {
+      "discovered": 1054,
+      "checked": 80,
+      "added": 19,
       "changed": 0,
-      "closed": 2,
-      "skipped": 0,
+      "closed": 0,
+      "skipped": 1,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 4,
-      "activeTracked": 98,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "cigna": {
-      "discovered": 492,
-      "checked": 60,
-      "added": 4,
-      "changed": 1,
-      "closed": 2,
-      "skipped": 15,
-      "outsidePostingWindow": 1,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 3,
-      "activeTracked": 42,
+      "activeTracked": 79,
       "pendingClosureChecks": 0,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "unitedhealth-group": {
+      "discovered": 6494,
+      "checked": 100,
+      "added": 6,
+      "changed": 8,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [
+        {
+          "url": "https://careers.unitedhealthgroup.com/job/brooklyn/np-or-pa-senior-community-care-kings-county/34088/103782188400",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "unavailable": 3,
+      "activeTracked": 100,
+      "pendingClosureChecks": 3,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
     },
     "comcast": {
-      "discovered": 637,
+      "discovered": 647,
       "checked": 100,
-      "added": 11,
-      "changed": 1,
-      "closed": 1,
-      "skipped": 3,
-      "outsidePostingWindow": 6,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 3,
-      "activeTracked": 96,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "elevance-health": {
-      "discovered": 259,
-      "checked": 100,
-      "added": 18,
-      "changed": 3,
+      "added": 3,
+      "changed": 0,
       "closed": 0,
       "skipped": 1,
-      "outsidePostingWindow": 7,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 6,
+      "unavailable": 4,
       "activeTracked": 99,
-      "pendingClosureChecks": 6,
+      "pendingClosureChecks": 4,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "fedex": {
-      "discovered": 3201,
-      "checked": 78,
-      "added": 20,
-      "changed": 23,
-      "closed": 3,
+    "cigna": {
+      "discovered": 492,
+      "checked": 62,
+      "added": 4,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 16,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 46,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "elevance-health": {
+      "discovered": 275,
+      "checked": 100,
+      "added": 1,
+      "changed": 2,
+      "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 5,
-      "activeTracked": 75,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "unavailable": 6,
+      "activeTracked": 100,
+      "pendingClosureChecks": 6,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "ford": {
-      "discovered": 859,
-      "checked": 99,
-      "added": 15,
-      "changed": 2,
+    "fedex": {
+      "discovered": 3206,
+      "checked": 95,
+      "added": 18,
+      "changed": 51,
       "closed": 0,
-      "skipped": 4,
-      "outsidePostingWindow": 2,
+      "skipped": 2,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
+      "unavailable": 4,
+      "activeTracked": 93,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "ford": {
+      "discovered": 863,
+      "checked": 100,
+      "added": 2,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 3,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [
+        {
+          "url": "https://www.careers.ford.com/en/job/dearborn/adas-surround-view-camera-feature-engineer/48560/103573040112",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.careers.ford.com/en/job/long-beach/staff-electrical-systems-engineer/48560/103705329360",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
       "unavailable": 3,
-      "activeTracked": 95,
+      "activeTracked": 97,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
     },
-    "mckesson": {
-      "discovered": 666,
-      "checked": 87,
-      "added": 17,
-      "changed": 1,
-      "closed": 2,
-      "skipped": 3,
-      "outsidePostingWindow": 20,
-      "warnings": [],
-      "errors": [
-        {
-          "url": "https://careers.mckesson.com/en/job/erlanger/material-handler-specialist-monday-thursday-6pm-430am/733/103492413072",
-          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
-      "unavailable": 5,
-      "activeTracked": 82,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-02T20:18:21.092576+00:00"
-    },
     "lowes": {
-      "discovered": 2804,
-      "checked": 98,
-      "added": 7,
-      "changed": 1,
+      "discovered": 2621,
+      "checked": 100,
+      "added": 0,
+      "changed": 0,
       "closed": 0,
-      "skipped": 1,
-      "outsidePostingWindow": 7,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
       "warnings": [
         {
-          "url": "https://talent.lowes.com/in/en/job/JR-02722638/Senior-Auditor-IT-Audit",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724240/Full-Time-Receiver-Stocker-Overnight",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/in/en/job/JR-02685070/IND-Analyst-Marketplace-Seller-Support",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724231/Part-Time-Fulfillment-Associate-Flexible",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/us/en/job/JR-02724050/Part-Time-Fulfillment-Associate-Flexible",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724212/Part-Time-Fulfillment-Associate-Flexible",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/us/en/job/JR-02724014/Part-Time-Fulfillment-Associate-Flexible",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724206/Part-Time-Fulfillment-Associate-Flexible",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/us/en/job/JR-02711151/Full-Time-Sales-Specialist-Flooring-Day",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724183/Full-Time-Sales-Associate-Tools-Day",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/us/en/job/JR-02724007/Part-Time-Loader-Cart-Associate-Flexible",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724176/Part-Time-Receiver-Stocker-Flexible",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/us/en/job/JR-02724000/Part-Time-Fulfillment-Associate-Flexible",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724164/Full-Time-Sales-Associate-Outside-Lawn-Garden-Closing",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://talent.lowes.com/us/en/job/JR-02723970/Full-Time-Sales-Specialist-Millwork-Day",
+          "url": "https://talent.lowes.com/us/en/job/JR-02724163/Part-Time-Customer-Service-Associate-Tool-Rental-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02724161/Part-Time-Loader-Cart-Associate-Opening",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02724160/Full-Time-Merchandising-Service-Associate-Day",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02724111/Supply-Chain-HR-Advisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02722513/Full-Time-Sales-Specialist-Millwork-Day",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02711936/Merchandising-Service-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02711709/MST-ASM",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02719634/Cashier-Part-Time",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
@@ -246,33 +248,53 @@
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-12-02T20:18:21.092576+00:00"
     },
-    "nike": {
-      "discovered": 992,
-      "checked": 98,
-      "added": 3,
+    "mckesson": {
+      "discovered": 673,
+      "checked": 100,
+      "added": 7,
       "changed": 0,
-      "closed": 0,
-      "skipped": 17,
-      "outsidePostingWindow": 9,
+      "closed": 1,
+      "skipped": 11,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 1,
-      "activeTracked": 81,
-      "pendingClosureChecks": 1,
+      "unavailable": 6,
+      "activeTracked": 88,
+      "pendingClosureChecks": 5,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "nike": {
+      "discovered": 993,
+      "checked": 100,
+      "added": 12,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 7,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 4,
+      "activeTracked": 93,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "united-airlines": {
-      "discovered": 96,
-      "checked": 39,
-      "added": 14,
-      "changed": 10,
+      "discovered": 97,
+      "checked": 38,
+      "added": 0,
+      "changed": 2,
       "closed": 0,
-      "skipped": 2,
-      "outsidePostingWindow": 1,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
       "warnings": [
         {
-          "url": "https://careers.united.com/us/en/job/WHQ00027101/Developer-Information-Technology",
+          "url": "https://careers.united.com/us/en/job/WHQ00027087/Principal-Architect-Customer-Identity-Access-Management-Remote",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.united.com/us/en/job/GGN00002714/Analyst-Tech-Ops-Business-Intelligence",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
@@ -280,213 +302,197 @@
       "activeTracked": 36,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "target": {
       "discovered": 14238,
       "checked": 100,
-      "added": 2,
-      "changed": 1,
-      "closed": 2,
+      "added": 7,
+      "changed": 0,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 4,
+      "outsidePostingWindow": 0,
       "warnings": [
         {
-          "url": "https://corporate.target.com/jobs/w82/73/sr-manager,-data-analytics-%E2%80%93-experimentation-product-analytics-remote-eligible",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://corporate.target.com/jobs/w93/47/sr-engineering-manager-%E2%80%93-operational-technology-security-remote-eligible",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://corporate.target.com/jobs/w02/77/store-executive-intern-store-leadership-intern-%E2%80%93-west-portland,-or-starting-summer-2027",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://corporate.target.com/jobs/w02/97/store-executive-intern-store-leadership-intern-%E2%80%93-san-diego-north-county,-ca-starting-summer-2027",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://corporate.target.com/jobs/w94/92/store-executive-intern-store-leadership-intern-%E2%80%93-greater-pasadena,-ca-starting-summer-2027",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://corporate.target.com/jobs/w02/80/store-executive-intern-store-leadership-intern-%E2%80%93-fresno,-ca-starting-summer-2027",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://corporate.target.com/jobs/w25/55/store-executive-intern-store-leadership-intern-%E2%80%93-south-bay-area,-ca-starting-summer-2027",
+          "url": "https://corporate.target.com/jobs/w15/15/business-integration-manager,-responsible-sourcing-and-sustainable-capabilities-%E2%80%93-frequency",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
         }
       ],
       "errors": [],
-      "unavailable": 1,
-      "activeTracked": 90,
+      "unavailable": 3,
+      "activeTracked": 97,
       "pendingClosureChecks": 1,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "general-motors": {
-      "discovered": 541,
-      "checked": 93,
-      "added": 18,
-      "changed": 2,
-      "closed": 2,
-      "skipped": 2,
+      "discovered": 546,
+      "checked": 100,
+      "added": 7,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 4,
+      "activeTracked": 96,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "centene": {
+      "discovered": 433,
+      "checked": 100,
+      "added": 6,
+      "changed": 3,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 8,
+      "activeTracked": 100,
+      "pendingClosureChecks": 8,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "caterpillar": {
+      "discovered": 830,
+      "checked": 57,
+      "added": 9,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 11,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 3,
-      "activeTracked": 89,
-      "pendingClosureChecks": 1,
+      "activeTracked": 46,
+      "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "centene": {
-      "discovered": 429,
-      "checked": 95,
-      "added": 18,
-      "changed": 4,
-      "closed": 3,
-      "skipped": 0,
-      "outsidePostingWindow": 5,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 4,
-      "activeTracked": 92,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "walmart": {
-      "discovered": 15553,
+      "discovered": 15489,
       "checked": 100,
       "added": 6,
       "changed": 0,
-      "closed": 5,
-      "skipped": 0,
-      "outsidePostingWindow": 3,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 9,
-      "activeTracked": 94,
-      "pendingClosureChecks": 3,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "caterpillar": {
-      "discovered": 827,
-      "checked": 57,
-      "added": 0,
-      "changed": 0,
       "closed": 0,
-      "skipped": 20,
-      "outsidePostingWindow": 5,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 3,
-      "activeTracked": 37,
+      "activeTracked": 100,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "disney": {
-      "discovered": 649,
+      "discovered": 648,
       "checked": 100,
       "added": 12,
-      "changed": 0,
-      "closed": 8,
-      "skipped": 7,
-      "outsidePostingWindow": 8,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 3,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 9,
-      "activeTracked": 85,
+      "unavailable": 1,
+      "activeTracked": 97,
       "pendingClosureChecks": 1,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "cencora": {
-      "discovered": 1021,
-      "checked": 51,
-      "added": 2,
-      "changed": 2,
-      "closed": 1,
-      "skipped": 4,
-      "outsidePostingWindow": 9,
-      "warnings": [
-        {
-          "url": "https://careers.cencora.com/ca/fr/job/R2615872/Director-Security-Engineering",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620865/TMF-Study-Owner",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/ca/fr/job/R2620833/Farmasistudent",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620412/Mgr-Privacy-Operations-IN",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620972/Warehouse-Associate",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620638/Lead-Warehouse-Operations",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2619857/Senior-Warehouse-Associate-Part-Time",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2612781/Senior-Coordinator-Warehouse-Operations",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620936/Associate-Operator-Part-Time-Warehouse-Operations",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620754/Bilingual-Nurse-Case-Manager",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.cencora.com/us/en/job/R2620176/Senior-Manager-Talent-Management",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 32,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "cisco": {
-      "discovered": 1404,
+      "discovered": 1403,
       "checked": 100,
-      "added": 4,
-      "changed": 3,
+      "added": 2,
+      "changed": 0,
       "closed": 0,
-      "skipped": 8,
-      "outsidePostingWindow": 7,
+      "skipped": 3,
+      "outsidePostingWindow": 2,
       "warnings": [],
       "errors": [
         {
           "error": "Bulk closure guard: previous records retained"
         }
       ],
-      "unavailable": 36,
-      "activeTracked": 92,
-      "pendingClosureChecks": 36,
+      "unavailable": 39,
+      "activeTracked": 94,
+      "pendingClosureChecks": 38,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-11-25T04:54:36.646401+00:00"
+    },
+    "cencora": {
+      "discovered": 1037,
+      "checked": 52,
+      "added": 2,
+      "changed": 4,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620248/Pharmacist-Part-Time-Onsite",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2619454/Responsable-Contr%C3%B4le-Interne-Alloga-France-Alloga-NL-H-F",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2616237/Solution-Development-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620712/Field-Infusion-Nurse-RN",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620331/Warehouse-Associate-Picking-Packing",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/ca/fr/job/R2620033/Warehouse-Operative-Evenings",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2619538/Apotekmedarbeider",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/ca/fr/job/R2620617/Controls-Technician-II",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620864/Administrator-I-System-Applications-Administration-Aravo-Platform",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620725/Farmas%C3%B8yt-tilkalling",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620337/AP8-HGV-DRIVER",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2619984/Lead-Solution-Architect-MAWM",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2611760/Transport-admin-clerk-Coatbridge",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
+      "unavailable": 2,
+      "activeTracked": 34,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "coca-cola": {
       "errors": [
@@ -497,270 +503,200 @@
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
     "abbott": {
-      "discovered": 2183,
+      "discovered": 2172,
       "checked": 65,
-      "added": 1,
-      "changed": 36,
-      "closed": 1,
-      "skipped": 2,
+      "added": 0,
+      "changed": 37,
+      "closed": 0,
+      "skipped": 4,
       "outsidePostingWindow": 1,
       "warnings": [
         {
-          "url": "https://www.jobs.abbott/global/fr/job/31168912/Product-Manager",
+          "url": "https://www.jobs.abbott/global/ru/job/31169020/Production-Supervisor-Packaging-3rd-shift-Sturgis-MI-Plant",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31169017/Key-Account-Specialist-Johor",
+          "url": "https://www.jobs.abbott/global/fr/job/31168808/Sr-Product-Designer-Internal-Systems",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31169016/Key-Account-Specialist",
+          "url": "https://www.jobs.abbott/global/fr/job/31168700/INTERN",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31169015/Key-Account-Specialist",
+          "url": "https://www.jobs.abbott/global/fr/job/31169073/Territory-Manager-Structural-Heart-Lombardia",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31169011/Associate-Brand-Manager",
+          "url": "https://www.jobs.abbott/global/fr/job/31169072/Therapy-Specialist-Structural-Heart-Lazio",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31168927/Commercial-QA-Head-Commercial-QA-Senior-Manager-Core-Diagnostics",
+          "url": "https://www.jobs.abbott/global/fr/job/31169067/Sales-Therapy-Specialist-Structural-heart-Emilia-Romagna",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31168925/Medical-Specialist",
+          "url": "https://www.jobs.abbott/global/fr/job/31169023/Engineering-Manager",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31168812/Area-Sales-Manager",
+          "url": "https://www.jobs.abbott/global/fr/job/31168869/Stage-6-mois-Assistant-e-Chef-de-Produit-Marketing-Division-LAAO-Issy-les-Moulineaux-H-F",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31168740/Facility-Utilities-Manager-Abbott-Healthcare-Vietnam",
+          "url": "https://www.jobs.abbott/global/fr/job/31168777/Gerente-de-Projetos-e-Servi%C3%A7os-T%C3%A9cnicos-Divis%C3%A3o-de-Farmac%C3%AAuticos-Estabelecidos-Manufatura-EPD-M-Rio-de-Janeiro-RJ",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31167835/-Senior-Market-Access-Manager-Pharmaceuticals-Division",
+          "url": "https://www.jobs.abbott/global/fr/job/31168536/Executive-Sales-Representative",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31163607/Therapy-Business-Manager-Metabolics-Ahmedabad",
+          "url": "https://www.jobs.abbott/global/fr/job/31168975/Sales-Specialist-Territory-Manager-m-w-d-TAVI-Region-S%C3%BCd",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31168718/Senior-Manager-BHR-Goa",
+          "url": "https://www.jobs.abbott/global/fr/job/31169034/International-Lab-Operational-Manager",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
-          "url": "https://www.jobs.abbott/global/ru/job/31165346/Director-Field-Clinical-Patient-Screening-Programs",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://www.jobs.abbott/global/ru/job/31168571/Specialist-Technical-Support-West-Coast",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://www.jobs.abbott/global/ru/job/31168278/Sr-Manufacturing-Engineer-Texas",
+          "url": "https://www.jobs.abbott/global/fr/job/31168708/Quality-Reviewer",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
       "errors": [],
-      "unavailable": 4,
+      "unavailable": 5,
       "activeTracked": 45,
-      "pendingClosureChecks": 2,
+      "pendingClosureChecks": 3,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "cardinal-health": {
-      "discovered": 811,
-      "checked": 100,
-      "added": 8,
-      "changed": 1,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 3,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 100,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "pepsico": {
-      "discovered": 2744,
+      "discovered": 2708,
       "checked": 22,
       "added": 0,
       "changed": 0,
       "closed": 0,
-      "skipped": 1,
+      "skipped": 17,
       "outsidePostingWindow": 0,
-      "warnings": [
-        {
-          "url": "https://www.pepsicojobs.com/jobs/5e8c4851d42a4a00062f8c46",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/5f5248ea4304c0590b6ac23b",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7805076-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7815118-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7795875-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7805895-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7796756-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7146609-3",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7803717-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7797245-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-6913568-2",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7805078-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7816738-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7798543-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7817084-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        },
-        {
-          "url": "https://www.pepsicojobs.com/jobs/P1-7806754-1",
-          "error": "Candidate quarantined: Missing title or requisition"
-        }
-      ],
+      "warnings": [],
       "errors": [],
       "unavailable": 3,
       "activeTracked": 2,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "cardinal-health": {
+      "discovered": 812,
+      "checked": 100,
+      "added": 0,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 3,
+      "activeTracked": 100,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "cvs-health": {
+      "discovered": 8128,
+      "checked": 100,
+      "added": 0,
+      "changed": 2,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R0998952/Senior-Analyst-Complaints-Appeals-Medicare-and-or-Commercial-Remote",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1121098/District-Support-Pharmacist-Full-Time",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120926/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120904/Operations-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120896/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120881/Store-Associate",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120877/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120859/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1120845/Store-Associate",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
+      "activeTracked": 91,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "bank-of-america": {
       "discovered": 10,
-      "checked": 21,
+      "checked": 27,
       "added": 6,
       "changed": 0,
       "closed": 0,
-      "skipped": 3,
-      "outsidePostingWindow": 2,
+      "skipped": 4,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "activeTracked": 17,
+      "activeTracked": 23,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "phillips-66": {
       "discovered": 50,
-      "checked": 39,
-      "added": 8,
+      "checked": 35,
+      "added": 0,
       "changed": 1,
       "closed": 0,
-      "skipped": 1,
-      "outsidePostingWindow": 8,
+      "skipped": 0,
+      "outsidePostingWindow": 1,
       "warnings": [],
       "errors": [],
       "activeTracked": 34,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "cvs-health": {
-      "discovered": 7991,
-      "checked": 100,
-      "added": 3,
-      "changed": 1,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1100292/Utilization-Management-Nurse-Consultant-Florida-Remote",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1096850/Appeals-Nurse-Consultant-Behavioral-Health-Remote",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1104234/Case-Manager-Registered-Nurse-Remote-Massachusetts",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1120864/Pharmacy-Intern-Grad",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1120861/Pharmacy-Intern-Grad",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1120790/Pharmacy-Intern",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1120784/Pharmacy-Intern",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://jobs.cvshealth.com/us/en/job/R1120780/Pharmacy-Intern",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 91,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "dell": {
-      "discovered": 9,
-      "checked": 7,
+      "discovered": 20,
+      "checked": 2,
       "added": 0,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 6,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [
         {
-          "url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/297589",
+          "url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/295656",
           "error": "Employer request failed: HTTP 500"
         }
       ],
@@ -770,15 +706,20 @@
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
     "verizon": {
-      "discovered": 1169,
+      "discovered": 1191,
       "checked": 100,
-      "added": 4,
-      "changed": 0,
+      "added": 0,
+      "changed": 4,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://mycareer.verizon.com/jobs/r-1104507/cslt-bid-proposals/",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
       "activeTracked": 100,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
@@ -786,7 +727,7 @@
     },
     "valero": {
       "discovered": 6,
-      "checked": 1,
+      "checked": 2,
       "added": 0,
       "changed": 0,
       "closed": 0,
@@ -797,127 +738,90 @@
       "activeTracked": 1,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "kroger": {
+    "humana": {
+      "discovered": 1882,
+      "checked": 99,
+      "added": 9,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 1,
+      "warnings": [
+        {
+          "url": "https://careers.humana.com/us/en/job/R-437975/Telephonic-Nurse-Care-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-433976/Senior-Penetration-Tester",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-430617/Senior-DevOps-Engineer",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-439092/Occupational-Therapist-Home-Health",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-437917/xDLC-Lead-Technology-Professional",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-437754/Nurse-Practitioner",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-439062/Home-Health-Baylor-Registered-Nurse",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-438809/Home-Health-Clinical-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-438651/Medical-Assistant",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
+      "unavailable": 2,
+      "activeTracked": 89,
+      "pendingClosureChecks": 2,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "costco": {
       "discovered": 20,
-      "checked": 91,
-      "added": 20,
+      "checked": 2,
+      "added": 0,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "activeTracked": 91,
+      "activeTracked": 2,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "humana": {
-      "discovered": 1879,
-      "checked": 99,
-      "added": 1,
-      "changed": 0,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 2,
-      "warnings": [
-        {
-          "url": "https://careers.humana.com/us/en/job/R-438385/Bilingual-Care-Management-Support",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-438947/Receptionist",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-438499/Receptionist",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-437645/Receptionist",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439127/Cardiology-APP",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439122/Associate-Medical-Director",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-438650/Receptionist",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-437671/Public-Policy-Lead",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-436818/Senior-Business-Systems-Data-Analyst",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439117/Medicare-Field-Sales-Manatee",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439114/Medicare-Field-Sales-Sarasota",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439108/Medicare-Field-Sales-S-Hillsborough",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439102/Medicare-Field-Sales-South-Pinellas",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439095/Home-Health-Licensed-Practical-Nurse",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-439094/Home-Health-Speech-Language-Pathologist-Per-Diem",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-437820/Coding-Educator-2",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        },
-        {
-          "url": "https://careers.humana.com/us/en/job/R-437437/Lead-Storage-Engineer",
-          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 79,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "ups": {
-      "discovered": 9,
-      "checked": 52,
-      "added": 5,
-      "changed": 8,
+    "kroger": {
+      "discovered": 20,
+      "checked": 100,
+      "added": 9,
+      "changed": 3,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 7,
+      "outsidePostingWindow": 0,
       "warnings": [],
-      "errors": [
-        {
-          "error": "Bulk closure guard: previous records retained"
-        }
-      ],
-      "unavailable": 26,
-      "activeTracked": 49,
-      "pendingClosureChecks": 26,
+      "errors": [],
+      "activeTracked": 100,
+      "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-11-18T00:09:59.620147+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "fannie-mae": {
       "errors": [
@@ -927,86 +831,78 @@
       ],
       "lastSuccessfulAt": "2026-11-27T19:29:26.379275+00:00"
     },
-    "costco": {
-      "discovered": 20,
-      "checked": 21,
-      "added": 1,
+    "ups": {
+      "discovered": 10,
+      "checked": 58,
+      "added": 9,
       "changed": 0,
-      "closed": 1,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 18,
+      "outsidePostingWindow": 0,
       "warnings": [],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 2,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "salesforce": {
       "errors": [
         {
+          "error": "Bulk closure guard: previous records retained"
+        }
+      ],
+      "unavailable": 28,
+      "activeTracked": 58,
+      "pendingClosureChecks": 28,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-11-18T00:09:59.620147+00:00"
+    },
+    "salesforce": {
+      "discovered": 469,
+      "checked": 0,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 29,
+      "warnings": [],
+      "errors": [
+        {
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Illinois---Chicago/Commercial-Account-Executive---Financial-Services_JR292762",
           "error": "Employer request failed: HTTP 429"
         }
       ],
+      "activeTracked": 70,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": false,
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
     "amazon": {
       "discovered": 20,
       "checked": 100,
-      "added": 16,
+      "added": 3,
       "changed": 2,
-      "closed": 3,
-      "skipped": 0,
-      "outsidePostingWindow": 10,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 5,
-      "activeTracked": 97,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "home-depot": {
-      "discovered": 20,
-      "checked": 61,
-      "added": 20,
-      "changed": 0,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 16,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 5,
-      "activeTracked": 60,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "nvidia": {
-      "discovered": 20,
-      "checked": 100,
-      "added": 0,
-      "changed": 5,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 2,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 7,
+      "unavailable": 3,
       "activeTracked": 100,
-      "pendingClosureChecks": 7,
+      "pendingClosureChecks": 3,
       "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "home-depot": {
+      "errors": [
+        {
+          "error": "Employer request failed: HTTP 403"
+        }
+      ],
       "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
     },
     "meta": {
-      "discovered": 1440,
-      "checked": 83,
+      "discovered": 1444,
+      "checked": 94,
       "added": 11,
-      "changed": 1,
+      "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 21,
+      "skipped": 3,
+      "outsidePostingWindow": 6,
       "warnings": [],
       "errors": [
         {
@@ -1020,24 +916,32 @@
         {
           "url": "https://www.metacareers.com/profile/job_details/1396681252329069",
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.metacareers.com/profile/job_details/2356834575074922",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
-      "activeTracked": 74,
+      "activeTracked": 85,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-11-19T03:33:12.151908+00:00"
     },
     "apple": {
       "discovered": 20,
-      "checked": 93,
-      "added": 19,
-      "changed": 1,
+      "checked": 100,
+      "added": 6,
+      "changed": 0,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [
         {
-          "url": "https://jobs.apple.com/en-us/details/114438158/us-specialist",
+          "url": "https://jobs.apple.com/en-us/details/200697522-7136/senior-software-engineering-manager-agent-platform-services-apple-cloud-data-intelligence",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.apple.com/en-us/details/200697522-3401/senior-software-engineering-manager-agent-platform-services-apple-cloud-data-intelligence",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
@@ -1055,6 +959,10 @@
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
+          "url": "https://jobs.apple.com/en-us/details/200695921-0836/sr-software-engineer-llm-evaluation-and-test-infrastructure",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
           "url": "https://jobs.apple.com/en-us/details/200696148-0836/airpods-firmware-engineer",
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
@@ -1063,360 +971,323 @@
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
-      "activeTracked": 92,
+      "activeTracked": 98,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-16T13:22:07.027637+00:00"
     },
-    "oracle": {
+    "nvidia": {
       "discovered": 20,
-      "checked": 86,
-      "added": 12,
+      "checked": 100,
+      "added": 0,
       "changed": 0,
-      "closed": 3,
-      "skipped": 7,
-      "outsidePostingWindow": 10,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 7,
-      "activeTracked": 76,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "jpmorgan-chase": {
-      "discovered": 13,
-      "checked": 13,
-      "added": 5,
-      "changed": 0,
-      "closed": 1,
+      "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 2,
-      "activeTracked": 12,
+      "unavailable": 7,
+      "activeTracked": 100,
+      "pendingClosureChecks": 7,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "jpmorgan-chase": {
+      "discovered": 24,
+      "checked": 17,
+      "added": 5,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 17,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "oracle": {
+      "discovered": 20,
+      "checked": 90,
+      "added": 13,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 1,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 4,
+      "activeTracked": 89,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "intuit": {
       "discovered": 15,
-      "checked": 34,
-      "added": 7,
+      "checked": 29,
+      "added": 0,
       "changed": 0,
       "closed": 0,
-      "skipped": 3,
-      "outsidePostingWindow": 7,
+      "skipped": 1,
+      "outsidePostingWindow": 2,
       "warnings": [],
       "errors": [],
       "activeTracked": 26,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
     "nationwide": {
       "discovered": 133,
       "checked": 91,
-      "added": 13,
-      "changed": 0,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 17,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 3,
-      "activeTracked": 83,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "charter-communications": {
-      "discovered": 15,
-      "checked": 47,
-      "added": 10,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 3,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 45,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "cresta": {
-      "discovered": 66,
-      "checked": 20,
       "added": 0,
       "changed": 0,
       "closed": 0,
-      "skipped": 10,
-      "outsidePostingWindow": 11,
+      "skipped": 0,
+      "outsidePostingWindow": 7,
+      "warnings": [
+        {
+          "url": "https://careers.nationwide.com/counsel-corporate-real-estate-and-nationwide-realty-investors/job/B97259B766D665C5932E04A16556A82F",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
+      "unavailable": 3,
+      "activeTracked": 83,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "cresta": {
+      "discovered": 66,
+      "checked": 10,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 7,
+      "outsidePostingWindow": 3,
       "warnings": [],
       "errors": [],
       "activeTracked": 0,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "uber-technologies": {
-      "discovered": 888,
-      "checked": 62,
-      "added": 6,
+    "charter-communications": {
+      "discovered": 15,
+      "checked": 49,
+      "added": 3,
       "changed": 0,
       "closed": 0,
-      "skipped": 13,
-      "outsidePostingWindow": 7,
+      "skipped": 0,
+      "outsidePostingWindow": 1,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 3,
+      "activeTracked": 48,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "anthropic": {
+      "discovered": 644,
+      "checked": 40,
+      "added": 3,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 1,
+      "outsidePostingWindow": 0,
       "warnings": [
         {
-          "url": "https://jobs.uber.com/en/jobs/305453/",
+          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5498549008",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        }
+      ],
+      "errors": [],
+      "activeTracked": 38,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "uber-technologies": {
+      "discovered": 897,
+      "checked": 68,
+      "added": 1,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 18,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://jobs.uber.com/en/jobs/305375/",
           "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 1 structured candidates found"
         }
       ],
       "errors": [
         {
-          "url": "https://jobs.uber.com/en/jobs/304777/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/304778/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/304972/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305118/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305152/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305229/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305364/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305406/",
+          "url": "https://jobs.uber.com/en/jobs/304740/",
           "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
         }
       ],
-      "activeTracked": 48,
+      "activeTracked": 49,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
-    "anthropic": {
-      "discovered": 647,
-      "checked": 40,
-      "added": 2,
-      "changed": 1,
-      "closed": 0,
-      "skipped": 2,
-      "outsidePostingWindow": 1,
-      "warnings": [
-        {
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5499346008",
-          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
-        },
-        {
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5499340008",
-          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
-        },
-        {
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5499333008",
-          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
-        }
-      ],
-      "errors": [],
-      "activeTracked": 35,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
     "supabase": {
-      "discovered": 82,
-      "checked": 28,
-      "added": 2,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 4,
-      "outsidePostingWindow": 14,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 10,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "slalom": {
-      "discovered": 437,
-      "checked": 33,
-      "added": 6,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 7,
-      "outsidePostingWindow": 7,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 19,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "stripe": {
-      "discovered": 37,
-      "checked": 38,
-      "added": 3,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 6,
-      "warnings": [
-        {
-          "url": "https://stripe.com/careers/apply/senior-treasury-specialist-bridge-capital-liquidity-risk-digital-assets/8403659",
-          "error": "Candidate quarantined: Individual posting does not verify Stripe as the hiring organization"
-        }
-      ],
-      "errors": [],
-      "activeTracked": 38,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "inventory": {
-        "careersListings": 702,
-        "greenhouseListings": 759,
-        "outsideWindow": 678,
-        "nonUS": 41,
-        "unlisted": 3
-      },
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "ramp": {
-      "discovered": 160,
-      "checked": 34,
-      "added": 0,
-      "changed": 1,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 21,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 14,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "ge-vernova": {
-      "discovered": 20,
-      "checked": 64,
-      "added": 7,
-      "changed": 1,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 4,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 63,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "openai": {
-      "discovered": 631,
-      "checked": 40,
-      "added": 3,
-      "changed": 1,
-      "closed": 2,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 3,
-      "activeTracked": 38,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "perplexity": {
-      "discovered": 123,
-      "checked": 32,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 20,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 12,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "servicenow": {
-      "discovered": 930,
-      "checked": 100,
+      "discovered": 83,
+      "checked": 30,
       "added": 1,
       "changed": 0,
-      "closed": 1,
-      "skipped": 1,
-      "outsidePostingWindow": 0,
-      "warnings": [
-        {
-          "url": "https://careers.servicenow.com/jobs/744000164637751/sales-recruiter/",
-          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
-        },
-        {
-          "url": "https://careers.servicenow.com/jobs/744000164381230/cyber-enterprise-account-executive/",
-          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
-        }
-      ],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 96,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
-    },
-    "chime": {
-      "discovered": 77,
-      "checked": 20,
-      "added": 11,
-      "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 9,
+      "skipped": 2,
+      "outsidePostingWindow": 17,
       "warnings": [],
       "errors": [],
       "activeTracked": 11,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T17:44:58.117912+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     },
-    "reddit": {
-      "discovered": 160,
-      "checked": 20,
-      "added": 18,
+    "stripe": {
+      "discovered": 37,
+      "checked": 38,
+      "added": 0,
       "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 38,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "inventory": {
+        "careersListings": 700,
+        "greenhouseListings": 758,
+        "outsideWindow": 675,
+        "nonUS": 42,
+        "unlisted": 4
+      },
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "slalom": {
+      "discovered": 430,
+      "checked": 39,
+      "added": 3,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 7,
+      "outsidePostingWindow": 10,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 22,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "ramp": {
+      "discovered": 158,
+      "checked": 34,
+      "added": 0,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 20,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 14,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "ge-vernova": {
+      "discovered": 20,
+      "checked": 71,
+      "added": 6,
+      "changed": 3,
       "closed": 0,
       "skipped": 2,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "activeTracked": 18,
+      "unavailable": 1,
+      "activeTracked": 69,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "servicenow": {
+      "errors": [
+        {
+          "error": "Public employer discovery returned no matching individual job URLs"
+        }
+      ],
+      "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
+    },
+    "openai": {
+      "discovered": 638,
+      "checked": 40,
+      "added": 2,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 2,
+      "activeTracked": 40,
+      "pendingClosureChecks": 2,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "chime": {
+      "discovered": 76,
+      "checked": 31,
+      "added": 0,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 1,
+      "outsidePostingWindow": 19,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 11,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-03T17:44:58.117912+00:00"
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "perplexity": {
+      "discovered": 124,
+      "checked": 21,
+      "added": 2,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 7,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 14,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
+    },
+    "reddit": {
+      "discovered": 160,
+      "checked": 38,
+      "added": 13,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 3,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 31,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-03T18:00:05.521517+00:00"
     }
   }
 }
