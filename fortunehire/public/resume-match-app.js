@@ -68,7 +68,7 @@ function matchCard({job, category, duties, requirements, preferred, hasDuties}) 
   const arrangement = job.arrangementBasis === 'listed-location'
     ? 'On-site inferred from the listed location'
     : ARRANGEMENTS[job.arrangement];
-  const badge = create('p', category);
+  const badge = create('p', requirements.length ? category : 'Required qualifications unavailable here');
   badge.className = 'match-category';
   card.append(title, create('p', job.companyName), create('p', locationSummary(job, stateInput.value)),
     create('p', arrangement), badge, create('h4', 'Why this matches'));

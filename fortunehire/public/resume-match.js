@@ -359,6 +359,10 @@ export function rankMatches(jobs, profile, options = {}, today = todayInNewYork(
       ? evidence.filter(item => item.kind === 'preferred').map(item => qualificationStatus(item, profile)).filter(item => item.fact)
       : (context?.preferredSkills || []).map(item => requirementStatus(item, profile))
         .filter(item => item.status === 'Supported by your profile');
+    // With no required qualifications to review, a loose match to one duty
+    // is too little evidence to recommend a posting.
+    if (!requirements.length && duties.length < 2
+        && !duties[0].phrases.length) continue;
     const gaps = requirements.filter(item => item.status === 'Gap').length;
     const strong = evidence.length && requirements.length
       && requirements.every(item => item.status === 'Supported by your profile');
