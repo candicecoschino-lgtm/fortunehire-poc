@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-03",
-  "coverage": "All 88 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "coverage": "All 91 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
-    "connected": 64,
+    "connected": 67,
     "paused": 1,
     "verification-needed": 17
   },
@@ -1162,6 +1162,33 @@
       "reason": "Matched public Greenhouse first-published records to exact Cribl-hosted roles and their application controls.",
       "nextStep": "Monitor the existing bounded scheduled refresh and employer location evidence.",
       "officialCareerUrl": "https://cribl.io/careers/#open-roles",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "clickhouse",
+      "company": "ClickHouse",
+      "status": "connected",
+      "reason": "The employer careers page links to individually verified public Ashby roles and application forms. Ashby role dates are authoritative. The separate public inventory API returned HTTP 401 to the collector and is unused.",
+      "nextStep": "Monitor the existing bounded scheduled refresh and regional hiring evidence.",
+      "officialCareerUrl": "https://jobs.ashbyhq.com/clickhouse",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "grafana-labs",
+      "company": "Grafana Labs",
+      "status": "connected",
+      "reason": "The employer careers page links to Greenhouse. U.S. roles match original publication dates, exact application forms, and role-specific region and time-zone evidence.",
+      "nextStep": "Monitor the existing bounded scheduled refresh and regional hiring evidence.",
+      "officialCareerUrl": "https://job-boards.greenhouse.io/grafanalabs",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "tailscale",
+      "company": "Tailscale",
+      "status": "connected",
+      "reason": "The employer careers page links to Greenhouse. U.S. locations, original publication dates, and exact application forms were verified; duplicate requisitions were excluded.",
+      "nextStep": "Monitor the existing bounded scheduled refresh and regional hiring evidence.",
+      "officialCareerUrl": "https://job-boards.greenhouse.io/tailscale",
       "reviewedAt": "2026-12-03"
     }
   ]

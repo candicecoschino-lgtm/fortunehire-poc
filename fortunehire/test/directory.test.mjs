@@ -5,12 +5,12 @@ import {filterCompanies, normalize, readFilters, serializeFilters, validateData}
 const data=JSON.parse(await readFile(new URL('../public/data/companies.json',import.meta.url),'utf8'));
 test('production records have complete provenance, safe URLs and unique identifiers',()=>{
   assert.equal(validateData(data),data);
-  assert.equal(data.companies.length,88);
+  assert.equal(data.companies.length,91);
   const ranked = data.companies.filter(c => c.listYear !== undefined);
   assert.equal(ranked.length,72);
   for (const c of ranked) assert.equal(c.listYear,2026);
   assert.deepEqual(data.companies.filter(c => c.listYear === undefined).map(c => c.id).sort(),
-    ['anthropic','brown-brown','chainguard','chime','cresta','cribl','databricks','openai','perplexity','ramp','reddit','rippling','slalom','stripe','supabase','temporal']);
+    ['anthropic','brown-brown','chainguard','chime','clickhouse','cresta','cribl','databricks','grafana-labs','openai','perplexity','ramp','reddit','rippling','slalom','stripe','supabase','tailscale','temporal']);
 });
 test('search ignores surrounding spaces, case and diacritics',()=>{
   assert.equal(normalize('  Résumé  '),'resume');

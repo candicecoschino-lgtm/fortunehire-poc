@@ -59,6 +59,37 @@ def greenhouse_detail(**fields):
 
 
 class RequestedAtsFeedTests(TestCase):
+    def test_grafana_preserves_est_only_without_claiming_nationwide_eligibility(self):
+        url = "https://job-boards.greenhouse.io/grafanalabs/jobs/12345"
+        detail = greenhouse_detail(company_name="Grafana Labs", absolute_url=url,
+                                   location={"name": "United States (Remote)"},
+                                   content="<p>We are considering applicants from USA in EST time zones only.</p>")
+        page = '<h1>Synthetic role</h1><form id="application-form" action="/grafanalabs/jobs/12345"></form>'
+        row = ats.greenhouse_source(page, detail, "grafana-labs", "12345", url)
+        body = '<script type="application/ld+json">' + json.dumps(row) + '</script>'
+        job = collector.normalize_posting(body, url, "grafana-labs", NOW)
+        self.assertEqual((job["arrangement"], job["remoteScope"], job["eligibleStates"]),
+                         ("remote", "unknown", []))
+        self.assertIn("EST time zones only", job["locationNote"])
+
+    def test_tailscale_hybrid_uses_the_exact_us_city_and_state(self):
+        url = "https://job-boards.greenhouse.io/tailscale/jobs/12345"
+        detail = greenhouse_detail(company_name="Tailscale", absolute_url=url,
+                                   location={"name": "Hybrid (Denver, Colorado, United States)"})
+        page = '<h1>Synthetic role</h1><form id="application-form" action="/tailscale/jobs/12345"></form>'
+        row = ats.greenhouse_source(page, detail, "tailscale", "12345", url)
+        body = '<script type="application/ld+json">' + json.dumps(row) + '</script>'
+        job = collector.normalize_posting(body, url, "tailscale", NOW)
+        self.assertEqual(job["arrangement"], "hybrid")
+        self.assertEqual(job["locations"], [{"city":"Denver","state":"Colorado"}])
+
+    def test_clickhouse_role_workplace_overrides_the_ashby_generic_remote_field(self):
+        url = f"https://jobs.ashbyhq.com/clickhouse/{ASHBY_ID}"
+        page = ashby_page("clickhouse", locationName="San Francisco",
+                          schema_fields={"jobLocationType":"TELECOMMUTE"})
+        source = ats.ashby_source(page, "clickhouse", ASHBY_ID, url)
+        self.assertEqual(source["jobLocationType"], "HYBRID")
+
     def test_cribl_verifies_own_exact_posting_with_matching_greenhouse_identity(self):
         url = "https://cribl.io/job-detail/?gh_jid=12345"
         row = greenhouse_detail(company_name="Cribl", absolute_url=url,

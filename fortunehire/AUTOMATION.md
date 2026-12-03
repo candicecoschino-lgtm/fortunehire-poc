@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 64 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 67 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -149,3 +149,7 @@ The employer-linked Greenhouse boards provide discovery and first-published date
 ## Chainguard, Temporal, and Cribl
 
 The existing capped refresh checks Chainguard and Cribl against public Greenhouse first-published dates. Chainguard uses the individual Greenhouse application page. Cribl uses its exact employer-hosted application route with the matching Greenhouse posting ID. Temporal uses the public Ashby board for discovery and matches each role and application using Ashby’s posted date and role workplace field. Its inventory does not expose dates, so first-seen ordering prioritizes checks while role dates control publication. Regional labels establish U.S. scope only where supported. State eligibility stays unknown without precise employer evidence.
+
+## ClickHouse, Grafana Labs, and Tailscale
+
+ClickHouse uses the employer-linked public Ashby board and exact dated roles and application forms. The separate inventory API returned HTTP 401 during onboarding and is unused. Grafana Labs and Tailscale use the employer-linked Greenhouse boards and exact applications with original first-published dates. U.S. location labels prioritize Greenhouse discovery. Exact role text can narrow country-level remote evidence to an employer region or time-zone requirement. A regional or city label alone does not establish statewide eligibility. All three use the existing ATS pacing, tracking limits, and refresh schedule.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-03T22:21:41.161341+00:00",
+  "attemptedAt": "2026-12-03T22:41:44.568381+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
@@ -1338,6 +1338,59 @@
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T22:21:41.161341+00:00"
+    },
+    "grafana-labs": {
+      "discovered": 44,
+      "checked": 20,
+      "added": 4,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 16,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 4,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 144,
+      "lastSuccessfulAt": "2026-12-03T22:41:44.568381+00:00"
+    },
+    "clickhouse": {
+      "discovered": 98,
+      "checked": 20,
+      "added": 6,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 10,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 6,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 211,
+      "lastSuccessfulAt": "2026-12-03T22:41:44.568381+00:00"
+    },
+    "tailscale": {
+      "discovered": 44,
+      "checked": 20,
+      "added": 8,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 11,
+      "warnings": [
+        {
+          "url": "https://job-boards.greenhouse.io/tailscale/jobs/4757134005",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        }
+      ],
+      "errors": [],
+      "activeTracked": 8,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 86,
+      "lastSuccessfulAt": "2026-12-03T22:41:44.568381+00:00"
     }
   }
 }

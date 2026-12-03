@@ -134,6 +134,14 @@ function verifiedPortalFunction(job, duties) {
     const advertising=duties.filter(duty=>/\bcampaign concepts?\b.*\bmarketing\b|\bsupporting (?:priority )?advertisers\b/i.test(duty));
     if (advertising.length) return makeResult('marketing','responsibilities',advertising);
   }
+  if (job.companyId==='clickhouse' && /^corporate events manager$/i.test(title.trim())) {
+    const eventMarketing=duties.filter(duty=>/\bfield marketers\b|\b(?:booths|hosted events).{0,35}activations\b/i.test(duty));
+    if (eventMarketing.length) return makeResult('marketing','responsibilities',eventMarketing);
+  }
+  if (job.companyId==='tailscale' && job.functionContext?.category==='People & Talent' &&
+      /\b(?:people (?:operations|services)|compensation analyst|benefits specialist)\b/i.test(title)) {
+    return makeResult('hr','employer category',[title,'People & Talent']);
+  }
   if (job.companyId==='ge-vernova') {
     if (/\btool crib (?:attendant|technician)\b/i.test(title)) return makeResult('logistics','job title',[title]);
     if (/\bcores and castings materials internship\b/i.test(title)) {
