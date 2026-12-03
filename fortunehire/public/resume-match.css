@@ -5,7 +5,7 @@
 .resume-page h4 { font-size: 1rem; margin-block: 1rem .3rem; }
 .resume-page label { display: block; color: inherit; font-size: .95rem; }
 .resume-page input[type="file"] { display: block; max-width: 100%; padding: .4rem; }
-.resume-page input[type="text"], .resume-page select, .resume-page textarea {
+.resume-page select, .resume-page textarea {
   width: 100%; min-width: 0; padding: .6rem; border: 1px solid #798998;
   border-radius: .4rem; background: #fff; color: #142633; font: inherit;
 }
@@ -24,6 +24,3 @@
 .match-evidence { padding-inline-start: 1.4rem; }
 .match-evidence li { margin-block: .6rem; }
 .match-evidence span { display: block; font-size: .9rem; }
-.match-feedback { border: 0; border-top: 1px solid #c9d6dc; margin: 1rem 0 0; padding: .75rem 0 0; }
-.match-feedback legend { font-weight: 700; padding-inline-end: .5rem; }
-.match-feedback label + label { margin-top: .65rem; }

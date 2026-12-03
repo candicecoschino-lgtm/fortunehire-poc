@@ -1,7 +1,7 @@
 import {ARRANGEMENTS, US_STATES, validateJobs} from './jobs.js';
 import {locationSummary} from './job-presentation.js';
 import {extractResume, ResumeFileError} from './resume-files.js';
-import {FEEDBACK_LABELS, MAX_PROFILE_LENGTH, qualificationIndex, rankMatches, readProfile, summarizeFeedback} from './resume-match.js';
+import {MAX_PROFILE_LENGTH, qualificationIndex, rankMatches, readProfile} from './resume-match.js';
 
 const get = id => document.getElementById(id);
 const create = (tag, text) => {
@@ -14,8 +14,6 @@ const profileInput = get('profile');
 const stateInput = get('match-state');
 const arrangementInput = get('match-arrangement');
 const findButton = get('find-matches');
-const feedback = new Map();
-let matches = [];
 let catalog;
 let extraction;
 let run = 0;
@@ -51,48 +49,6 @@ function loadQualifications() {
   return qualificationFile;
 }
 
-function updateSummary() {
-  const {counts, reviewed, topFiveRelevant, beyondTitleRelevant} = summarizeFeedback(matches, feedback);
-  get('feedback-summary').textContent = `${reviewed} of ${matches.length} reviewed. ${counts.Relevant} Relevant, ${counts.Maybe} Maybe, ${counts['Not Relevant']} Not Relevant. ${topFiveRelevant} relevant in the first ${Math.min(5, matches.length)}. ${beyondTitleRelevant} relevant outside your past titles.`;
-}
-
-function feedbackControls(job) {
-  const fieldset = create('fieldset');
-  fieldset.className = 'match-feedback';
-  fieldset.append(create('legend', `Your feedback for ${job.title}`));
-  const ratingLabel = create('label', 'Relevance');
-  const rating = create('select');
-  rating.autocomplete = 'off';
-  const empty = create('option', 'Unrated');
-  empty.value = '';
-  rating.append(empty);
-  for (const label of FEEDBACK_LABELS) rating.append(create('option', label));
-  ratingLabel.append(rating);
-  const reasonLabel = create('label', 'Reason (optional)');
-  const reason = create('input');
-  reason.type = 'text';
-  reason.autocomplete = 'off';
-  reason.spellcheck = false;
-  reason.maxLength = 300;
-  reasonLabel.append(reason);
-  const titleLabel = create('label');
-  const beyondTitle = create('input');
-  beyondTitle.type = 'checkbox';
-  beyondTitle.autocomplete = 'off';
-  titleLabel.append(beyondTitle, ' Outside my past job titles');
-  const record = () => {
-    feedback.set(job.id, {label: rating.value, reason: reason.value, beyondTitle: beyondTitle.checked});
-    updateSummary();
-  };
-  rating.addEventListener('change', record);
-  reason.addEventListener('input', () => {
-    feedback.set(job.id, {label: rating.value, reason: reason.value, beyondTitle: beyondTitle.checked});
-  });
-  beyondTitle.addEventListener('change', record);
-  fieldset.append(ratingLabel, reasonLabel, titleLabel);
-  return fieldset;
-}
-
 function evidenceList(items, render) {
   const list = create('ul');
   list.className = 'match-evidence';
@@ -104,7 +60,7 @@ function evidenceList(items, render) {
   return list;
 }
 
-function matchCard({job, category, duties, requirements, preferred}) {
+function matchCard({job, category, duties, requirements, preferred, hasDuties}) {
   const li = create('li');
   const card = create('article');
   card.className = 'match-card';
@@ -112,20 +68,16 @@ function matchCard({job, category, duties, requirements, preferred}) {
   const arrangement = job.arrangementBasis === 'listed-location'
     ? 'On-site inferred from the listed location'
     : ARRANGEMENTS[job.arrangement];
-  const badge = create('p', category);
+  const badge = create('p', requirements.length ? category : 'Required qualifications unavailable here');
   badge.className = 'match-category';
   card.append(title, create('p', job.companyName), create('p', locationSummary(job, stateInput.value)),
     create('p', arrangement), badge, create('h4', 'Why this matches'));
-  if (duties.length) {
-    card.append(evidenceList(duties, (pair, item) => {
-      const labels = [...pair.shared, ...pair.phrases];
-      item.append(create('strong', labels.slice(0, 3).join(' · ')),
-        create('span', `Your experience — ${pair.fact}`),
-        create('span', `Employer duty — ${pair.posting}`));
-    }));
-  } else {
-    card.append(create('p', 'See the qualifications below for the résumé evidence found.'));
-  }
+  card.append(evidenceList(duties, (pair, item) => {
+    const labels = [...pair.shared, ...pair.phrases];
+    item.append(create('strong', labels.slice(0, 3).join(' · ')),
+      create('span', `Your experience — ${pair.fact}`),
+      create('span', `${hasDuties ? 'Employer duty' : 'Employer qualification'} — ${pair.posting}`));
+  }));
   const details = create('details');
   details.append(create('summary', 'Qualifications to review'));
   if (requirements.length) {
@@ -147,16 +99,13 @@ function matchCard({job, category, duties, requirements, preferred}) {
   apply.rel = 'noopener noreferrer';
   const link = create('p');
   link.append(apply);
-  card.append(details, link, feedbackControls(job));
+  card.append(details, link);
   li.append(card);
   return li;
 }
 
 function clearResults() {
-  matches = [];
-  feedback.clear();
   get('match-list').replaceChildren();
-  get('feedback-summary').textContent = '';
   get('match-results').hidden = true;
 }
 
@@ -227,7 +176,6 @@ findButton.addEventListener('click', async () => {
     profileInput.focus();
     return;
   }
-  if (feedback.size && !window.confirm('Start a new match run and clear feedback from this run?')) return;
   const current = ++run;
   matching = true;
   clearResults();
@@ -236,18 +184,16 @@ findButton.addEventListener('click', async () => {
   try {
     const [jobs, qualificationData] = await Promise.all([loadCatalog(), loadQualifications()]);
     if (current !== run) return;
-    matches = rankMatches(jobs, readProfile(profileInput.value), {
+    const matches = rankMatches(jobs, readProfile(profileInput.value), {
       state: stateInput.value, arrangement: arrangementInput.value,
       qualifications: qualificationIndex(qualificationData, jobs),
     });
     if (!matches.length) {
-      get('match-status').textContent = 'No current jobs matched the experience and filters you selected. Try another work arrangement, a wider location, or add specific duties to your résumé text.';
+      get('match-status').textContent = 'No current postings had enough evidence of similar work for your selected filters.';
       return;
     }
-    get('match-status').textContent = matches.length < 20
-      ? `${matches.length} current ${matches.length === 1 ? 'job matched' : 'jobs matched'} your experience.` : 'Found 20 evidence-based recommendations.';
+    get('match-status').textContent = `${matches.length} ${matches.length === 1 ? 'posting shows' : 'postings show'} similar work.`;
     get('match-list').append(...matches.map(matchCard));
-    updateSummary();
     get('match-results').hidden = false;
     get('results-heading').focus();
   } catch {

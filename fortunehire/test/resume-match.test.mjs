@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {deflateRawSync} from 'node:zlib';
 import {docxXml, fileKind, ResumeFileError} from '../public/resume-files.js';
-import {qualificationIndex, rankMatches, readProfile, summarizeFeedback} from '../public/resume-match.js';
+import {qualificationIndex, rankMatches, readProfile} from '../public/resume-match.js';
 
 const today = '2026-11-22';
 const job = (id, duties, overrides = {}) => ({
@@ -60,10 +60,10 @@ test('baseline logistics and eligibility do not count as qualifications while ro
   }}, [posting]);
   assert.deepEqual(qualifications.get(posting.id).map(({text}) => text), statements.slice(-2));
   const profile = readProfile('Led transportation planning for regional distribution.\nDo not have: Valid driver’s license.');
-  const [match] = rankMatches([posting], profile, {qualifications}, today);
-  assert.equal(match.gaps, 0);
+  assert.deepEqual(rankMatches([posting], profile, {qualifications}, today), []);
+  const licensed = readProfile('Led transportation planning for regional distribution.\nCommercial Driver’s License (CDL)');
+  const [match] = rankMatches([posting], licensed, {qualifications}, today);
   assert.equal(match.requirements[0].status, 'Related experience');
-  assert.equal(match.requirements[1].status, 'Unverified');
 });
 
 test('shared work across industries outranks a familiar title with unrelated duties', () => {
@@ -95,9 +95,110 @@ test('rolling out software does not establish software engineering experience', 
   const profile = readProfile('Implemented new software and trained users.');
   const results = rankMatches([
     job('engineer', ['Develop APIs and debug application code.']),
-    job('rollout', ['Drive platform adoption and train customers.']),
+    job('rollout', ['Implement new software and train customers.']),
   ], profile, {}, today);
   assert.deepEqual(results.map(result => result.job.id), ['rollout']);
+});
+
+test('CRM rollout and record updates do not qualify as Apex development or VMware migration', () => {
+  const profile = readProfile([
+    'Led a Salesforce CRM rollout and configured custom fields with developers.',
+    'Managed CRM data integrity and large-scale record updates using Salesforce Data Loader.',
+    'Coordinated projects and trained users.',
+    'Coached sales representatives and built sales forecasts.',
+    'Managed customer relationships and owned account renewals.',
+  ].join('\n'));
+  const developer = job('developer', ['Develop Apex triggers and write automated tests.', 'Train users.'], {
+    title: 'Sr. Salesforce Developer', primaryJobFunction: 'other',
+  });
+  const cloud = job('cloud', ['Design VMware data center infrastructure and lead large-scale migrations.', 'Coordinate projects.'], {
+    title: 'Senior VMware Delivery Consultant', primaryJobFunction: 'software',
+  });
+  const sales = job('sales', ['Coach sales representatives.', 'Build sales forecasts and manage account renewals.']);
+  const qualifications = new Map([
+    [developer.id, [{kind: 'required', text: 'Salesforce'}, {kind: 'required', text: '3 years writing Apex code in Salesforce.'}]],
+    [cloud.id, [{kind: 'required', text: 'Lead large-scale cloud migrations using VMware.'}]],
+    [sales.id, [{kind: 'required', text: 'Experience integrating Salesforce with external APIs.'},
+      {kind: 'preferred', text: 'Salesforce Certified Platform Developer certification.'}]],
+  ]);
+  const matches = rankMatches([developer, cloud, sales], profile, {qualifications}, today);
+  assert.deepEqual(matches.map(result => result.job.id), ['sales']);
+  assert.equal(matches[0].requirements[0].status, 'Unverified');
+  assert.deepEqual(matches[0].preferred, []);
+
+  const engineer = readProfile('Developed Apex triggers and wrote automated tests.\nDesigned VMware data center infrastructure.');
+  assert.deepEqual(rankMatches([developer, cloud], engineer, {qualifications}, today).map(result => result.job.id).sort(),
+    ['cloud', 'developer']);
+});
+
+test('repeated résumé bullets and matching preferred tools cannot inflate rank', () => {
+  const fact = 'Managed customer relationships and improved customer outcomes.';
+  const profile = readProfile(`${fact}\n${fact.toUpperCase()}\nConfigured custom fields in Salesforce.`);
+  const target = job('success', ['Manage customer relationships.', 'Improve customer outcomes.']);
+  const qualifications = new Map([[target.id, Array.from({length: 8}, () => ({kind: 'preferred', text: 'Salesforce'}))]]);
+  const [single] = rankMatches([target], readProfile(fact), {}, today);
+  const [repeated] = rankMatches([target], profile, {qualifications}, today);
+  assert.equal(repeated.strength, single.strength);
+  assert.equal(repeated.duties.length, 1);
+  assert.deepEqual(rankMatches([job('tool-only', [], {functionContext: undefined})],
+    profile, {qualifications: new Map([['tool-only', [{kind: 'required', text: 'Salesforce'}]]])}, today), []);
+});
+
+test('a shared relationship or dashboard cannot substitute for regulated or scientific work', () => {
+  const clinical = job('pharmacist', ['Provide clinical consultation with a focus on client retention.'], {
+    title: 'Senior Clinical Consultant', primaryJobFunction: 'other',
+  });
+  const scientist = job('scientist', ['Build and curate scientific datasets and analyze biological data.'], {
+    title: 'Applied Scientist, Life Sciences', primaryJobFunction: 'data',
+  });
+  const account = job('account', ['Develop account plans and manage a portfolio of customer accounts.']);
+  const qualifications = new Map([[clinical.id, [{kind: 'required', text: 'Active, unrestricted state pharmacist license'}]]]);
+  const commercial = readProfile('Tracked revenue and client retention rates.\nBuilt Salesforce dashboards to track sales.\nManaged a portfolio of customer accounts.');
+  assert.deepEqual(rankMatches([clinical, scientist, account], commercial, {qualifications}, today)
+    .map(result => result.job.id), ['account']);
+  const pharmacist = readProfile('Delivered clinical consultation and improved formulary management.\nActive pharmacist license');
+  assert.equal(rankMatches([clinical], pharmacist, {qualifications}, today)[0].job.id, clinical.id);
+  const researcher = readProfile('Analyzed biological data and built scientific datasets for validation.');
+  assert.equal(rankMatches([scientist], researcher, {qualifications}, today)[0].job.id, scientist.id);
+});
+
+test('tracking client retention alone does not demonstrate account ownership', () => {
+  const profile = readProfile('Tracked acquisition costs and client retention across multiple sales channels.');
+  const account = job('account', ['Manage a portfolio of accounts and develop account plans.'], {primaryJobFunction: 'sales'});
+  assert.deepEqual(rankMatches([account], profile, {}, today), []);
+});
+
+test('required named tools and exclusive industry experience outweigh a dashboard overlap', () => {
+  const analyst = job('analyst', ['Build dashboards for operational reporting.'], {primaryJobFunction: 'data'});
+  const industry = job('industry', ['Manage a portfolio of accounts.'], {primaryJobFunction: 'sales'});
+  const qualifications = new Map([
+    [analyst.id, [{kind: 'required', text: 'Must also have two years of experience in Tableau.'}]],
+    [industry.id, [{kind: 'required', text: 'Minimum of 4 years of experience in the electrical or utility industry.'}]],
+  ]);
+  const adjacent = readProfile('Built Salesforce dashboards for sales.\nManaged a portfolio of accounts in insurance.');
+  assert.deepEqual(rankMatches([analyst, industry], adjacent, {qualifications}, today), []);
+  const direct = readProfile('Built Tableau dashboards for operational reporting.\nManaged a portfolio of accounts in the utility industry.');
+  assert.equal(rankMatches([analyst, industry], direct, {qualifications}, today).length, 2);
+});
+
+test('commercial negotiation does not establish authority to practice law', () => {
+  const posting = job('counsel', ['Negotiate commercial partner agreements and advise on DPAs.'], {
+    title: 'Commercial Counsel', primaryJobFunction: 'other',
+  });
+  const qualifications = new Map([[posting.id, [{kind: 'required', text: 'J.D. and active bar admission in good standing.'}]]]);
+  assert.deepEqual(rankMatches([posting], readProfile('Negotiated commercial agreements with vendors.'),
+    {qualifications}, today), []);
+  const counsel = readProfile('Negotiated commercial agreements and advised on privacy law.\nActive bar admission in good standing.');
+  assert.equal(rankMatches([posting], counsel, {qualifications}, today)[0].job.id, posting.id);
+});
+
+test('wrapped résumé text retains its work object and preserves explicit bullets', () => {
+  const profile = readProfile('Led an initiative involving business stakeholders and the field sales organization to improve\n'
+    + 'sales forecasting.\nManaged multiple customer projects through delivery and implementation over three years\n'
+    + '• collaborated with vendors');
+  assert.equal(profile.facts.length, 3);
+  assert.match(profile.facts[0].fact, /improve sales forecasting\.$/);
+  assert.equal(profile.facts[2].fact, 'collaborated with vendors');
 });
 
 test('an explicit lack of a credential is a gap, while leading a project does not prove people management', () => {
@@ -115,12 +216,22 @@ test('an explicit lack of a credential is a gap, while leading a project does no
 test('missing employer requirements remain uncertain and title-only listings never pad the results', () => {
   const profile = readProfile('Coordinated freight deliveries.');
   const results = rankMatches([
-    job('evidence-only', ['Coordinate shipments.']),
+    job('evidence-only', ['Coordinate freight deliveries.']),
     job('title-only', [], {functionContext: undefined, title: 'Freight logistics manager'}),
   ], profile, {}, today);
   assert.equal(results.length, 1);
   assert.equal(results[0].category, 'Needs verification');
   assert.deepEqual(results[0].requirements, []);
+});
+
+test('one broad transfer signal is insufficient when required qualifications are unavailable', () => {
+  const profile = readProfile('Managed vendor partnerships.\nBuilt sales forecasts.');
+  const jobs = [
+    job('loose', ['Develop strategic partnerships.']),
+    job('related', ['Develop strategic partnerships.', 'Build sales forecasts.']),
+  ];
+  const matches = rankMatches(jobs, profile, {}, today);
+  assert.deepEqual(matches.map(result => result.job.id), ['related']);
 });
 
 test('current verified catalog rules apply and strict state selection excludes unknown remote eligibility', () => {
@@ -149,18 +260,12 @@ test('current verified catalog rules apply and strict state selection excludes u
     ['verified-wa']);
 });
 
-test('ranking returns at most 20 unique jobs and feedback can be revised without changing rank', () => {
-  const profile = readProfile('Created financial reports.\nPrepared financial statements.');
-  const jobs = Array.from({length: 25}, (_, i) => job(`accounting-${i}`, ['Prepare financial statements.']));
+test('ranking returns at most 20 unique jobs in a deterministic order', () => {
+  const profile = readProfile('Prepared financial statements.\nPerformed inventory reconciliation.');
+  const jobs = Array.from({length: 25}, (_, i) => job(`accounting-${i}`, ['Prepare financial statements.', 'Perform inventory reconciliation.']));
   const matches = rankMatches([...jobs, jobs[0]], profile, {}, today);
   assert.equal(matches.length, 20);
   assert.equal(new Set(matches.map(result => result.job.id)).size, 20);
-  const feedback = new Map([[matches[0].job.id, {label: 'Maybe', reason: 'Check seniority'}]]);
-  assert.equal(summarizeFeedback(matches, feedback).counts.Maybe, 1);
-  feedback.set(matches[0].job.id, {label: 'Relevant', beyondTitle: true});
-  assert.deepEqual(summarizeFeedback(matches, feedback), {
-    counts: {Relevant: 1, Maybe: 0, 'Not Relevant': 0}, topFiveRelevant: 1, beyondTitleRelevant: 1, reviewed: 1,
-  });
   assert.deepEqual(rankMatches(jobs, profile, {}, today), matches);
 });
 
