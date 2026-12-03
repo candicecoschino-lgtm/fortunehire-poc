@@ -21,6 +21,8 @@ BOARDS = {
     "clickhouse": (ASHBY, "clickhouse", "ClickHouse", "clickhouse.com"),
     "grafana-labs": (GREENHOUSE, "grafanalabs", "Grafana Labs", "grafana.com"),
     "tailscale": (GREENHOUSE, "tailscale", "Tailscale", "tailscale.com"),
+    "ashby": (ASHBY, "Ashby", "Ashby", "www.ashbyhq.com"),
+    "huntress": (GREENHOUSE, "huntress", "Huntress Labs", "www.huntress.com"),
     "cresta": (GREENHOUSE, "cresta", "Cresta", "cresta.com"),
     "chime": (GREENHOUSE, "chime", "Chime Financial, Inc", "chime.com"),
     "reddit": (GREENHOUSE, "reddit", "Reddit", "redditinc.com"),
@@ -198,7 +200,7 @@ def discover(client, client_factory):
         if not isinstance(rows, list) or (data.get("meta") or {}).get("total") != len(rows):
             raise ValueError("Incomplete public Greenhouse job inventory")
         for row in rows:
-            if company in ("grafana-labs", "tailscale") and not greenhouse_us_location(company, row):
+            if company in ("grafana-labs", "tailscale", "huntress") and not greenhouse_us_location(company, row):
                 continue
             req = str(row.get("id", ""))
             url = greenhouse_role_url(row.get("absolute_url", ""), company, req)
@@ -220,6 +222,8 @@ def discover(client, client_factory):
         if company == "temporal":
             hints = US_HINTS | {"united states (remote)", "san francisco, california", "seattle, washington",
                                 "atlanta, georgia", "chicago, illinois"}
+        if company == "ashby":
+            hints = {"remote - us"}
         if company == "clickhouse":
             hints = CLICKHOUSE_US_METROS | set(map(str.casefold, CLICKHOUSE_US_REGIONS))
         for row in rows:
@@ -231,7 +235,7 @@ def discover(client, client_factory):
                 found[req] = f"https://{host}/{board}/{req}"
     if not found:
         raise ValueError("No verified employer job links in ATS inventory")
-    client.board_postings_observed = len(rows) if company in ("clickhouse", "grafana-labs", "tailscale") else None
+    client.board_postings_observed = len(rows) if company in ("clickhouse", "grafana-labs", "tailscale", "ashby", "huntress") else None
     client.discovery_dates = dates
     client.discovery_limited = True
     client.discovery_warnings = []
@@ -285,6 +289,8 @@ def cribl_matches_role(body, row):
 
 def greenhouse_us_location(company, row):
     label = ((row.get("location") or {}).get("name") or "").strip()
+    if company == "huntress":
+        return label in ("United States of America", "Remote US")
     if company == "grafana-labs":
         return label == "United States (Remote)"
     return label == "Remote (United States)" or bool(re.fullmatch(r"(?:Remote|Hybrid) \(.+, .+, United States\)", label))
@@ -294,7 +300,16 @@ def greenhouse_board_worksite(source, company, row):
     if not greenhouse_us_location(company, row):
         return
     label = row["location"]["name"].strip()
-    if label.startswith("Hybrid"):
+    if company == "huntress":
+        # Some country labels omit work arrangement. Require the detailed role's
+        # own location declaration, not the employer's remote-first boilerplate.
+        lines = (line for node in Document(source["description"]).nodes if node["tag"] in ("p", "div", "li")
+                 for line in text(node).splitlines())
+        declared = any(re.fullmatch(r"Location:\s*Remote US", line.strip(), re.I) for line in lines)
+        if label == "Remote US" or declared:
+            source.update(jobLocationType="TELECOMMUTE", _verifiedUsRemoteLocation=True,
+                          applicantLocationRequirements=[{"@type": "Country", "name": "United States"}])
+    elif label.startswith("Hybrid"):
         city, region, _ = label.removeprefix("Hybrid (").removesuffix(")").rsplit(", ", 2)
         source.update(jobLocationType="HYBRID", jobLocation=[
             {"address": {"addressCountry": "US", "addressLocality": city, "addressRegion": region}},
@@ -364,7 +379,7 @@ def greenhouse_source(body, row, company, req, url):
         "description": html.unescape(row.get("content") or ""),
         "_adapter": "greenhouse-public-first-published",
     }
-    if company in ("grafana-labs", "tailscale"):
+    if company in ("grafana-labs", "tailscale", "huntress"):
         greenhouse_board_worksite(source, company, row)
     if company in ("chainguard", "cribl"):
         greenhouse_remote_location(source, company, labels)
@@ -497,13 +512,20 @@ def ashby_source(body, company, req, url, ramp_posting=None):
             ramp_locations(row, ramp_posting, url, req)
     if company == "supabase":
         supabase_location(row, posting)
+    if company == "ashby":
+        location = posting.get("locationName")
+        remote = posting.get("workplaceType") == "Remote"
+        if remote and location == "Remote - US":
+            row["_verifiedUsRemoteLocation"] = True
+        elif remote and location:
+            row["_remoteLocationNote"] = "Employer location: " + location
     if company == "clickhouse":
         clickhouse_worksite(row, posting)
     if company == "temporal":
         label = str(posting.get("locationName") or "").strip()
         if posting.get("workplaceType") == "Remote" and label and label != "United States (Remote)":
             row["_remoteLocationNote"] = "Employer location: " + label
-    if company == "temporal" or not row.get("jobLocationType"):
+    if company in ("temporal", "ashby") or not row.get("jobLocationType"):
         # Temporal emits TELECOMMUTE on some office-based postings. The
         # exact posting's workplace field distinguishes remote from hybrid.
         kind = {"OnSite":"ON_SITE", "Hybrid":"HYBRID", "Remote":"TELECOMMUTE"}.get(posting.get("workplaceType"))
@@ -529,7 +551,7 @@ def fetch(client, url, body):
         if source is None:
             return 404, ""  # A matching posting explicitly marked unlisted.
         status, application = client.get(url.rstrip("/") + "/application")
-        if company in ("supabase", "temporal", "clickhouse") and status in (404, 410):
+        if company in ("supabase", "temporal", "clickhouse", "ashby") and status in (404, 410):
             return status, ""
         if status != 200:
             raise ValueError("Public Ashby application unavailable")

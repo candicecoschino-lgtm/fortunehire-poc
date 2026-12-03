@@ -59,6 +59,34 @@ def greenhouse_detail(**fields):
 
 
 class RequestedAtsFeedTests(TestCase):
+    def test_huntress_uses_the_role_location_inside_a_multiline_header(self):
+        url = "https://job-boards.greenhouse.io/huntress/jobs/12345"
+        role = '<h1>Synthetic role</h1><form id="application-form" action="/huntress/jobs/12345"></form>'
+        for content, is_remote in (
+            ("<p>Reports to: Engineering<br>Location: Remote US<br>Compensation: unknown</p>", True),
+            ("<p>Huntress is a remote-first company.</p>", False),
+        ):
+            with self.subTest(is_remote=is_remote):
+                detail = greenhouse_detail(company_name="Huntress Labs", absolute_url=url,
+                                            location={"name": "United States of America"}, content=content)
+                row = ats.greenhouse_source(role, detail, "huntress", "12345", url)
+                self.assertEqual(row.get("jobLocationType") == "TELECOMMUTE", is_remote)
+
+    def test_ashby_us_route_requires_exact_employer_and_application_identity(self):
+        url = f"https://jobs.ashbyhq.com/Ashby/{ASHBY_ID}"
+        detail = ashby_page("ashby", locationName="Remote - US", workplaceType="Remote",
+                            schema_fields={"jobLocation": [],
+                                           "applicantLocationRequirements":{"@type":"Country","name":"United States"}})
+        client = Mock(host=ats.ASHBY, ats_company="ashby")
+        client.get.return_value = (200, detail)
+        _, body = public_fetch(client, url, Mock())
+        job = collector.normalize_posting(body, url, "ashby", NOW)
+        self.assertEqual((job["arrangement"], job["remoteScope"]), ("remote", "nationwide"))
+        self.assertEqual([call.args[0] for call in client.get.call_args_list], [url, url + "/application"])
+        client.get.side_effect = [(200, detail), (200, ashby_page("ashby", id="another"))]
+        with self.assertRaisesRegex(ValueError, "Conflicting Ashby application"):
+            public_fetch(client, url, Mock())
+
     def test_grafana_preserves_est_only_without_claiming_nationwide_eligibility(self):
         url = "https://job-boards.greenhouse.io/grafanalabs/jobs/12345"
         detail = greenhouse_detail(company_name="Grafana Labs", absolute_url=url,

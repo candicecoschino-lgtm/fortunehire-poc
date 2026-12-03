@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "method": "Official employer career-page, sitemap, and public-search checks; bounded employer pilot.",
   "jobs": [
     {
@@ -26019,6 +26019,171 @@
       "jobFunctionReviewRequired": true,
       "jobFunctionEvidence": [
         "US-Business Pro"
+      ]
+    },
+    {
+      "id": "ashby-43417a55-d261-4351-9841-7d15551a91b9",
+      "companyId": "ashby",
+      "requisitionId": "43417a55-d261-4351-9841-7d15551a91b9",
+      "identifierType": "posting-id",
+      "title": "Community Lead & Talent Acquisition Advisor - AMER",
+      "url": "https://jobs.ashbyhq.com/Ashby/43417a55-d261-4351-9841-7d15551a91b9",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Lead AMER Community Events",
+          "Partner cocktail events or roundtables co-hosted with local ecosystem players.",
+          "Build and nurture relationships with TA leaders.",
+          "Partner with Event Ops on venue selection, invites, and post-event recaps.",
+          "Drive improvement and reimagine how we can show up in a very meaningful way for the community.",
+          "Drive Customer Education",
+          "Design and lead live sessions that help customers activate key Ashby features and keep customers ahead on key TA trends and topics",
+          "Partner with CS and Product Marketing teams on the Ashby Hidden Gems program",
+          "Develop and distribute product tips, dashboards, and templates to increase customer sophistication",
+          "Develop onboarding and enablement loops for ACE (Ashby Customer Expert) events.",
+          "Partner with GTM teams on prospect and customer onsite visits.",
+          "Recruiter Screen with Michelle - 30 minutes"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-12-04",
+      "closesAt": null,
+      "reviewedAt": "2026-12-04",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-04T12:08:16.276393+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "d2e90737452545a81e8aa8736e7f5fb0bcbd60eae5bf67ecb69dbe0559dffa30",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "originalPostedAt": "2026-11-30",
+      "primaryJobFunction": "hr",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Community Lead & Talent Acquisition Advisor - AMER"
+      ]
+    },
+    {
+      "id": "ashby-54714e14-7cbc-4402-b8d4-c0a2dae97299",
+      "companyId": "ashby",
+      "requisitionId": "54714e14-7cbc-4402-b8d4-c0a2dae97299",
+      "identifierType": "posting-id",
+      "title": "Head of Mid Market Sales, Americas",
+      "url": "https://jobs.ashbyhq.com/Ashby/54714e14-7cbc-4402-b8d4-c0a2dae97299",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-12-04",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-04T12:08:16.276393+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "298844e66906a5a6bfa0aad20796959b6c90e12bd13b8a19db5ff942f590cfdb",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "sales",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Head of Mid Market Sales, Americas"
+      ]
+    },
+    {
+      "id": "ashby-dd3601fc-3a21-467b-aaff-43fceb65864b",
+      "companyId": "ashby",
+      "requisitionId": "dd3601fc-3a21-467b-aaff-43fceb65864b",
+      "identifierType": "posting-id",
+      "title": "SMB Customer Success Manager - Americas",
+      "url": "https://jobs.ashbyhq.com/Ashby/dd3601fc-3a21-467b-aaff-43fceb65864b",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Building an in-app onboarding experience using Amplitude",
+          "Building retention best practices into our engagement with customers that extend well beyond just onboarding",
+          "Recruiting Operations & Professional Services"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-24",
+      "closesAt": null,
+      "reviewedAt": "2026-12-04",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-04T12:08:16.276393+00:00",
+      "collectionMethod": "ashby-public-jobposting",
+      "sourceHash": "f60dd77cc3366cc1e44390b1005b05bcc5f4a1726f89fbb21d40cf93570a9596",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "success",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "SMB Customer Success Manager - Americas"
       ]
     },
     {
@@ -192290,6 +192455,291 @@
       ]
     },
     {
+      "id": "huntress-100436",
+      "companyId": "huntress",
+      "requisitionId": "100436",
+      "identifierType": "requisition",
+      "title": "Procurement Specialist",
+      "url": "https://job-boards.greenhouse.io/huntress/jobs/8206934003",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": {
+        "text": "Compensation Range: $100,000 to $115,000 base plus bonus and equity",
+        "scopeStates": [],
+        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Maintain accurate supplier, catalog, contract, and other master data in the procurement system, and resolve data quality issues before they create downstream problems.",
+          "Coordinate upcoming software and SaaS renewals with stakeholders, including executives, and prepare the information needed to support timely, well-informed decisions.",
+          "Partner with suppliers and internal teams to negotiate favorable terms, identify savings opportunities, and protect the quality and business value of purchased products and services.",
+          "Stock options for all full-time employees"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Accounting"
+      },
+      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-12-03",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-03T22:54:59.386104+00:00",
+      "collectionMethod": "greenhouse-public-first-published",
+      "sourceHash": "1710a975a4faf98ff939cf6b7de2b73aa5265c6bcda6b3a5c45418e0bb33702f",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "procurement",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Procurement Specialist"
+      ]
+    },
+    {
+      "id": "huntress-100448",
+      "companyId": "huntress",
+      "requisitionId": "100448",
+      "identifierType": "requisition",
+      "title": "Principal Data Architect",
+      "url": "https://job-boards.greenhouse.io/huntress/jobs/8210508003",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": {
+        "text": "Compensation: $215,000 to $240,000 base plus bonus and equity",
+        "scopeStates": [],
+        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Lead our most complex initiatives end to end while staying hands-on: prototyping, writing production code, and taking on the highest-risk components yourself.",
+          "Lead the redesign of our governance controls, partnering with Security and business stakeholders so they’re enforceable without becoming a bottleneck.",
+          "Stock options for all full-time employees"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "BI"
+      },
+      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-12-01",
+      "closesAt": null,
+      "reviewedAt": "2026-12-03",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-03T22:54:59.386104+00:00",
+      "collectionMethod": "greenhouse-public-first-published",
+      "sourceHash": "0aefaa150293f5397031973a63f93b620d3ab7fb3c58320b371926710679afd2",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Principal Data Architect"
+      ]
+    },
+    {
+      "id": "huntress-100458",
+      "companyId": "huntress",
+      "requisitionId": "100458",
+      "identifierType": "requisition",
+      "title": "Senior Manager, Governance, Risk & Compliance",
+      "url": "https://job-boards.greenhouse.io/huntress/jobs/8219501003",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": {
+        "text": "Compensation Range: $194,000 to $215,000 base plus bonus and equity",
+        "scopeStates": [],
+        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "You'll lead a small team of GRC analysts across US and European time zones and own the function's strategy, roadmap, budget, and hiring.",
+          "Lead and grow the GRC team: hire, hold regular 1:1s, keep a development plan for each analyst, and coach them toward their next level.",
+          "Track deals lost or stalled over compliance gaps, and use that data to decide which certifications come next and to make the case for headcount and tooling.",
+          "Advise leaders on regulatory and third-party risk before they commit to a new region, vendor, or product, and run the third-party risk program behind that advice.",
+          "Stock options for all full-time employees"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Product Security"
+      },
+      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-12-02",
+      "closesAt": null,
+      "reviewedAt": "2026-12-03",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-03T22:54:59.386104+00:00",
+      "collectionMethod": "greenhouse-public-first-published",
+      "sourceHash": "6b8de3ef832eb63b7b8740fb13ab735b412c893253604d816264cb0043b62d6f",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "other",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "low",
+      "jobFunctionReviewRequired": true,
+      "jobFunctionEvidence": [
+        "Senior Manager, Governance, Risk & Compliance"
+      ]
+    },
+    {
+      "id": "huntress-100459",
+      "companyId": "huntress",
+      "requisitionId": "100459",
+      "identifierType": "requisition",
+      "title": "Employer Branding Manager",
+      "url": "https://job-boards.greenhouse.io/huntress/jobs/8219554003",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": {
+        "text": "Compensation Range: $130,000 to $160,000 base plus bonus and equity",
+        "scopeStates": [],
+        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Lead a global employer brand strategy and quarterly roadmap connected to hiring priorities across Engineering, ThreatOps, Product, and Go-To-Market teams.",
+          "Build an authentic content engine across written, visual, video, social, employer review, and community channels that showcases the people and work behind Huntress.",
+          "Create and scale an employee advocacy program, talent community strategy, event presence, and candidate nurture campaigns that strengthen passive and active pipelines.",
+          "Stock options for all full-time employees"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Recruiting"
+      },
+      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-30",
+      "closesAt": null,
+      "reviewedAt": "2026-12-03",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-03T22:54:59.386104+00:00",
+      "collectionMethod": "greenhouse-public-first-published",
+      "sourceHash": "3296b581395ea4398c6ae63d63b1052f88586d2c193e6d95b0ad4935ac1e1c8e",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "marketing",
+      "jobFunctionBasis": "responsibilities",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Lead a global employer brand strategy and quarterly roadmap connected to hiring priorities across Engineering, ThreatOps, Product, and Go-To-Market teams."
+      ]
+    },
+    {
+      "id": "huntress-1202",
+      "companyId": "huntress",
+      "requisitionId": "1202",
+      "identifierType": "requisition",
+      "title": "Channel Account Manager I, Service Providers",
+      "url": "https://job-boards.greenhouse.io/huntress/jobs/8210679003",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Not specified",
+      "salary": null,
+      "publishedPay": {
+        "text": "Compensation: $66,000 base and $44,000 commission plus equity",
+        "scopeStates": [],
+        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Maintain and reinforce Huntress’ culture",
+          "Build and maintain strong relationships with multiple contacts within assigned partner organizations",
+          "Execute a customer and partner engagement process to ensure excellent communication with our existing customers and partners",
+          "Stock options for all full-time employees"
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": "Account Management"
+      },
+      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-11-20",
+      "closesAt": null,
+      "reviewedAt": "2026-12-03",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.",
+      "checkedAt": "2026-12-03T22:54:59.386104+00:00",
+      "collectionMethod": "greenhouse-public-first-published",
+      "sourceHash": "7b3b180340c49ab4b98c607ceb96981ad6a113693b07a6eb852f667bf9d03a4d",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": ""
+      },
+      "primaryJobFunction": "success",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Channel Account Manager I, Service Providers"
+      ]
+    },
+    {
       "id": "intuit-24484",
       "companyId": "intuit",
       "requisitionId": "24484",
@@ -334364,7 +334814,7 @@
   ],
   "automation": {
     "schemaVersion": 1,
-    "attemptedAt": "2026-12-03T22:48:58.466960+00:00",
+    "attemptedAt": "2026-12-04T12:08:16.276393+00:00",
     "postingWindowDays": 14,
     "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
     "sources": {
@@ -335459,6 +335909,39 @@
         "pendingClosureChecks": 0,
         "discoveryLimited": true,
         "lastSuccessfulAt": "2026-12-03T22:48:58.466960+00:00"
+      },
+      "ashby": {
+        "discovered": 39,
+        "checked": 21,
+        "added": 1,
+        "changed": 1,
+        "closed": 0,
+        "skipped": 0,
+        "outsidePostingWindow": 18,
+        "warnings": [],
+        "errors": [],
+        "activeTracked": 3,
+        "pendingClosureChecks": 0,
+        "discoveryLimited": true,
+        "boardPostingsObserved": 74,
+        "lastSuccessfulAt": "2026-12-04T12:08:16.276393+00:00",
+        "deferredForReview": 1
+      },
+      "huntress": {
+        "discovered": 31,
+        "checked": 20,
+        "added": 5,
+        "changed": 0,
+        "closed": 0,
+        "skipped": 6,
+        "outsidePostingWindow": 9,
+        "warnings": [],
+        "errors": [],
+        "activeTracked": 5,
+        "pendingClosureChecks": 0,
+        "discoveryLimited": true,
+        "boardPostingsObserved": 50,
+        "lastSuccessfulAt": "2026-12-03T22:54:59.386104+00:00"
       }
     }
   }

@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 67 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 69 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -153,3 +153,7 @@ The existing capped refresh checks Chainguard and Cribl against public Greenhous
 ## ClickHouse, Grafana Labs, and Tailscale
 
 ClickHouse uses the employer-linked public Ashby board and exact dated roles and application forms. The separate inventory API returned HTTP 401 during onboarding and is unused. Grafana Labs and Tailscale use the employer-linked Greenhouse boards and exact applications with original first-published dates. U.S. location labels prioritize Greenhouse discovery. Exact role text can narrow country-level remote evidence to an employer region or time-zone requirement. A regional or city label alone does not establish statewide eligibility. All three use the existing ATS pacing, tracking limits, and refresh schedule.
+
+## Deel, Ashby, and Huntress
+
+Ashby embeds its own public Ashby board. Discovery uses the listed U.S. locations and exact role and application pages verify identity and posted dates. Huntress uses its employer-linked Greenhouse board and original first-published dates. A role's Remote US location verifies the work arrangement. Region and time-zone restrictions still control state eligibility. Deel’s official careers inventory links to Deel-hosted application URLs even though it carries Ashby identifiers. The portal’s crawler rules exclude the application route, so Deel remains directory-only. Existing ATS caps and refresh scheduling apply.

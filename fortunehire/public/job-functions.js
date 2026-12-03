@@ -134,6 +134,10 @@ function verifiedPortalFunction(job, duties) {
     const advertising=duties.filter(duty=>/\bcampaign concepts?\b.*\bmarketing\b|\bsupporting (?:priority )?advertisers\b/i.test(duty));
     if (advertising.length) return makeResult('marketing','responsibilities',advertising);
   }
+  if (job.companyId==='ashby') {
+    if (/^head of mid[- ]market sales, americas$/i.test(title.trim())) return makeResult('sales','job title',[title]);
+    if (/^head of customer education$/i.test(title.trim())) return makeResult('success','job title',[title]);
+  }
   if (job.companyId==='clickhouse' && /^corporate events manager$/i.test(title.trim())) {
     const eventMarketing=duties.filter(duty=>/\bfield marketers\b|\b(?:booths|hosted events).{0,35}activations\b/i.test(duty));
     if (eventMarketing.length) return makeResult('marketing','responsibilities',eventMarketing);
