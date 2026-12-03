@@ -41,3 +41,14 @@ test('a single persisted primary function remains filterable by stable job ID',(
  assert.equal(filterJobs([job],readJobFilters('?function=sales'),'2026-11-17').length,0);
  assert.equal(job.id,'saved-job-id');
 });
+
+
+test('onboarded employer evidence keeps event marketing and People & Talent visible',()=>{
+  const context={version:2,duties:['Support field marketers on registration and attendance targets.'],
+    requiredSkills:[],preferredSkills:[],category:''};
+  const event={companyId:'clickhouse',title:'Corporate Events Manager',functionContext:context};
+  assert.equal(jobFunctionResult(event).primaryFunction,'marketing');
+  const people={companyId:'tailscale',title:'People Services Partner, Operations & Compliance',
+    functionContext:{...context,duties:[],category:'People & Talent'}};
+  assert.equal(jobFunctionResult(people).primaryFunction,'hr');
+});

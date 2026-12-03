@@ -556,13 +556,18 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
     remote_restriction = ''
-    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl'):
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl','clickhouse','grafana-labs','tailscale'):
         from location_worksite import explicit_remote_states
         allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
         if allowed:
             eligible = sorted(set(allowed).intersection(eligible)) if eligible else allowed
         if excluded:
             eligible = sorted(set(eligible).difference(excluded))
+    if arrangement == 'remote' and company in ('clickhouse','grafana-labs','tailscale'):
+        from location_worksite import regional_remote_restriction
+        regional = regional_remote_restriction(description)
+        if regional:
+            remote_restriction = ' '.join(filter(None, (remote_restriction, regional)))
     # Generic internet/home-office requirements do not impose state residency.
     residency_restricted=bool(remote_restriction or source.get('_remoteLocationNote')) or bool(re.search(r'\bwithin\s+\d+\s+miles\b',description,re.I))
     state_words='|'.join(re.escape(s) for s in STATES.values())
@@ -1017,6 +1022,8 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification)
             if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
+            if company in ('clickhouse','grafana-labs','tailscale'):
+                result['boardPostingsObserved']=client.board_postings_observed
             if company=='stripe': result['inventory']=client.stripe_discovery
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings
             if not result['errors']:

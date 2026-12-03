@@ -60,3 +60,16 @@ def explicit_remote_states(description, state_names):
                 (excluded if is_exclusion else allowed).update(states)
                 evidence.append(match[0].strip())
     return sorted(allowed), sorted(excluded), " ".join(dict.fromkeys(evidence))
+
+
+def regional_remote_restriction(description):
+    """Preserve hard regional or time-zone limits without expanding them to states."""
+    geography = r"(?:\b(?:time\s*zones?|East Coast|West Coast|Midwest|Northeast|Southeast|Southwest|Pacific Northwest)\b|"
+    geography += r"\b(?:Eastern|Central|Mountain|Pacific|Western) (?:hours|states|U\.?S\.?|United States)\b)"
+    requirement = r"\b(?:only|must|require[sd]?|located in|based in|reside in|live in|within|limited to)\b"
+    accepts_candidates = r"\b(?:applicants?|candidates?|remote|location|live|reside|(?:be )?based|work(?:ing)? hours)\b"
+    for line in description.splitlines():
+        if len(line) <= 650 and all(re.search(pattern, line, re.I)
+                                    for pattern in (geography, requirement, accepts_candidates)):
+            return line.strip()
+    return ''

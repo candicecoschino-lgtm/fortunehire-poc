@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "88 reviewed employers, including 72 from the 2026 Fortune 500 and sixteen additional companies.",
+  "coverage": "91 reviewed employers, including 72 from the 2026 Fortune 500 and nineteen additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1480,6 +1480,75 @@
         {
           "label": "Headquarters or business address",
           "url": "https://cribl.io/blog/cribl-recognized-as-one-of-the-top-5-bay-area-best-places-to-work/"
+        }
+      ]
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "industry": "Database and Analytics Software",
+      "headquarters": {
+        "city": "San Francisco Bay Area",
+        "state": "California"
+      },
+      "careerUrl": "https://jobs.ashbyhq.com/clickhouse",
+      "profileSource": "https://clickhouse.com/company/our-story",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "ClickHouse makes real-time analytics databases and lists the San Francisco Bay Area as its U.S. headquarters.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://clickhouse.com/company/careers"
+        },
+        {
+          "label": "Company headquarters or registered address",
+          "url": "https://clickhouse.design/brand/media-kit"
+        }
+      ]
+    },
+    {
+      "id": "grafana-labs",
+      "name": "Grafana Labs",
+      "industry": "Cloud Observability Software",
+      "headquarters": {
+        "city": "New York",
+        "state": "New York"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/grafanalabs",
+      "profileSource": "https://grafana.com/ai-info/",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Grafana Labs builds monitoring, data visualization and observability software and lists New York as its headquarters.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://grafana.com/careers/"
+        },
+        {
+          "label": "Company headquarters or registered address",
+          "url": "https://grafana.com/ai-info/"
+        }
+      ]
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "industry": "Network Security Software",
+      "headquarters": {
+        "city": "Toronto",
+        "state": "Ontario"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/tailscale",
+      "profileSource": "https://tailscale.com/company",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Tailscale builds secure networking software. Its terms identify Toronto as the registered address of its founding Canadian entity.",
+      "supportingSources": [
+        {
+          "label": "Employer careers page",
+          "url": "https://tailscale.com/careers"
+        },
+        {
+          "label": "Company headquarters or registered address",
+          "url": "https://tailscale.com/legal/terms"
         }
       ]
     }
