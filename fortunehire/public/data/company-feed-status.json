@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-03",
-  "coverage": "All 85 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "coverage": "All 88 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
-    "access-restricted": 6,
+    "access-restricted": 9,
     "connected": 61,
     "paused": 1,
     "verification-needed": 17
@@ -1135,6 +1135,33 @@
       "reason": "Official Greenhouse first-published dates and exact application pages verified.",
       "nextStep": "Monitor scheduled collection, posting freshness and role coverage.",
       "officialCareerUrl": "https://job-boards.greenhouse.io/reddit",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "coinbase",
+      "company": "Coinbase",
+      "status": "access-restricted",
+      "reason": "The public Greenhouse inventory is available, but Coinbase’s exact employer application route returned HTTP 403 with a security challenge. The Greenhouse role redirects to that employer route. Earlier verified records were not available in this checkout or on GitHub.",
+      "nextStep": "Recheck the supported public route after access is restored or verify an employer-approved public feed with exact application links.",
+      "officialCareerUrl": "https://www.coinbase.com/careers/positions",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "crowdstrike",
+      "company": "CrowdStrike",
+      "status": "access-restricted",
+      "reason": "The employer-linked public Workday careers portal returned HTTP 429 before an individual position could be verified.",
+      "nextStep": "Recheck the supported public route after access is restored or verify an employer-approved public feed with exact application links.",
+      "officialCareerUrl": "https://www.crowdstrike.com/en-us/careers/",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "thomson-reuters",
+      "company": "Thomson Reuters",
+      "status": "access-restricted",
+      "reason": "The public Workday careers portal returned HTTP 429 before an individual position could be verified.",
+      "nextStep": "Recheck the supported public route after access is restored or verify an employer-approved public feed with exact application links.",
+      "officialCareerUrl": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site",
       "reviewedAt": "2026-12-03"
     }
   ]

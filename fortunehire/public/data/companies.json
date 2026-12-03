@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "85 reviewed employers, including 72 from the 2026 Fortune 500 and thirteen additional companies.",
+  "coverage": "88 reviewed employers, including 72 from the 2026 Fortune 500 and sixteen additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1411,6 +1411,63 @@
         {
           "label": "Employer careers site",
           "url": "https://redditinc.com/careers"
+        }
+      ]
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "industry": "Digital Assets and Financial Technology",
+      "headquarters": {
+        "city": "Remote-first",
+        "state": "No headquarters"
+      },
+      "careerUrl": "https://www.coinbase.com/careers/positions",
+      "profileSource": "https://www.coinbase.com/about",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Coinbase provides cryptocurrency financial services and states in its annual report that it does not maintain a headquarters.",
+      "supportingSources": [
+        {
+          "label": "Company headquarters disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"
+        }
+      ]
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike",
+      "industry": "Cybersecurity",
+      "headquarters": {
+        "city": "Austin",
+        "state": "Texas"
+      },
+      "careerUrl": "https://www.crowdstrike.com/en-us/careers/",
+      "profileSource": "https://www.crowdstrike.com/en-us/about-us/",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "CrowdStrike builds cybersecurity products and identifies Austin as its principal executive office.",
+      "supportingSources": [
+        {
+          "label": "Company headquarters disclosure",
+          "url": "https://ir.crowdstrike.com/resources/investor-faqs/"
+        }
+      ]
+    },
+    {
+      "id": "thomson-reuters",
+      "name": "Thomson Reuters",
+      "industry": "Professional Information and Software",
+      "headquarters": {
+        "city": "Toronto",
+        "state": "Ontario"
+      },
+      "careerUrl": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site",
+      "profileSource": "https://www.thomsonreuters.com/en/about-us",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Thomson Reuters describes its content and technology businesses and identifies Toronto as its headquarters.",
+      "supportingSources": [
+        {
+          "label": "Company headquarters disclosure",
+          "url": "https://www.thomsonreuters.com/en/press-releases/2023/may/thomson-reuters-takes-occupancy-of-new-downtown-toronto-centre"
         }
       ]
     }
