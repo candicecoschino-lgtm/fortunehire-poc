@@ -60,10 +60,10 @@ test('baseline logistics and eligibility do not count as qualifications while ro
   }}, [posting]);
   assert.deepEqual(qualifications.get(posting.id).map(({text}) => text), statements.slice(-2));
   const profile = readProfile('Led transportation planning for regional distribution.\nDo not have: Valid driver’s license.');
-  const [match] = rankMatches([posting], profile, {qualifications}, today);
-  assert.equal(match.gaps, 0);
+  assert.deepEqual(rankMatches([posting], profile, {qualifications}, today), []);
+  const licensed = readProfile('Led transportation planning for regional distribution.\nCommercial Driver’s License (CDL)');
+  const [match] = rankMatches([posting], licensed, {qualifications}, today);
   assert.equal(match.requirements[0].status, 'Related experience');
-  assert.equal(match.requirements[1].status, 'Unverified');
 });
 
 test('shared work across industries outranks a familiar title with unrelated duties', () => {
@@ -142,6 +142,63 @@ test('repeated résumé bullets and matching preferred tools cannot inflate rank
   assert.equal(repeated.duties.length, 1);
   assert.deepEqual(rankMatches([job('tool-only', [], {functionContext: undefined})],
     profile, {qualifications: new Map([['tool-only', [{kind: 'required', text: 'Salesforce'}]]])}, today), []);
+});
+
+test('a shared relationship or dashboard cannot substitute for regulated or scientific work', () => {
+  const clinical = job('pharmacist', ['Provide clinical consultation with a focus on client retention.'], {
+    title: 'Senior Clinical Consultant', primaryJobFunction: 'other',
+  });
+  const scientist = job('scientist', ['Build and curate scientific datasets and analyze biological data.'], {
+    title: 'Applied Scientist, Life Sciences', primaryJobFunction: 'data',
+  });
+  const account = job('account', ['Develop account plans and manage a portfolio of accounts.']);
+  const qualifications = new Map([[clinical.id, [{kind: 'required', text: 'Active, unrestricted state pharmacist license'}]]]);
+  const commercial = readProfile('Tracked revenue and client retention rates.\nBuilt Salesforce dashboards to track sales.\nManaged a portfolio of customer accounts.');
+  assert.deepEqual(rankMatches([clinical, scientist, account], commercial, {qualifications}, today)
+    .map(result => result.job.id), ['account']);
+  const pharmacist = readProfile('Delivered clinical consultation and improved formulary management.\nActive pharmacist license');
+  assert.equal(rankMatches([clinical], pharmacist, {qualifications}, today)[0].job.id, clinical.id);
+  const researcher = readProfile('Analyzed biological data and built scientific datasets for validation.');
+  assert.equal(rankMatches([scientist], researcher, {qualifications}, today)[0].job.id, scientist.id);
+});
+
+test('tracking client retention alone does not demonstrate account ownership', () => {
+  const profile = readProfile('Tracked acquisition costs and client retention across multiple sales channels.');
+  const account = job('account', ['Manage a portfolio of accounts and develop account plans.'], {primaryJobFunction: 'sales'});
+  assert.deepEqual(rankMatches([account], profile, {}, today), []);
+});
+
+test('required named tools and exclusive industry experience outweigh a dashboard overlap', () => {
+  const analyst = job('analyst', ['Build dashboards for operational reporting.'], {primaryJobFunction: 'data'});
+  const industry = job('industry', ['Manage a portfolio of accounts.'], {primaryJobFunction: 'sales'});
+  const qualifications = new Map([
+    [analyst.id, [{kind: 'required', text: 'Must also have two years of experience in Tableau.'}]],
+    [industry.id, [{kind: 'required', text: 'Minimum of 4 years of experience in the electrical or utility industry.'}]],
+  ]);
+  const adjacent = readProfile('Built Salesforce dashboards for sales.\nManaged a portfolio of accounts in insurance.');
+  assert.deepEqual(rankMatches([analyst, industry], adjacent, {qualifications}, today), []);
+  const direct = readProfile('Built Tableau dashboards for operational reporting.\nManaged a portfolio of accounts in the utility industry.');
+  assert.equal(rankMatches([analyst, industry], direct, {qualifications}, today).length, 2);
+});
+
+test('commercial negotiation does not establish authority to practice law', () => {
+  const posting = job('counsel', ['Negotiate commercial partner agreements and advise on DPAs.'], {
+    title: 'Commercial Counsel', primaryJobFunction: 'other',
+  });
+  const qualifications = new Map([[posting.id, [{kind: 'required', text: 'J.D. and active bar admission in good standing.'}]]]);
+  assert.deepEqual(rankMatches([posting], readProfile('Negotiated commercial agreements with vendors.'),
+    {qualifications}, today), []);
+  const counsel = readProfile('Negotiated commercial agreements and advised on privacy law.\nActive bar admission in good standing.');
+  assert.equal(rankMatches([posting], counsel, {qualifications}, today)[0].job.id, posting.id);
+});
+
+test('wrapped résumé text retains its work object and preserves explicit bullets', () => {
+  const profile = readProfile('Led an initiative involving business stakeholders and the field sales organization to improve\n'
+    + 'sales forecasting.\nManaged multiple customer projects through delivery and implementation over three years\n'
+    + '• collaborated with vendors');
+  assert.equal(profile.facts.length, 3);
+  assert.match(profile.facts[0].fact, /improve sales forecasting\.$/);
+  assert.equal(profile.facts[2].fact, 'collaborated with vendors');
 });
 
 test('an explicit lack of a credential is a gap, while leading a project does not prove people management', () => {

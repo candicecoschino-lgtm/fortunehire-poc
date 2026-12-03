@@ -11,14 +11,22 @@ const activities = {
   'Project delivery': /\b(?:project (?:plans?|delivery|milestones?|schedules?|timelines?)|coordinat\w* (?:\w+ ){0,3}(?:projects?|milestones?)|led (?:\w+ ){0,3}(?:projects?|initiatives)|cross-functional (?:projects?|delivery))\b/i,
   'Process improvement': /\b(?:process improvement|continuous improvement|workflow (?:improvement|redesign|optimization)|improv\w* (?:\w+ ){0,3}(?:processes|workflows|cycle time)|reduc\w* (?:\w+ ){0,3}(?:bottlenecks|rework|cycle times?)|standardiz\w* (?:\w+ ){0,3}(?:processes|workflows|procedures)|streamlin\w* (?:\w+ ){0,3}(?:processes|workflows|operations))\b/i,
   'Technology rollout and adoption': /\b(?:(?:software|systems?|technology|platform|CRM) rollout|technology adoption|product adoption|platform adoption|user adoption|customer adoption|roll(?:ed|ing)? out (?:\w+ ){0,4}(?:software|tools?|systems?|platforms?|CRM|technology)|implement\w* (?:\w+ ){0,4}(?:software|platforms?|CRM|systems?)|change management|go-live readiness)\b/i,
-  'Customer relationship ownership': /\b(?:(?:customer|client|account) (?:relationships?|retention|renewals?|outcomes?)|account (?:plans?|portfolios?)|business reviews? (?:with|for) (?:customers?|clients?)|manag\w* (?:\w+ ){0,3}(?:customer|client) accounts?)\b/i,
+  'Customer relationship ownership': /\b(?:own\w*|manag\w*|build\w*|built|develop\w*|maintain\w*|improv\w*|grow\w*|grew|lead\w*|led|retain\w*)\s+(?:(?:a|the|existing|key|strategic|strong|long[- ]term|ongoing|internal|external|your|all|overall|day-to-day|direct|our|and|with)\s+){0,6}(?:(?:customer|client|account) (?:relationships?|accounts?|retention|renewals?|outcomes?)|account (?:plans?|portfolios?)|(?:portfolio|book) of (?:customer |client )?accounts?)\b|\b(?:own|lead|conduct|ran|conducted|led)\s+(?:quarterly )?business reviews?\s+(?:with|for)\s+(?:customers?|clients?)\b/i,
+  'Commercial partnerships': /\b(?:manage|managed|build|built|lead|led|grow|grew|develop|developed|own|owned)\b.{0,45}\b(?:partner ecosystems?|partner portfolios?|strategic partnerships?|vendor partnerships?|broker partnerships?|commercial partnerships?|co-selling|joint go-to-market)\b|\bnegotia\w*\b.{0,40}\b(?:partner agreements?|commercial agreements?)\b/i,
   'Sales execution': dutyRules.sales,
   'Sales leadership': /\b(?:lead\w*|led|manag\w*|oversaw|coach\w*|supervis\w*|build\w*|built|develop\w*)\b.{0,65}\b(?:sales teams?|sales managers?|sales reps?|sales representatives?|sales agents?|account executives?|licensed agents?)\b/i,
-  'Revenue operations': /\b(?:revenue operations|sales operations|sales forecast\w*|revenue forecast\w*|quota planning|pipeline forecast\w*|pipeline management|lead rout\w*|sales performance|sales analytics|sales reporting)\b/i,
+  'Revenue operations': /\b(?:revenue operations|sales operations|sales forecast\w*|revenue forecast\w*|quota planning|pipeline forecast\w*|pipeline management|lead rout\w*|sales performance|sales analytics|sales reporting|sales funnel metrics?|pipeline health|pipeline reviews?|territory and coverage models?)\b|\bforecasting\b.{0,45}\b(?:pipeline|sales|revenue)\b/i,
   'CRM administration': /\b(?:custom fields|CRM workflows?|CRM configuration|CRM administration|Salesforce Data Loader|CRM data integrity)\b/i,
   'Service onboarding': /\b(?:(?:customer|client|user|merchant|partner) onboarding|onboard\w* (?:\w+ ){0,3}(?:customers?|clients?|users?|merchants?|partners?)|implementation plans?)\b/i,
   'Operational performance': /\b(?:operational (?:metrics|performance|KPIs?)|performance metrics|key performance indicators|track\w* (?:\w+ ){0,3}(?:KPIs?|metrics|service levels?)|manag\w* (?:\w+ ){0,3}(?:daily operations|workflows|service levels?))\b/i,
   'Inventory and logistics': /\b(?:inventory (?:management|control|reconciliation|planning)|reconcil\w* (?:\w+ ){0,3}(?:inventory|stock)|coordinat\w* (?:\w+ ){0,3}(?:shipments?|deliveries|freight)|material planning|transportation planning)\b/i,
+  'Marketing': /\b(?:plan\w*|lead\w*|led|develop\w*|launch\w*|deliver\w*|manage\w*|execut\w*|creat\w*|design\w*|optimiz\w*)\s+(?:[\w-]+\s+){0,3}(?:campaigns?|demand generation|brand strategy|campaign materials?|marketing programs?|co-branded webinars?)\b/i,
+  'Legal practice': /\b(?:advis\w*|counsel\w*|interpret\w*|draft\w*|review\w*|negotia\w*)\b.{0,75}\b(?:legal risks?|legal opinions?|legal terms?|contractual terms?|MSAs|DPAs|privacy law|regulatory filings|litigation|pleadings|legal (?:advice|counsel))\b/i,
+  'Clinical consulting': /\b(?:clinical (?:consultation|consulting|advisory|account management)|formulary (?:management|strategy|compliance)|(?:clinical|hospital|ambulatory|inpatient) (?:EHR|electronic health record) (?:consulting|implementations?|workflows?|integrations?)|(?:pharmacy practice|medication adherence) (?:programs?|experience))\b/i,
+  'Scientific research': /\b(?:conduct\w*|design\w*|perform\w*|publish\w*|analy[sz]\w*|lead\w*|led|develop\w*|validat\w*)\b.{0,70}\b(?:scientific research|original research|laboratory experiments?|clinical research trials?|genomic data|biological data|chemical data|molecular assays?|experimental protocols?)\b/i,
+  'Health economics and reimbursement': /\b(?:develop\w*|design\w*|manage\w*|lead\w*|led|model\w*|evaluat\w*|implement\w*)\b.{0,70}\b(?:health economics|payer reimbursement polic(?:y|ies)|market access strateg(?:y|ies)|pharmacoeconomic (?:models?|studies)|payment policy)\b/i,
+  'Electrical infrastructure': /\b(?:design\w*|lead\w*|led|deliver\w*|sell\w*|sold|deploy\w*|operat\w*|maintain\w*|engineer\w*|manage\w*|manag(?:ed|ing))\b.{0,85}\b(?:electrical systems?|power distribution|power stability|medium voltage|grid infrastructure|battery energy storage|uninterruptible power suppl(?:y|ies))\b/i,
+  'Cost analysis': /\b(?:analy[sz]\w*|estimat\w*|forecast\w*|model\w*|manag\w*|monito\w*|track\w*|assess\w*)\b.{0,65}\b(?:unit costs?|project costs?|cost overruns?|cost curves?|budget variances?|change order costs?|cost baselines?|cost control)\b/i,
   'Quality assurance': /\b(?:quality (?:audits?|assurance|control|checks?)|root cause analysis|corrective actions?|inspect\w* (?:\w+ ){0,3}(?:equipment|products?|components?))\b/i,
   'Budget oversight': /\b(?:budget (?:planning|management|tracking|variance)|manag\w* (?:\w+ ){0,4}budgets?|forecast\w* (?:\w+ ){0,3}(?:costs?|expenses|spend))\b/i,
   'Safety procedures': /\b(?:safety (?:audits?|inspections?|training|procedures)|hazard assessments?|incident investigations?)\b/i,
@@ -28,12 +36,12 @@ const activities = {
 const technicalActivities = {
   data: 'Data and analysis', it: 'IT systems',
   healthcare: 'Clinical care', engineering: 'Engineering design and validation',
-  finance: 'Financial operations', success: 'Customer relationship ownership',
+  finance: 'Financial operations',
   healthcareAdmin: 'Healthcare administration', hr: 'Human resources', service: 'Customer support',
   product: 'Product management', procurement: 'Procurement', trades: 'Skilled trades',
   manufacturing: 'Manufacturing', research: 'Research', logistics: 'Inventory and logistics',
   legal: 'Legal work', cyber: 'Security operations',
-  marketing: 'Marketing', communications: 'Communications', creative: 'Design and creative production',
+  communications: 'Communications', creative: 'Design and creative production',
 };
 
 const action = /\b(?:accountable|responsible|led|built|ran|grew|oversaw|taught|drove|wrote|tracked|deployed|trained|coached|managed|improved|launched|implemented|administered|designed|developed|delivered|supervised|organized|coordinated|supported|analyzed|reconciled|prepared|maintained|reduced|increased|created|operated|performed|standardized|mentored|negotiated|resolved|inspected|audited|owned|tested|executed|forecasted|processed|conducted|facilitated|partnered|worked|assessed|reported|rolling out|onboarded)\b/i;
@@ -69,17 +77,46 @@ const roleActivities = {
   data: ['Data and analysis'],
   engineering: ['Engineering design and validation'],
   healthcare: ['Clinical care'],
-  legal: ['Legal work'],
+  legal: ['Legal work', 'Legal practice'],
   trades: ['Skilled trades'],
   research: ['Research'],
   sales: ['Sales execution', 'Sales leadership', 'Revenue operations', 'Customer relationship ownership'],
-  success: ['Customer relationship ownership', 'Service onboarding', 'Technology rollout and adoption'],
+  success: ['Customer relationship ownership', 'Service onboarding', 'Technology rollout and adoption', 'Commercial partnerships'],
   marketing: ['Marketing'],
-  finance: ['Financial operations', 'Budget oversight'],
+  finance: ['Financial operations', 'Cost analysis'],
   logistics: ['Inventory and logistics'],
   projects: ['Project delivery'],
   operations: ['Operational performance', 'Process improvement'],
 };
+
+const titleActivities = [
+  [/\b(?:counsel|attorney|lawyer)\b/i, ['Legal work', 'Legal practice']],
+  [/\bclinical consultant\b/i, ['Clinical consulting']],
+  [/\b(?:applied|research|clinical|principal|staff|senior) scientist\b/i, ['Scientific research', 'Research']],
+  [/\b(?:health economics|health economist)\b/i, ['Health economics and reimbursement']],
+  [/\b(?:power stability|electrical systems director|director.{0,60}electrical systems)\b/i, ['Electrical infrastructure']],
+  [/\b(?:cost analyst|cost engineer|cost estimator)\b/i, ['Cost analysis']],
+  [/\b(?:GTM|go-to-market|revenue|sales) (?:strategy and |strategy & )?operations\b/i, ['Revenue operations']],
+  [/\bpartnerships?\b.*\b(?:lead|director|manager)\b|\b(?:lead|director|manager)\b.*\bpartnerships?\b/i,
+    ['Commercial partnerships']],
+  [/\bprogram(?:me)? (?:management advisor|manager|director)\b/i, ['Project delivery']],
+  [/\bVMware\b|\bvSphere\b/i, ['IT systems']],
+  [/\b(?:salesforce|software|full[- ]?stack|back[- ]?end|front[- ]?end|application)\s+(?:developer|engineer)\b/i,
+    ['Software engineering']],
+];
+
+const licenseTypes = [
+  [/\b(?:bar admission|bar membership|licensed attorney|admi\w+ to (?:the )?bar)\b/i,
+    /\b(?:active bar (?:admission|membership)|admitted to (?:the )?bar|licensed attorney|bar member in good standing)\b/i],
+  [/\bpharmacist\b/i, /\b(?:licensed|registered) pharmacist\b|\bpharmacist licen[cs]e\b|^RPh$/i],
+  [/\b(?:registered nurse|RN)\b/i, /\b(?:RN|registered nurs(?:e|ing)) licen[cs]e\b|\blicensed registered nurse\b|^RN$/i],
+  [/\b(?:LPN|licensed practical nurs(?:e|ing))\b/i, /\b(?:LPN licen[cs]e|licensed practical nurse)\b|^LPN$/i],
+  [/\b(?:CDL|commercial driver)\b/i, /\b(?:CDL|commercial driver[’']?s? licen[cs]e)\b/i],
+];
+const mandatoryExperience = /\b(?:must (?:also )?have|minimum (?:of )?|\d+\+?\s+years?)\b/i;
+const capitalEquipmentSales = /\bcapital equipment (?:transactions?|sales|deals?)\b/i;
+const namedIndustry = /\b(?:in|within) the ([a-z-]+(?: [a-z-]+){0,4}) industr(?:y|ies)\b/i;
+const exclusiveIndustry = /\bonly candidates with experience in (?:the following industries\s+will be considered\s*:|the following industries\s*:)/i;
 
 const genericPhrases = new Set(['best practices', 'equivalent practical', 'equivalent professional',
   'oral communication', 'written communication', 'attention detail', 'fast paced', 'high school']);
@@ -109,11 +146,26 @@ function concepts(text) {
   return [...matches];
 }
 
+function profileLines(text) {
+  const lines = [];
+  for (const raw of text.slice(0, MAX_PROFILE_LENGTH).replace(/•/g, '\n• ').split(/\r?\n|\r/u)) {
+    const line = raw.trim();
+    const previous = lines.at(-1);
+    if (previous && previous.length > 60 && !/[.!?;:]$/.test(previous)
+        && /^[a-z]/.test(line) && !action.test(line.split(/\s+/, 1)[0])) {
+      lines[lines.length - 1] = previous + ' ' + line;
+    } else {
+      lines.push(line);
+    }
+  }
+  return lines;
+}
+
 export function readProfile(text) {
   const facts = [];
   const knownGaps = new Set();
-  for (const line of text.slice(0, MAX_PROFILE_LENGTH).split(/[\r\n•]+/u)) {
-    const fact = line.replace(/^[-*\s]+/, '').trim().slice(0, 500);
+  for (const line of profileLines(text)) {
+    const fact = line.replace(/^[-*•\s]+/, '').trim().slice(0, 500);
     if (fact.length < 5 || ignoreLine.test(fact)) continue;
     const gap = fact.match(/^do not have:\s*(.+)/i);
     if (gap) {
@@ -209,11 +261,9 @@ function qualificationStatus({text, types = []}, profile) {
 }
 
 function coreActivities(job, postings) {
-  // Catalog classifications can miss specialist titles or classify infrastructure as software.
-  if (/\b(?:VMware|vSphere)\b/i.test(job.title)) return ['IT systems'];
-  if (/\b(?:salesforce|software|full[- ]stack|back[- ]?end|front[- ]?end|application)\s+(?:developer|engineer)\b/i.test(job.title)) {
-    return ['Software engineering'];
-  }
+  // Specialty titles can be more precise than the catalog's job-function classification.
+  const titleMatch = titleActivities.find(([pattern]) => pattern.test(job.title));
+  if (titleMatch) return titleMatch[1];
   if (Object.hasOwn(roleActivities, job.primaryJobFunction)) return roleActivities[job.primaryJobFunction];
   return [...new Set(postings.flatMap(posting => posting.concepts))].filter(value => !generalActivities.has(value));
 }
@@ -248,6 +298,33 @@ function pairEvidence(job, statements, profile, frequency, catalogSize) {
   return pairs.some(pair => pair.core) ? pairs : [];
 }
 
+function missingRequiredEvidence(requirement, profile) {
+  const {text} = requirement;
+  if (/\b(?:licen[cs]e|licensure|licensed|bar admission|bar membership|admi\w+ to (?:the )?bar)\b/i.test(text)) {
+    const licenses = licenseTypes.filter(([pattern]) => pattern.test(text));
+    if (licenses.length && !/\b(?:obtain|eligible for|within \d+)\b/i.test(text)) {
+      return !profile.facts.some(fact => licenses.some(([, held]) => held.test(fact.fact)));
+    }
+  }
+  const industries = exclusiveIndustry.test(text) ? text.split(exclusiveIndustry).at(-1)
+    : mandatoryExperience.test(text) ? text.match(namedIndustry)?.[1] : null;
+  if (industries) {
+    const alternatives = industries.split(/\s*(?:[,;/]|\bor\b)\s*/i)
+      .map(normalized).filter(industry => industry.trim() && industry !== 'related');
+    if (alternatives.length && !/\b(?:related|equivalent|comparable) industr/i.test(text)) {
+      return !profile.facts.some(fact => alternatives.some(industry => (' ' + fact.normalized + ' ').includes(' ' + industry + ' ')));
+    }
+  }
+  if (mandatoryExperience.test(text) && capitalEquipmentSales.test(text)) {
+    return !profile.facts.some(fact => fact.demonstrated && capitalEquipmentSales.test(fact.fact));
+  }
+  const tools = subjects(text);
+  if (mandatoryExperience.test(text) && tools.length && !/\bor\b|\bequivalent\b/i.test(text)) {
+    return tools.some(tool => !profile.facts.some(fact => fact.demonstrated && fact.subjects.includes(tool)));
+  }
+  return false;
+}
+
 function eligible(job, options, today) {
   if (job.organizerUnavailable || !isSearchCurrent(job, today)) return false;
   if (options.arrangement === 'on-site' && job.arrangementBasis === 'listed-location') return false;
@@ -266,6 +343,7 @@ export function rankMatches(jobs, profile, options = {}, today = todayInNewYork(
     const context = job.functionContext;
     const evidence = options.qualifications?.get(job.id) || [];
     const required = evidence.filter(item => item.kind === 'required');
+    if (required.some(item => missingRequiredEvidence(item, profile))) continue;
     const hasDuties = Boolean(context?.duties?.length);
     // Some listings only expose qualifications. Require the same work evidence
     // for those listings and disclose where the evidence came from.
@@ -285,10 +363,13 @@ export function rankMatches(jobs, profile, options = {}, today = todayInNewYork(
     const strong = evidence.length && requirements.length
       && requirements.every(item => item.status === 'Supported by your profile');
     const category = strong ? 'Strong evidence' : 'Needs verification';
-    const strength = duties.reduce((sum, duty) => sum + duty.weight + (duty.core ? 4 : 0), 0);
-    matches.push({job, duties, requirements, preferred, category, gaps, strength, hasDuties});
+    const core = duties.filter(duty => duty.core);
+    const direct = core.filter(duty => duty.specific.length || duty.phrases.length).length;
+    if (!direct && !/^(?:projects|operations)$/.test(job.primaryJobFunction || '') && job.primaryJobFunction) continue;
+    const strength = core.reduce((sum, duty) => sum + duty.weight, 0);
+    matches.push({job, duties, requirements, preferred, category, gaps, strength, direct, hasDuties});
   }
-  return matches.sort((a, b) => a.gaps - b.gaps || b.strength - a.strength
+  return matches.sort((a, b) => a.gaps - b.gaps || b.direct - a.direct || b.strength - a.strength
     || Number(b.hasDuties) - Number(a.hasDuties)
     || b.job.postedAt.localeCompare(a.job.postedAt) || a.job.id.localeCompare(b.job.id)).slice(0, MATCH_LIMIT);
 }
