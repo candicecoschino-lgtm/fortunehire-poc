@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-04T13:22:41.341552+00:00",
+  "attemptedAt": "2026-12-04T17:18:11.551035+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
     "deel": {
-      "discovered": 228,
+      "discovered": 227,
       "checked": 2,
       "added": 0,
       "changed": 0,
@@ -17,10 +17,10 @@
       "activeTracked": 2,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "citigroup": {
-      "discovered": 3047,
+      "discovered": 3057,
       "checked": 5,
       "added": 0,
       "changed": 0,
@@ -33,10 +33,10 @@
       "activeTracked": 5,
       "pendingClosureChecks": 1,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "boeing": {
-      "discovered": 1066,
+      "discovered": 1037,
       "checked": 79,
       "added": 0,
       "changed": 0,
@@ -48,10 +48,10 @@
       "activeTracked": 79,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "chevron": {
-      "discovered": 114,
+      "discovered": 118,
       "checked": 13,
       "added": 0,
       "changed": 0,
@@ -63,26 +63,26 @@
       "activeTracked": 13,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "unitedhealth-group": {
       "discovered": 6460,
       "checked": 90,
       "added": 0,
-      "changed": 2,
+      "changed": 6,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 5,
+      "unavailable": 6,
       "activeTracked": 90,
-      "pendingClosureChecks": 5,
+      "pendingClosureChecks": 6,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "att": {
-      "discovered": 2065,
+      "discovered": 2076,
       "checked": 93,
       "added": 0,
       "changed": 0,
@@ -94,10 +94,10 @@
       "activeTracked": 93,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "cigna": {
-      "discovered": 517,
+      "discovered": 514,
       "checked": 40,
       "added": 0,
       "changed": 0,
@@ -106,14 +106,14 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 1,
+      "unavailable": 2,
       "activeTracked": 40,
-      "pendingClosureChecks": 1,
+      "pendingClosureChecks": 2,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "comcast": {
-      "discovered": 619,
+      "discovered": 624,
       "checked": 84,
       "added": 0,
       "changed": 0,
@@ -126,10 +126,10 @@
       "activeTracked": 84,
       "pendingClosureChecks": 5,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "elevance-health": {
-      "discovered": 247,
+      "discovered": 250,
       "checked": 92,
       "added": 0,
       "changed": 0,
@@ -142,10 +142,26 @@
       "activeTracked": 92,
       "pendingClosureChecks": 17,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "fedex": {
+      "discovered": 3175,
+      "checked": 89,
+      "added": 0,
+      "changed": 57,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 7,
+      "activeTracked": 89,
+      "pendingClosureChecks": 7,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "ford": {
-      "discovered": 866,
+      "discovered": 872,
       "checked": 89,
       "added": 0,
       "changed": 0,
@@ -158,26 +174,10 @@
       "activeTracked": 89,
       "pendingClosureChecks": 4,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "fedex": {
-      "discovered": 3162,
-      "checked": 89,
-      "added": 0,
-      "changed": 8,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 89,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "lowes": {
-      "discovered": 2771,
+      "discovered": 3030,
       "checked": 80,
       "added": 0,
       "changed": 0,
@@ -190,14 +190,22 @@
           "error": "Bulk closure guard: previous records retained"
         }
       ],
-      "unavailable": 33,
+      "unavailable": 34,
       "activeTracked": 80,
-      "pendingClosureChecks": 33,
+      "pendingClosureChecks": 34,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-12-02T20:18:21.092576+00:00"
     },
+    "united-airlines": {
+      "errors": [
+        {
+          "error": "Invalid employer sitemap response"
+        }
+      ],
+      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+    },
     "mckesson": {
-      "discovered": 678,
+      "discovered": 669,
       "checked": 65,
       "added": 0,
       "changed": 0,
@@ -206,14 +214,14 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 1,
+      "unavailable": 5,
       "activeTracked": 65,
-      "pendingClosureChecks": 1,
+      "pendingClosureChecks": 5,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "nike": {
-      "discovered": 992,
+      "discovered": 989,
       "checked": 79,
       "added": 0,
       "changed": 0,
@@ -225,23 +233,7 @@
       "activeTracked": 79,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "united-airlines": {
-      "discovered": 80,
-      "checked": 36,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 36,
-      "activeTracked": 36,
-      "pendingClosureChecks": 36,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "target": {
       "discovered": 14226,
@@ -256,26 +248,10 @@
       "activeTracked": 68,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "centene": {
-      "discovered": 438,
-      "checked": 83,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 5,
-      "activeTracked": 83,
-      "pendingClosureChecks": 5,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "general-motors": {
-      "discovered": 544,
+      "discovered": 553,
       "checked": 90,
       "added": 0,
       "changed": 0,
@@ -288,23 +264,23 @@
       "activeTracked": 90,
       "pendingClosureChecks": 6,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
-    "caterpillar": {
-      "discovered": 822,
-      "checked": 32,
+    "centene": {
+      "discovered": 439,
+      "checked": 83,
       "added": 0,
-      "changed": 0,
+      "changed": 1,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 3,
-      "activeTracked": 32,
-      "pendingClosureChecks": 3,
+      "unavailable": 7,
+      "activeTracked": 83,
+      "pendingClosureChecks": 7,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "walmart": {
       "discovered": 15489,
@@ -320,10 +296,26 @@
       "activeTracked": 90,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "caterpillar": {
+      "discovered": 825,
+      "checked": 32,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 3,
+      "activeTracked": 32,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "disney": {
-      "discovered": 651,
+      "discovered": 654,
       "checked": 91,
       "added": 0,
       "changed": 0,
@@ -332,30 +324,14 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 2,
+      "unavailable": 3,
       "activeTracked": 91,
-      "pendingClosureChecks": 2,
+      "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "abbott": {
-      "discovered": 2154,
-      "checked": 41,
-      "added": 0,
-      "changed": 6,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 41,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "cencora": {
-      "discovered": 1032,
+      "discovered": 1044,
       "checked": 22,
       "added": 0,
       "changed": 0,
@@ -367,47 +343,31 @@
       "activeTracked": 22,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
-    "coca-cola": {
-      "discovered": 100,
-      "checked": 1,
+    "abbott": {
+      "discovered": 2130,
+      "checked": 41,
       "added": 0,
-      "changed": 0,
+      "changed": 8,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 41,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "coca-cola": {
       "errors": [
         {
-          "url": "https://coke.wd1.myworkdayjobs.com/en-US/coca-cola-careers/job/Senior-Manager--Application---Machine-Learning-Engineer_R-145121-1",
           "error": "Employer request failed: HTTP 429"
         }
       ],
-      "activeTracked": 32,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": false,
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
-    },
-    "cisco": {
-      "discovered": 1404,
-      "checked": 92,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [
-        {
-          "error": "Bulk closure guard: previous records retained"
-        }
-      ],
-      "unavailable": 43,
-      "activeTracked": 92,
-      "pendingClosureChecks": 43,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-11-25T04:54:36.646401+00:00"
     },
     "pepsico": {
       "discovered": 2695,
@@ -422,10 +382,30 @@
       "activeTracked": 2,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "cisco": {
+      "discovered": 1416,
+      "checked": 92,
+      "added": 0,
+      "changed": 2,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [
+        {
+          "error": "Bulk closure guard: previous records retained"
+        }
+      ],
+      "unavailable": 42,
+      "activeTracked": 92,
+      "pendingClosureChecks": 42,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-11-25T04:54:36.646401+00:00"
     },
     "phillips-66": {
-      "discovered": 48,
+      "discovered": 50,
       "checked": 28,
       "added": 0,
       "changed": 0,
@@ -437,7 +417,7 @@
       "activeTracked": 28,
       "pendingClosureChecks": 1,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "bank-of-america": {
       "discovered": 10,
@@ -449,6 +429,10 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [
+        {
+          "url": "https://careers.bankofamerica.com/en-us/job-detail/26032944/financial-solutions-advisor-northeast-houston-area-multiple-locations",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
         {
           "url": "https://careers.bankofamerica.com/en-us/job-detail/26043359/business-support-executive-global-corporate-communications-and-arts-culture-heritage-multiple-locations",
           "error": "Unexpected source host or protocol"
@@ -469,41 +453,27 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
+      "unavailable": 2,
       "activeTracked": 93,
-      "pendingClosureChecks": 0,
+      "pendingClosureChecks": 2,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "cvs-health": {
-      "discovered": 8016,
+      "discovered": 8368,
       "checked": 91,
       "added": 0,
-      "changed": 0,
+      "changed": 1,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 3,
+      "unavailable": 5,
       "activeTracked": 91,
-      "pendingClosureChecks": 3,
+      "pendingClosureChecks": 5,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "humana": {
-      "discovered": 2034,
-      "checked": 83,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 83,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "verizon": {
       "discovered": 1137,
@@ -519,7 +489,23 @@
       "activeTracked": 91,
       "pendingClosureChecks": 1,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "dell": {
+      "discovered": 23,
+      "checked": 39,
+      "added": 0,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 8,
+      "activeTracked": 39,
+      "pendingClosureChecks": 8,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "valero": {
       "discovered": 6,
@@ -530,20 +516,15 @@
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
-      "errors": [
-        {
-          "url": "https://valero.taleo.net/careersection/2/jobdetail.ftl?job=26001EZ",
-          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
+      "errors": [],
       "activeTracked": 1,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T12:31:45.235866+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
-    "dell": {
-      "discovered": 22,
-      "checked": 39,
+    "humana": {
+      "discovered": 2005,
+      "checked": 83,
       "added": 0,
       "changed": 0,
       "closed": 0,
@@ -551,11 +532,10 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 8,
-      "activeTracked": 39,
-      "pendingClosureChecks": 8,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "activeTracked": 83,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "costco": {
       "discovered": 20,
@@ -570,13 +550,13 @@
       "activeTracked": 2,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "ups": {
-      "discovered": 7,
+      "discovered": 6,
       "checked": 55,
       "added": 0,
-      "changed": 0,
+      "changed": 1,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
@@ -589,7 +569,7 @@
       "unavailable": 25,
       "activeTracked": 55,
       "pendingClosureChecks": 25,
-      "discoveryLimited": false,
+      "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-18T00:09:59.620147+00:00"
     },
     "fannie-mae": {
@@ -613,16 +593,16 @@
       "activeTracked": 97,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "salesforce": {
-      "discovered": 476,
+      "discovered": 477,
       "checked": 0,
       "added": 0,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 4,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [
         {
@@ -648,7 +628,7 @@
       "activeTracked": 84,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "home-depot": {
       "discovered": 20,
@@ -663,25 +643,10 @@
       "activeTracked": 53,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "nvidia": {
-      "discovered": 20,
-      "checked": 92,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 92,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "meta": {
-      "discovered": 1467,
+      "discovered": 1463,
       "checked": 71,
       "added": 0,
       "changed": 0,
@@ -716,6 +681,36 @@
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-11-19T03:33:12.151908+00:00"
     },
+    "nvidia": {
+      "discovered": 20,
+      "checked": 92,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 92,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "jpmorgan-chase": {
+      "discovered": 23,
+      "checked": 16,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 16,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
     "oracle": {
       "discovered": 20,
       "checked": 63,
@@ -730,7 +725,7 @@
       "activeTracked": 63,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "apple": {
       "discovered": 20,
@@ -743,6 +738,10 @@
       "warnings": [],
       "errors": [
         {
+          "url": "https://jobs.apple.com/en-us/details/200692543-2883/us-store-leader",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
           "url": "https://jobs.apple.com/en-us/details/200695782-0670/account-manager-apple-ad-sales",
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
@@ -752,6 +751,10 @@
         },
         {
           "url": "https://jobs.apple.com/en-us/details/200695921-0836/sr-software-engineer-llm-evaluation-and-test-infrastructure",
+          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.apple.com/en-us/details/200696052-2519/us-lead",
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         },
         {
@@ -785,28 +788,13 @@
       "activeTracked": 26,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "jpmorgan-chase": {
-      "discovered": 15,
-      "checked": 16,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 16,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "charter-communications": {
       "discovered": 15,
       "checked": 43,
       "added": 0,
-      "changed": 0,
+      "changed": 3,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
@@ -816,7 +804,7 @@
       "activeTracked": 43,
       "pendingClosureChecks": 3,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "cresta": {
       "discovered": 66,
@@ -831,7 +819,27 @@
       "activeTracked": 0,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "uber-technologies": {
+      "discovered": 907,
+      "checked": 41,
+      "added": 0,
+      "changed": 10,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [
+        {
+          "url": "https://jobs.uber.com/en/jobs/305660/",
+          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
+        }
+      ],
+      "activeTracked": 41,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
     "nationwide": {
       "discovered": 133,
@@ -842,69 +850,12 @@
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
-      "errors": [
-        {
-          "url": "https://careers.nationwide.com/consultant-technology-engineer/job/8A2B26A5B95BAF1F216C94F1F7DC839E",
-          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
-        }
-      ],
-      "unavailable": 3,
+      "errors": [],
+      "unavailable": 4,
       "activeTracked": 79,
-      "pendingClosureChecks": 3,
+      "pendingClosureChecks": 4,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T12:31:45.235866+00:00"
-    },
-    "uber-technologies": {
-      "discovered": 905,
-      "checked": 41,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [
-        {
-          "url": "https://jobs.uber.com/en/jobs/304930/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/304969/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305229/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305363/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305364/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305470/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305516/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305627/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        },
-        {
-          "url": "https://jobs.uber.com/en/jobs/305676/",
-          "error": "Missing or ambiguous matching JobPosting data; 1 structured candidates found"
-        }
-      ],
-      "activeTracked": 41,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "temporal": {
       "discovered": 74,
@@ -919,10 +870,10 @@
       "activeTracked": 6,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "anthropic": {
-      "discovered": 652,
+      "discovered": 655,
       "checked": 33,
       "added": 0,
       "changed": 0,
@@ -934,7 +885,7 @@
       "activeTracked": 33,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "clickhouse": {
       "discovered": 99,
@@ -950,10 +901,10 @@
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "boardPostingsObserved": 215,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "chainguard": {
-      "discovered": 105,
+      "discovered": 104,
       "checked": 9,
       "added": 0,
       "changed": 0,
@@ -965,10 +916,10 @@
       "activeTracked": 9,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "cribl": {
-      "discovered": 75,
+      "discovered": 76,
       "checked": 10,
       "added": 0,
       "changed": 0,
@@ -980,10 +931,10 @@
       "activeTracked": 10,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "grafana-labs": {
-      "discovered": 44,
+      "discovered": 43,
       "checked": 1,
       "added": 0,
       "changed": 0,
@@ -995,11 +946,11 @@
       "activeTracked": 1,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "boardPostingsObserved": 142,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "boardPostingsObserved": 139,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "ashby": {
-      "discovered": 39,
+      "discovered": 38,
       "checked": 3,
       "added": 0,
       "changed": 0,
@@ -1011,8 +962,8 @@
       "activeTracked": 3,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "boardPostingsObserved": 74,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "boardPostingsObserved": 73,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "tailscale": {
       "discovered": 44,
@@ -1028,10 +979,10 @@
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "boardPostingsObserved": 86,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "huntress": {
-      "discovered": 31,
+      "discovered": 30,
       "checked": 5,
       "added": 0,
       "changed": 0,
@@ -1043,11 +994,11 @@
       "activeTracked": 5,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "boardPostingsObserved": 50,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "boardPostingsObserved": 49,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "supabase": {
-      "discovered": 82,
+      "discovered": 83,
       "checked": 9,
       "added": 0,
       "changed": 0,
@@ -1059,25 +1010,10 @@
       "activeTracked": 9,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "ramp": {
-      "discovered": 164,
-      "checked": 9,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 9,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "slalom": {
-      "discovered": 425,
+      "discovered": 424,
       "checked": 16,
       "added": 0,
       "changed": 0,
@@ -1089,10 +1025,25 @@
       "activeTracked": 16,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "ramp": {
+      "discovered": 162,
+      "checked": 9,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 9,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "stripe": {
-      "discovered": 33,
+      "discovered": 29,
       "checked": 33,
       "added": 0,
       "changed": 0,
@@ -1101,20 +1052,21 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
+      "unavailable": 6,
       "activeTracked": 33,
-      "pendingClosureChecks": 0,
+      "pendingClosureChecks": 6,
       "discoveryLimited": true,
       "inventory": {
-        "careersListings": 699,
-        "greenhouseListings": 758,
-        "outsideWindow": 681,
+        "careersListings": 688,
+        "greenhouseListings": 749,
+        "outsideWindow": 677,
         "nonUS": 40,
-        "unlisted": 4
+        "unlisted": 3
       },
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "openai": {
-      "discovered": 641,
+      "discovered": 639,
       "checked": 35,
       "added": 0,
       "changed": 0,
@@ -1123,10 +1075,11 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
+      "unavailable": 1,
       "activeTracked": 35,
-      "pendingClosureChecks": 0,
+      "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "servicenow": {
       "errors": [
@@ -1149,7 +1102,23 @@
       "activeTracked": 10,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "ge-vernova": {
+      "discovered": 20,
+      "checked": 63,
+      "added": 0,
+      "changed": 3,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 2,
+      "activeTracked": 63,
+      "pendingClosureChecks": 2,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "perplexity": {
       "discovered": 122,
@@ -1164,11 +1133,11 @@
       "activeTracked": 14,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
-    "ge-vernova": {
-      "discovered": 20,
-      "checked": 63,
+    "trm-labs": {
+      "discovered": 91,
+      "checked": 5,
       "added": 0,
       "changed": 0,
       "closed": 0,
@@ -1176,14 +1145,14 @@
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 2,
-      "activeTracked": 63,
-      "pendingClosureChecks": 2,
+      "activeTracked": 5,
+      "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "boardPostingsObserved": 111,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "reddit": {
-      "discovered": 163,
+      "discovered": 165,
       "checked": 27,
       "added": 0,
       "changed": 0,
@@ -1202,40 +1171,8 @@
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T22:48:58.466960+00:00"
     },
-    "trm-labs": {
-      "discovered": 90,
-      "checked": 5,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 5,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "boardPostingsObserved": 110,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
-    "gitlab": {
-      "discovered": 116,
-      "checked": 14,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 14,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "boardPostingsObserved": 231,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
-    },
     "elevenlabs": {
-      "discovered": 51,
+      "discovered": 50,
       "checked": 6,
       "added": 0,
       "changed": 0,
@@ -1247,8 +1184,24 @@
       "activeTracked": 6,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "boardPostingsObserved": 94,
-      "lastSuccessfulAt": "2026-12-04T13:22:41.341552+00:00"
+      "boardPostingsObserved": 95,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+    },
+    "gitlab": {
+      "discovered": 118,
+      "checked": 14,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 14,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 230,
+      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     }
   }
 }

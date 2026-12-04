@@ -2,7 +2,7 @@
   "version": 1,
   "jobs": {
     "abbott-31158911": {
-      "catalogSourceHash": "52053fbe393d5c4ab8023275e8eb6333d411610d2732d8eb2814d55ba17b6872",
+      "catalogSourceHash": "c40116738acb43729758a5b236e6d6c6397c8d7097087ada497d997b533b01ea",
       "evidence": [
         {
           "kind": "required",
@@ -1248,7 +1248,7 @@
       ]
     },
     "abbott-31167775": {
-      "catalogSourceHash": "50290e7d79acad674d9ccbf7193f737449749f7a46352124ff76c05eb8a03b75",
+      "catalogSourceHash": "b162b58c69abb55eae0f1974ac536aecab602d6ae5838be356cd86b3bcc089db",
       "evidence": [
         {
           "kind": "required",
@@ -1498,7 +1498,7 @@
       ]
     },
     "abbott-31167912": {
-      "catalogSourceHash": "15db25712f52efa4b09f3a262d8230f089f19217874dd5feaa71ba4a6ae039ad",
+      "catalogSourceHash": "a6f7e38f58afd559437d6533d343539bdcf4e140c60042f4d68c11f9b96523b9",
       "evidence": [
         {
           "kind": "required",
@@ -1626,7 +1626,7 @@
       ]
     },
     "abbott-31167955": {
-      "catalogSourceHash": "210b68b043e5e770ef53c92892e7f0aaadd29d357a5f7093b7ce510a1a52d7f6",
+      "catalogSourceHash": "aae5af457c8e169be18f78979647c0c8604c55445732f3cf7462b465e4f96229",
       "evidence": [
         {
           "kind": "required",
@@ -2006,7 +2006,7 @@
       ]
     },
     "abbott-31168055": {
-      "catalogSourceHash": "4478f2702c4e8b54cb0cb62fa5910178ba27406b2c90efa0c62be0e864e8c735",
+      "catalogSourceHash": "2deb1de09614b1131644ec7776dbc2f501dc6e6d41d1451c184b635e32543740",
       "evidence": [
         {
           "kind": "required",
@@ -2154,7 +2154,7 @@
       ]
     },
     "abbott-31168084": {
-      "catalogSourceHash": "416a726663011bd4656a000216986e9dcf7775ba66e3cd81f58b37fbf11d58d8",
+      "catalogSourceHash": "824b3547b0cead7d6645ccfd0dcbb5a34c71cebb202a293133cb4cbeb5735152",
       "evidence": [
         {
           "kind": "preferred",
@@ -2199,7 +2199,7 @@
       ]
     },
     "abbott-31168167": {
-      "catalogSourceHash": "011eaf6682cdc7209c01d74fa72d7eb1e4a79bf1c65ea52ca0a7c2d89ca60063",
+      "catalogSourceHash": "2518271675cd52d0f848818de79cb00fb61f665aa1efa3fc36961dcccafd171e",
       "evidence": [
         {
           "kind": "required",
@@ -2230,7 +2230,7 @@
       ]
     },
     "abbott-31168185": {
-      "catalogSourceHash": "cf7d4ac88aaa2d53b884c431bc58667e3127598d8b5614d6247d4f25ee1c9be4",
+      "catalogSourceHash": "31156dca88395ff0f77f6e90a448ebb14692223d1df1dcb77337501c8d85adf2",
       "evidence": [
         {
           "kind": "required",
@@ -33714,7 +33714,7 @@
       ]
     },
     "centene-1677897": {
-      "catalogSourceHash": "f7c9d4e01b571554da7db26c3e0bca8f0450cbefa8ba34988ebca1f7c4052535",
+      "catalogSourceHash": "d2760eedf8caf24fd854c73012ec1242fb770efe58f7de947d273341647a7df6",
       "evidence": [
         {
           "kind": "preferred",
@@ -35925,7 +35925,7 @@
       ]
     },
     "charter-communications-2026-93002": {
-      "catalogSourceHash": "b917b9a629504e45616ba25fbddf846b1cc061ae823215d58fd71ed9d8798ae5",
+      "catalogSourceHash": "9af20e9d315770e5cc397addf12d8ea20a88e1313ad0762ab388cab4923c734a",
       "evidence": [
         {
           "kind": "required",
@@ -36211,7 +36211,7 @@
       ]
     },
     "charter-communications-2026-93596": {
-      "catalogSourceHash": "2caef958cac906f29ab28b0cbf9bc647e3d0e9caaf6c3558bfa637723e7707d0",
+      "catalogSourceHash": "1242a375c007d4bd428ea3ed109d392ed5ba7d7fdf31d348816d4c6a49014af8",
       "evidence": [
         {
           "kind": "required",
@@ -41224,6 +41224,64 @@
         }
       ]
     },
+    "cisco-2029628": {
+      "catalogSourceHash": "47fcbf91464ca629cfd4801541408a79e9bf2896eb0a654bb13560590f5630b1",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Bachelor’s degree with 12+ years of related experience, Master’s degree with 8+ years of related experience, or PhD with 5+ years of related experience, or equivalent related work experience.",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "8+ years of product management experience in B2B enterprise SaaS, cloud-managed platforms, or enterprise infrastructure.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Applied experience building products, platform features, or multi-tenant architectures for Managed Service Providers (MSPs), channel partners, or multi-customer service providers.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Background working directly at or partnering closely with managed service providers, telecommunications carriers, or IT systems integrators.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience developing AI-powered product capabilities, agentic workflows, conversational assistants, or LLM-based operational tooling.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Deep technical fluency in APIs, multi-tenant SaaS isolation, identity federation (SSO, SAML, OIDC), granular RBAC, and cloud security architectures.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Comprehensive understanding of the MSP operating model, co-management, and ecosystem tool integrations (PSA/RMM tools like ConnectWise, Kaseya, Datto).",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience defining commercial workflows, including usage-based billing, multi-tier partner licensing, and subscription entitlement management.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience sustaining strategic relationships with customer/partner executives and driving decisions across matrixed engineering teams.",
+          "types": []
+        }
+      ]
+    },
     "cisco-2029641": {
       "catalogSourceHash": "888a8e96ac41bafc75bd3ba12e517d4eeaa8f0ac22d81e45ec30719607319d5f",
       "evidence": [
@@ -43788,7 +43846,7 @@
       ]
     },
     "cisco-2032890": {
-      "catalogSourceHash": "d2a358659385cadb362fb5eff5398c102e35b5c943bf43d32b31ceafa51b1163",
+      "catalogSourceHash": "e0803288fdd41e55ab4ca13cce6c582ccb78b7cfeedf3f1a72204645d4488f69",
       "evidence": [
         {
           "kind": "required",
@@ -45844,7 +45902,7 @@
       ]
     },
     "cvs-health-r1067722": {
-      "catalogSourceHash": "adf39d920b60d39eb266a1d9ba94bec0df0652108a4f6ac0c92ab15e1dd99623",
+      "catalogSourceHash": "8cc0c627cdf4cdd68d178f2474319c8648b1f0fd761aaaaed9bec677aaef120e",
       "evidence": [
         {
           "kind": "required",
@@ -57196,41 +57254,52 @@
       ]
     },
     "dell-295656": {
-      "catalogSourceHash": "eba94cf926f70ffec8a66b610ec0a6ae7530a587bee6bda97fd966352b5bda8d",
+      "catalogSourceHash": "c7492ae94489671375ceb68d94f42745a0e292a0260dda71e1f30ece2b013dee",
       "evidence": [
         {
           "kind": "required",
-          "text": "12+ years of related experience or equivalent skill",
+          "text": "12+ years of experience in hardware engineering, product development, reliability engineering, or a related technical field; must include experience applying reliability engineering principles to complex hardware systems",
           "types": [
-            "experience"
+            "experience",
+            "specialized_experience"
           ]
         },
         {
           "kind": "required",
-          "text": "Demonstrated expertise in hardware reliability discipline such as electromechanical assemblies, data storage devices, air movers, direct contact liquid cooling cold plates, manifolds, coolant distribution units, power supplies, or similar",
+          "text": "Expertise in hardware reliability for servers, data center infrastructure, electromechanical systems, liquid cooling, thermal solutions, power systems, storage, or similar technologies",
           "types": []
         },
         {
           "kind": "required",
-          "text": "Strong analytical experience",
+          "text": "Experience with design for reliability (DFR) methodologies such as failure mode and effects analysis (FMEA), failure rate prediction (MTBF), electrical component derating, root cause analysis, and architecting reliability stress tests",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Demonstrated ability to lead technical initiatives and influence cross-functional engineering teams to drive reliability improvements and business outcomes",
           "types": []
         },
         {
           "kind": "required",
-          "text": "Excellent communication and collaboration skills",
+          "text": "Strong analytical, communication, and collaboration skills",
           "types": []
         },
         {
           "kind": "preferred",
-          "text": "Bachelor’s or Master's degree (e.g., Mechanical Engineering, Computer or Reliability Engineering)",
+          "text": "Degree in Mechanical Engineering, Reliability Engineering, Electrical Engineering, or a related field",
           "types": [
             "education"
           ]
         },
         {
           "kind": "preferred",
-          "text": "Electrical Engineering credentials also welcome",
-          "types": []
+          "text": "Experience supporting Artificial Intelligence (AI), High-Performance Computing (HPC), enterprise servers, or data center infrastructure products ASQ Certified Reliability Engineer (CRE) or similar certification",
+          "types": [
+            "certification",
+            "specialized_experience"
+          ]
         }
       ]
     },
@@ -72233,7 +72302,7 @@
       ]
     },
     "fedex-p25-93694-33": {
-      "catalogSourceHash": "0412b94539d94d5cb88546e072072698e65f0a3d4ddba37330213a70be8cf651",
+      "catalogSourceHash": "df8a96b2c1caeb3b6d9899cf62d3eb0914794c22570ddb8883e17fd6d8eb3bc7",
       "evidence": [
         {
           "kind": "required",
@@ -72250,7 +72319,7 @@
       ]
     },
     "fedex-p25-93780-19": {
-      "catalogSourceHash": "19868aec6f213e882d2ce57221f0d4936e5ba98ff3a5d8e314ba0cfd68e23a69",
+      "catalogSourceHash": "a1f873c81eb0c44ce5e4a119dbc005b2fda79d11bff727cddeda393943051088",
       "evidence": [
         {
           "kind": "required",
@@ -72267,7 +72336,7 @@
       ]
     },
     "fedex-p25-93790-26": {
-      "catalogSourceHash": "936751d1b1c1900adc0b875c49620e4fd1e9a3f57d0bba988c874a0c4bcffdbd",
+      "catalogSourceHash": "b2714622f19b75b5c5059e6f56d62989025ea03ad025ddb69822fa2cd5d03f60",
       "evidence": [
         {
           "kind": "required",
@@ -72284,7 +72353,7 @@
       ]
     },
     "fedex-p25-93831-10": {
-      "catalogSourceHash": "0e960c6a87aaf8e505b140fbdf68bec4826f2987678e0b1a1a9c9698a7219315",
+      "catalogSourceHash": "3e9f293fee5f68fcf7a3edfc5809f28f185f875cf9bd2b4d92ba14ec7d8ff4d7",
       "evidence": [
         {
           "kind": "required",
@@ -72301,7 +72370,7 @@
       ]
     },
     "fedex-p25-93845-14": {
-      "catalogSourceHash": "614ca2d869b47d7d6741309fb285d188ce069a843296f4af6f88816d317b3bc2",
+      "catalogSourceHash": "b013b84d41a03f282507b0022356095aecef2dc090388519439d79bf664c472b",
       "evidence": [
         {
           "kind": "required",
@@ -72318,7 +72387,7 @@
       ]
     },
     "fedex-p25-93862-24": {
-      "catalogSourceHash": "4893b9f410cd02d217d61af76eff8dc0561779be61c9f7901f3f5cd25ca475e2",
+      "catalogSourceHash": "3afd3f94903e0b1cbc929a48ee270681008c280c4526e7550894e89d22ebe523",
       "evidence": [
         {
           "kind": "required",
@@ -72335,7 +72404,7 @@
       ]
     },
     "fedex-p25-93910-42": {
-      "catalogSourceHash": "0151c8cfae129bb04bc9d38f9d1dd5c1f1907d431a8f9ba9f8702460960908e2",
+      "catalogSourceHash": "814f71301a4d7717145eb419956f2d66aa0ab9394a5739bfc3b458dec01c2749",
       "evidence": [
         {
           "kind": "required",
@@ -72352,7 +72421,7 @@
       ]
     },
     "fedex-p25-93947-15": {
-      "catalogSourceHash": "ddac48b27954ef006dc5db2f6c9a77ccc02ff9e694c831977c94ec4a465fde84",
+      "catalogSourceHash": "bc1229c807393f4b7e2e5a782ea6e604ae9899687907ad28dc607609a41eef65",
       "evidence": [
         {
           "kind": "required",
@@ -72369,7 +72438,7 @@
       ]
     },
     "fedex-p25-94117-30": {
-      "catalogSourceHash": "26c516834332dd8719710f5f38e8f28e24f818178f7ec5bbad0fbd884cfe8ac2",
+      "catalogSourceHash": "f2db754afcda1dff009c444b70217869c325d4487977d08e8a72707ce30a50ae",
       "evidence": [
         {
           "kind": "required",
@@ -72386,7 +72455,7 @@
       ]
     },
     "fedex-p25-94135-34": {
-      "catalogSourceHash": "114d454e1c56e5fc5e001ed26a86d1f9c48a99163c455dfae6f1325e2c1ccee4",
+      "catalogSourceHash": "93025fbc8ae97bcfe06dc036f2a29a3866e43a6d47d86a2fb67c43bc3a564810",
       "evidence": [
         {
           "kind": "required",
@@ -72403,7 +72472,7 @@
       ]
     },
     "fedex-p25-94171-18": {
-      "catalogSourceHash": "d2a6a573e17c11fc2d8dc17781edf1bde3e3e195a9c8fbeebbdabc0947d6794e",
+      "catalogSourceHash": "47b4476522faf6c67f4706e23360d8b048b8de0528ad3ad0d08edda2b26659a5",
       "evidence": [
         {
           "kind": "required",
@@ -72420,7 +72489,7 @@
       ]
     },
     "fedex-p25-94240-18": {
-      "catalogSourceHash": "7a9d4c7b08454a4ae30fdaa7624f462da607b5dd125d73134fc0463cd6c9f9be",
+      "catalogSourceHash": "d5c15484ae3528c7717ace8f12b19ac23eb551c30398564562317fe762a337c9",
       "evidence": [
         {
           "kind": "required",
@@ -72437,7 +72506,7 @@
       ]
     },
     "fedex-p25-94266-41": {
-      "catalogSourceHash": "99b6dbf4df0e60783fc9f5a2bd6f2b15b46ea7c2bbb0a4ac369bee95fc35fdb2",
+      "catalogSourceHash": "69a8941f8206c54e1a6d49075234a663d30e2d245efa58da3bc472cb5d9ce047",
       "evidence": [
         {
           "kind": "required",
@@ -72454,7 +72523,7 @@
       ]
     },
     "fedex-p25-94303-7": {
-      "catalogSourceHash": "be060902433bbde2c7b63a4a27d2da3db58d2a2b092150e86719ba0000365121",
+      "catalogSourceHash": "4edd0be8783db1f78589e75e8d4d211c1cfc4685f251d62d7bbf163b3aa3efee",
       "evidence": [
         {
           "kind": "required",
@@ -72471,7 +72540,7 @@
       ]
     },
     "fedex-p25-94380-6": {
-      "catalogSourceHash": "bc167ee51c3d3e9d247b6d591f3fc2154595bb3be1e4e1d791a2f0ba5ddb4f31",
+      "catalogSourceHash": "50d53027ec50881df253f3029c82cfb3896e8c391034240f394cc2fe80b60f06",
       "evidence": [
         {
           "kind": "required",
@@ -72488,7 +72557,7 @@
       ]
     },
     "fedex-p25-94436-6": {
-      "catalogSourceHash": "cd165524f78f44fca0a07e3dd10d8e5adf596d8a2d73b8cc0cd086182cab99d7",
+      "catalogSourceHash": "604c5504c3801cdecc0884ff2929a8f0ae95f831f63b26f72dc028fdf3e054a9",
       "evidence": [
         {
           "kind": "required",
@@ -72505,7 +72574,7 @@
       ]
     },
     "fedex-p25-94550-4": {
-      "catalogSourceHash": "d384c5cc617d6f43cc8d7745df0918f147f132f9841686e0ddff2746e6670aa6",
+      "catalogSourceHash": "1968d9463ab339c6ea385e8d0d27782939f1610bc829bc81ef3183ff16ed608e",
       "evidence": [
         {
           "kind": "required",
@@ -72522,7 +72591,7 @@
       ]
     },
     "fedex-p25-94613-5": {
-      "catalogSourceHash": "27df5ff2fc6b0e9021b0a528c677e89f98c912b64250501de035154e06fe7079",
+      "catalogSourceHash": "8d9a24fb1349d7271be688adffedcb9df51c5e05dc7b3d2309d4707c1a95a4dc",
       "evidence": [
         {
           "kind": "required",
@@ -79832,7 +79901,7 @@
       ]
     },
     "ge-vernova-r5059755": {
-      "catalogSourceHash": "365e298811b861d4d6314f35c5e79a3b0394fcd546ddc47123440cfa585cb40b",
+      "catalogSourceHash": "de44e29afc07c35752a5af8563327f1626db60d10f81c9e4cc0fbed1ce29fd13",
       "evidence": [
         {
           "kind": "required",
@@ -81449,7 +81518,7 @@
       ]
     },
     "ge-vernova-r5060144": {
-      "catalogSourceHash": "72cebc88ba405bf68aa95dc59e8d39c091e27f28f1de9c9ac8aa245de47b93c3",
+      "catalogSourceHash": "4c7eb7f8dcb04f77dc4ce551ab3d547a312d717610d8d0f8cb35c7df76dc4610",
       "evidence": [
         {
           "kind": "required",
@@ -81495,7 +81564,7 @@
       ]
     },
     "ge-vernova-r5060145": {
-      "catalogSourceHash": "4a1905a17de7ebddb76fc67a3773099faf5ec584a635b9630be1f7b0cffa9e3f",
+      "catalogSourceHash": "2b3c9e17bf5046802a5f87946be6256b56326a4541bafe54e28efc462df37ba0",
       "evidence": [
         {
           "kind": "required",
@@ -128041,7 +128110,7 @@
       ]
     },
     "uber-technologies-304930": {
-      "catalogSourceHash": "f1f8b48ceae8d49ab28d26f0b4f8fa36a3f0c519fd758734b908f201538baa0a",
+      "catalogSourceHash": "889ad385ed481183a34453ae401b5ecc62cce697d4ccf418e306df38d760472f",
       "evidence": [
         {
           "kind": "required",
@@ -128093,16 +128162,11 @@
           "kind": "preferred",
           "text": "Familiarity with C++ and high-performance computing.",
           "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
-          "types": []
         }
       ]
     },
     "uber-technologies-304969": {
-      "catalogSourceHash": "e35cf79533fd41d9dd7fbb6aeb64c83eaa52dd881541f54ddaf45fba1632e68e",
+      "catalogSourceHash": "d88d383255ecede5742b5c2876fcf33350846251e938a54082d853cbb35ed3c7",
       "evidence": [
         {
           "kind": "required",
@@ -128177,11 +128241,6 @@
         {
           "kind": "preferred",
           "text": "A self-starter who thrives in an environment of responsibility and independence, making smart judgments in spite of ambiguity.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
           "types": []
         }
       ]
@@ -128539,7 +128598,7 @@
       ]
     },
     "uber-technologies-305229": {
-      "catalogSourceHash": "2c5dbf01b03c0ba9dea7960b387b9e565eb272c3e91492990e7356dc138f086b",
+      "catalogSourceHash": "730ff8fe705824a5adf587b18a9860a87278cbdffa4e62082f12b2002603a8ee",
       "evidence": [
         {
           "kind": "required",
@@ -128621,11 +128680,6 @@
         {
           "kind": "preferred",
           "text": "Familiarity with subscription metrics including conversion, retention, LTV, cannibalization, and incrementality.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
           "types": []
         }
       ]
@@ -128744,7 +128798,7 @@
       ]
     },
     "uber-technologies-305363": {
-      "catalogSourceHash": "84171e7bf14cea7c6e12447e4ed6412889680589b313c62948635cc101af44c6",
+      "catalogSourceHash": "de19e39ec2b72dcd05f631da64bd24b2ed671051e0bd818f886288aa2b9a9a1a",
       "evidence": [
         {
           "kind": "required",
@@ -128850,16 +128904,11 @@
           "kind": "preferred",
           "text": "Any level of enterprise mobile engineering experience",
           "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
-          "types": []
         }
       ]
     },
     "uber-technologies-305364": {
-      "catalogSourceHash": "a73df88131ad7543669c224c71b630d878e5e30c3e44c1a575e2fedcbf4f304a",
+      "catalogSourceHash": "977495bb784c63b2e21e47e1764512fbf8619491c854bacb2d8fb0ee8276e8e7",
       "evidence": [
         {
           "kind": "required",
@@ -129002,11 +129051,6 @@
           "types": [
             "education"
           ]
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
-          "types": []
         }
       ]
     },
@@ -129286,7 +129330,7 @@
       ]
     },
     "uber-technologies-305409": {
-      "catalogSourceHash": "f4d77273cea0518a142ca44fb2a6689f4fa8b24bbab342c796605cd54fc93cdb",
+      "catalogSourceHash": "dba99150edc3fa730d6744a995d375ea73f776f79855862ac89db605393daf63",
       "evidence": [
         {
           "kind": "required",
@@ -129411,7 +129455,7 @@
       ]
     },
     "uber-technologies-305470": {
-      "catalogSourceHash": "ed9b33667eaae565622a45037c79121e21e5679b7a77e4e54a32b3f4f6a36086",
+      "catalogSourceHash": "69a7e0ebb42a8a44eb1c40d5274ec8035758a29f8b5bb10c5ae394e4b22a8795",
       "evidence": [
         {
           "kind": "required",
@@ -129441,11 +129485,6 @@
           "types": [
             "education"
           ]
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
-          "types": []
         }
       ]
     },
@@ -129541,7 +129580,7 @@
       ]
     },
     "uber-technologies-305516": {
-      "catalogSourceHash": "8abb5d8758b364304e65c6cf32378a45437aca89d1b06ee3452d516f3a1080ce",
+      "catalogSourceHash": "12d5c008071004ada5c43639a92ce6455c81db8b302ac8e445eb10aaa6c390bb",
       "evidence": [
         {
           "kind": "required",
@@ -129571,11 +129610,6 @@
           "types": [
             "technical_competency"
           ]
-        },
-        {
-          "kind": "required",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
-          "types": []
         }
       ]
     },
@@ -129731,7 +129765,7 @@
       ]
     },
     "uber-technologies-305627": {
-      "catalogSourceHash": "4dd903c1335c72ad270d4a23e99573cf16634026d97a45a03045952624f998bd",
+      "catalogSourceHash": "408c0af06ee1996faf3d9a8b9dde0774dd1ebcf33f175dcb4454c0daad63e5d4",
       "evidence": [
         {
           "kind": "required",
@@ -129817,11 +129851,6 @@
         {
           "kind": "preferred",
           "text": "An equity award and other forms of compensation may be included in the offer. You will also be eligible for various benefits.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
           "types": []
         }
       ]
@@ -129909,7 +129938,7 @@
       ]
     },
     "uber-technologies-305676": {
-      "catalogSourceHash": "c663186ca3f40cbdafce809c893b9b4c866898ac2582988f4fc2392ca6db7425",
+      "catalogSourceHash": "85cfa8fcd144b3f8450a7ca0e6467b4fd825f1b765fd68126b13d0c5f4e5cb1c",
       "evidence": [
         {
           "kind": "required",
@@ -129979,11 +130008,6 @@
           "types": [
             "specialized_experience"
           ]
-        },
-        {
-          "kind": "preferred",
-          "text": "You may be eligible for bonuses, equity, and other compensation, as well as a range of benefits. Explore our benefits.",
-          "types": []
         }
       ]
     },
@@ -135122,7 +135146,7 @@
       ]
     },
     "unitedhealth-group-2398462": {
-      "catalogSourceHash": "0b655700ad9ce90b1882d5553f4ce59bee08fdf577c56cf61932d998d71fd729",
+      "catalogSourceHash": "cce385c3195143bf71ce86a82702f31d581250fcb156114e5044d6095d9d0467",
       "evidence": [
         {
           "kind": "required",
@@ -135329,7 +135353,7 @@
       ]
     },
     "unitedhealth-group-2399881": {
-      "catalogSourceHash": "ca90f9330dcd4566f70b56c9bf64b7664bcf7e9006d7e3be84fdf29d654b2f6a",
+      "catalogSourceHash": "e1925c8bfdf2c95b1b38f7b7fdc33c024486d50367ec368b604ce41af56c6ed1",
       "evidence": [
         {
           "kind": "required",
@@ -138351,7 +138375,7 @@
       ]
     },
     "unitedhealth-group-2403977": {
-      "catalogSourceHash": "e19d265863102a0865f225a277441b1a51ff4f59bc8befbc8d99ba0e04b96e94",
+      "catalogSourceHash": "2ef96c1843fd8ef24398279653c4025215ee96d30483800f9c3ad411df72d11f",
       "evidence": [
         {
           "kind": "required",
@@ -138475,7 +138499,7 @@
       ]
     },
     "unitedhealth-group-2403979": {
-      "catalogSourceHash": "de7b5bc3f14f7c8ce5e188609076402bc230b341b0af84c21e48bffa095be95a",
+      "catalogSourceHash": "b5020da2c565f173f0678b053f7d7d63cf05087616f550cbfccad0c6502cd29d",
       "evidence": [
         {
           "kind": "required",
@@ -138647,7 +138671,7 @@
       ]
     },
     "unitedhealth-group-2404166": {
-      "catalogSourceHash": "3dba3b68788b9f80fc5b525a86f4c234e953736292f4a5d6cf84d763f23a3902",
+      "catalogSourceHash": "6d05d81b67e734b6f4e24b7acec4629267a3764414ff599a9e3c55539aa98c0e",
       "evidence": [
         {
           "kind": "required",
@@ -138970,7 +138994,7 @@
       ]
     },
     "unitedhealth-group-2404168": {
-      "catalogSourceHash": "53198cf30d83d2295339b376787344bf84c6c5774dc5a295c186b538606cf9bd",
+      "catalogSourceHash": "357ddda663ed2aef27696d43f314281e6ceda0123c0f6db6c6391741314f7dbc",
       "evidence": [
         {
           "kind": "required",
@@ -142261,7 +142285,7 @@
       ]
     },
     "ups-68ddf19b-da24-40ac-8ebb-2bacda1cf4ba": {
-      "catalogSourceHash": "5c7192c6d24c52e7047922774a5d59024d3e26d2b74694440864be3b91a476b3",
+      "catalogSourceHash": "701a828acab8f44452e2cac018484ea065b1c630e6e346cfabc5fdf48a5a5616",
       "evidence": [
         {
           "kind": "required",
