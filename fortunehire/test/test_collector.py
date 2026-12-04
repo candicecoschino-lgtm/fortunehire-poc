@@ -20,6 +20,42 @@ def body(**changes):
 
 
 class CollectorTests(unittest.TestCase):
+    def test_deel_requires_exact_overview_identity_and_remote_evidence(self):
+        req = "10000000-0000-0000-0000-000000000001"
+        url = f"https://jobs.deel.com/deel/job-details/{req}/overview"
+        title = "Synthetic Deel role"
+        posting = {
+            "id": req, "jobId": "internal", "title": title,
+            "job": {"id": "internal", "workArrangementEnum": "REMOTE"},
+        }
+        html = body(
+            url=url, title=title, identifier={"value": req}, hiringOrganization={"name": "Deel"},
+            jobLocation=[{"address": {"addressLocality": "United States"}}],
+            description="Eligible candidates must be based in the Pacific time zone.",
+        ) + f'<link rel="canonical" href="{url}">' + (
+            "<script>self.__next_f.push(" + json.dumps([1, json.dumps({"jobPosting": posting})]) + ")</script>"
+        )
+        job = c.normalize_posting(html, url, "deel", NOW)
+        self.assertEqual(job["requisitionId"], req)
+        self.assertEqual(job["arrangement"], "remote")
+        self.assertEqual(job["remoteScope"], "unknown")
+        self.assertIsNone(c.normalize_posting(html.replace("United States", "Canada"), url, "deel", NOW))
+        with self.assertRaisesRegex(ValueError, "Conflicting Deel overview identity"):
+            c.normalize_posting(html.replace('"name": "Deel"', '"name": "Unaffiliated"'), url, "deel", NOW)
+        for path in ("application", "overview?utm=example", "overview#apply"):
+            with self.assertRaises(ValueError):
+                c.job_url(url.removesuffix("overview") + path, c.deel.HOST)
+
+        denied = Mock(side_effect=c.SourceError("Deel security challenge"))
+        retained, state, report = c.reconcile("deel", [job], {}, {}, denied, NOW + timedelta(hours=1))
+        self.assertEqual(retained, [job])
+        self.assertFalse(state["missing"])
+        self.assertEqual(len(report["errors"]), 1)
+        missing, state, _ = c.reconcile("deel", [job], {}, {}, lambda _: (404, ""), NOW + timedelta(hours=1))
+        self.assertTrue(missing[0]["postingUnavailable"])
+        closed, _, _ = c.reconcile("deel", missing, state, {}, lambda _: (404, ""), NOW + timedelta(hours=7))
+        self.assertEqual(closed[0]["status"], "closed")
+
     def test_abbott_locale_switch_keeps_original_date_with_same_role(self):
         prefix = 'https://www.jobs.abbott'
         role = '/job/31160508/Clinical-Associate'

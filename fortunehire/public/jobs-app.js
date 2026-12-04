@@ -27,7 +27,14 @@ function card(j,f){
     img.addEventListener('load',()=>{monogram.hidden=true;img.classList.add('is-loaded');},{once:true});
     img.addEventListener('error',()=>{img.remove();monogram.hidden=false;},{once:true});mark.append(img);img.src=new URL(logo.src,import.meta.url).href;
   }
-  const identity=e('div');const title=e('h3',undefined,'job-title');const titleLink=link(j.title,j.url);titleLink.setAttribute('aria-label',`${j.title} at ${j.companyName} (opens employer posting in a new tab)`);title.append(titleLink);
+  const deelOverview=j.companyId==='deel'?'View job on Deel':null;
+  const identity=e('div');const title=e('h3',undefined,'job-title');
+  if(deelOverview)title.textContent=j.title;
+  else {
+    const titleLink=link(j.title,j.url);
+    titleLink.setAttribute('aria-label',`${j.title} at ${j.companyName} (opens employer posting in a new tab)`);
+    title.append(titleLink);
+  }
   const byline=e('div',undefined,'job-byline');const date=searchPostingDate(j);const posted=e('time',postedLabel(date,todayInNewYork()),'job-posted');posted.dateTime=date;posted.title=`Employer posting date: ${labelDate(date)}`;byline.append(e('span',j.companyName,'job-company'),e('span','\u00b7'),posted);identity.append(title,byline);top.append(mark,identity);
   const meta=e('div',undefined,'job-meta');const badges=e('div',undefined,'job-badges');
   for(const arrangement of j.arrangements||[j.arrangement]){
@@ -51,13 +58,18 @@ function card(j,f){
   if(payApplies&&(j.salary||j.publishedPay))body.append(e('p','Employer-published pay: '+salaryText(j)));
   else if(!payApplies)body.append(e('p','Published pay does not have verified applicability to the selected state. Open the employer posting for its location-specific terms.'));
   for(const note of new Set([j.salaryNote,j.publishedPay?.note].filter(Boolean)))body.append(e('p',note));
-  body.append(e('p',j.travelRequired===true?`Travel required: ${j.travelNote}`:j.travelRequired===false?'Travel: employer states none':'Travel requirements not specified'),dl,e('p',j.sourceNote),link('Official posting & application \u2197',j.url),e('br'),link('Employer classification source \u2197',j.companySource));
+  body.append(e('p',j.travelRequired===true?`Travel required: ${j.travelNote}`:j.travelRequired===false?'Travel: employer states none':'Travel requirements not specified'),dl,e('p',j.sourceNote),link(deelOverview||'Official posting & application \u2197',j.url),e('br'),link('Employer classification source \u2197',j.companySource));
   details.append(summary,body);
   const pay=e('div',undefined,'job-pay');const presentation=paySummary(j,selectedStates);
   if(presentation.detail){pay.append(e('p',presentation.text,'job-salary'));const button=e('button','Full pay details \u2193','inline-detail');button.type='button';button.setAttribute('aria-label',`View published pay for ${j.title} at ${j.companyName}`);button.addEventListener('click',()=>{details.open=true;summary.focus();});pay.append(button);}
   else pay.append(e('p',presentation.text,'job-salary'+(!j.salary&&!j.publishedPay||!payApplies?' unavailable':'')));
   if(presentation.note)pay.append(e('p',presentation.note,'pay-context'));
-  const actions=e('div',undefined,'job-actions');const apply=link(j.organizerUnavailable?'View employer posting \u2197':'Apply at employer \u2197',j.url);apply.className='career-link';apply.setAttribute('aria-label',`${j.organizerUnavailable?'View employer posting':'View role and apply'}: ${j.title} at ${j.companyName} (opens in a new tab)`);actions.append(apply);
+  const actions=e('div',undefined,'job-actions');
+  const apply=link(deelOverview||(j.organizerUnavailable?'View employer posting \u2197':'Apply at employer \u2197'),j.url);
+  apply.className='career-link';
+  const linkLabel=deelOverview||(j.organizerUnavailable?'View employer posting':'View role and apply');
+  apply.setAttribute('aria-label',`${linkLabel}: ${j.title} at ${j.companyName} (opens in a new tab)`);
+  actions.append(apply);
   const tools=e('div',undefined,'job-tools'),flags=activityFlags(activity,j.id);
   for(const [flag,on,off] of [['saved','Saved','Save'],['hidden','Unhide','Hide'],['applied','Applied','Mark applied']]){
     const button=e('button',flags[flag]?on:off,'job-tool');button.type='button';button.dataset.action=flag;button.disabled=!activityAvailable;

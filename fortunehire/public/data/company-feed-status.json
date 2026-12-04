@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "coverage": "All 94 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
-    "access-restricted": 7,
-    "connected": 69,
+    "access-restricted": 6,
+    "connected": 70,
     "paused": 1,
     "verification-needed": 17
   },
@@ -1194,12 +1194,12 @@
     {
       "companyId": "deel",
       "company": "Deel",
-      "status": "access-restricted",
-      "reason": "Deel’s official careers inventory links to jobs.deel.com/deel/job-details/<id>/application. The portal’s robots.txt rules exclude the exact U.S. application URL, so the application was not fetched and the feed remains disabled.",
-      "nextStep": "Verify a permitted employer application route before enabling collection.",
+      "status": "connected",
+      "reason": "Deel’s official sitemap and individual job overviews are verified. Job links open the exact overview. Application forms were not checked.",
+      "nextStep": "Monitor overview availability and original posting dates on the existing capped refresh.",
       "officialCareerUrl": "https://www.deel.com/careers/",
-      "latestVerificationUrl": "https://jobs.deel.com/deel/job-details/ab961995-cabd-44b3-a466-f7cd9991aac2/application",
-      "reviewedAt": "2026-12-03"
+      "latestVerificationUrl": "https://jobs.deel.com/deel/job-details/39e4c3a3-8f4f-442a-b4ca-e6124b3cea88/overview",
+      "reviewedAt": "2026-12-04"
     },
     {
       "companyId": "ashby",

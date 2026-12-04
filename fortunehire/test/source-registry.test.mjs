@@ -8,7 +8,9 @@ test('every enabled feed belongs to a reviewed directory employer and career hos
   assert.equal(registry.schemaVersion,1);
   for(const [id,source] of Object.entries(registry.sources)){
     const company=companies.find(c=>c.id===id);assert.ok(company,id);
-    assert.equal(source.host,new URL(company.careerUrl).hostname);
+    const careerHost=new URL(company.careerUrl).hostname;
+    assert.equal(source.host,id==='deel'?'jobs.deel.com':careerHost);
+    if(id==='deel')assert.equal(careerHost,'www.deel.com');
     assert.ok(typeof source.sector==='string'&&source.sector.trim());
   }
 });

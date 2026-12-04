@@ -117001,6 +117001,119 @@
       ]
     },
     {
+      "id": "deel-39e4c3a3-8f4f-442a-b4ca-e6124b3cea88",
+      "companyId": "deel",
+      "requisitionId": "39e4c3a3-8f4f-442a-b4ca-e6124b3cea88",
+      "identifierType": "posting-id",
+      "title": "Account Executive, Enterprise | North America",
+      "url": "https://jobs.deel.com/deel/job-details/39e4c3a3-8f4f-442a-b4ca-e6124b3cea88/overview",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": {
+        "text": "Compensation: $135,000 US Base + Commissions Application Deadline for U.S.",
+        "scopeStates": [],
+        "note": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering."
+      },
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Identify and develop opportunities for new business and/or account expansion.",
+          "Lead the full sales process, from prospecting and discovery to negotiation and closing.",
+          "Present tailored solutions and effectively communicate Deel’s value proposition.",
+          "Maintain an active and healthy sales pipeline through outbound outreach, inbound lead management, and ongoing client engagement.",
+          "Collaborate with internal teams (SDR, Customer Success, Product, Marketing, Sales Ops, Legal) to support client needs and ensure a seamless experience.",
+          "Prepare accurate forecasts and keep CRM data up to date, including account details, activities, opportunities, and pipeline.",
+          "Provide feedback on customer needs, market trends, and product opportunities to internal stakeholders."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Employer-published pay text. Period, pay components, or location-specific bands require confirmation; this text is not used for numeric pay filtering.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-12-01",
+      "closesAt": null,
+      "reviewedAt": "2026-12-04",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Verified against Deel’s official job overview. The application form was not checked.",
+      "checkedAt": "2026-12-04T12:23:29.248028+00:00",
+      "collectionMethod": "deel-public-overview",
+      "sourceHash": "5015419ebc1780289283bb170489b6f863ea138db1cbe20666f736ba4c51c3d0",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "sales",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Account Executive, Enterprise | North America",
+        "Maintain an active and healthy sales pipeline through outbound outreach, inbound lead management, and ongoing client engagement."
+      ]
+    },
+    {
+      "id": "deel-e188c0d9-7edb-44eb-867e-9b47d6a5d6f9",
+      "companyId": "deel",
+      "requisitionId": "e188c0d9-7edb-44eb-867e-9b47d6a5d6f9",
+      "identifierType": "posting-id",
+      "title": "Staff Product Manager, FinTech",
+      "url": "https://jobs.deel.com/deel/job-details/e188c0d9-7edb-44eb-867e-9b47d6a5d6f9/overview",
+      "arrangement": "remote",
+      "locations": [],
+      "remoteScope": "nationwide",
+      "eligibleStates": [],
+      "locationNote": "Remote within the U.S.",
+      "employmentType": "Full-time",
+      "salary": null,
+      "publishedPay": null,
+      "functionContext": {
+        "version": 2,
+        "duties": [
+          "Partner with engineering, design, compliance, and treasury to ship quickly in a regulated environment."
+        ],
+        "requiredSkills": [],
+        "preferredSkills": [],
+        "category": ""
+      },
+      "salaryNote": "Pay or geographic scope not verified automatically. See employer posting.",
+      "travelRequired": null,
+      "travelNote": "Travel not verified automatically.",
+      "postedAt": "2026-12-01",
+      "closesAt": null,
+      "reviewedAt": "2026-12-04",
+      "status": "reviewed",
+      "sector": "Technology",
+      "sourceNote": "Verified against Deel’s official job overview. The application form was not checked.",
+      "checkedAt": "2026-12-04T12:23:29.248028+00:00",
+      "collectionMethod": "deel-public-overview",
+      "sourceHash": "1096e769e57620efcda3260aec3de238eda573ee275786510c0cc49ac845ae1f",
+      "evidence": {
+        "arrangement": "JobPosting.jobLocationType=TELECOMMUTE",
+        "travel": "",
+        "salary": "",
+        "deadline": "",
+        "employmentType": "Employer employmentType explicitly states full-time."
+      },
+      "primaryJobFunction": "product",
+      "jobFunctionBasis": "job title",
+      "jobFunctionConfidence": "medium",
+      "jobFunctionReviewRequired": false,
+      "jobFunctionEvidence": [
+        "Staff Product Manager, FinTech"
+      ]
+    },
+    {
       "id": "dell-292384",
       "companyId": "dell",
       "requisitionId": "292384",
@@ -334814,7 +334927,7 @@
   ],
   "automation": {
     "schemaVersion": 1,
-    "attemptedAt": "2026-12-04T12:08:16.276393+00:00",
+    "attemptedAt": "2026-12-04T12:23:29.248028+00:00",
     "postingWindowDays": 14,
     "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
     "sources": {
@@ -335942,6 +336055,21 @@
         "discoveryLimited": true,
         "boardPostingsObserved": 50,
         "lastSuccessfulAt": "2026-12-03T22:54:59.386104+00:00"
+      },
+      "deel": {
+        "discovered": 228,
+        "checked": 20,
+        "added": 2,
+        "changed": 0,
+        "closed": 0,
+        "skipped": 17,
+        "outsidePostingWindow": 1,
+        "warnings": [],
+        "errors": [],
+        "activeTracked": 2,
+        "pendingClosureChecks": 0,
+        "discoveryLimited": false,
+        "lastSuccessfulAt": "2026-12-04T12:23:29.248028+00:00"
       }
     }
   }

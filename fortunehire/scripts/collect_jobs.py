@@ -29,12 +29,13 @@ from function_context import extract_function_context
 import requested_ats_feeds as ats
 import verified_career_portals as portals
 import stripe_public as stripe
+import deel_public as deel
 from public_listing_feeds import (
     FEEDS as PUBLIC_LISTING_FEEDS, has_application, role_id as public_listing_role_id,
     spectrum_posting_date,
 )
 
-EVIDENCE_ONLY_HOSTS = PUBLIC_LISTING_FEEDS.keys() | ats.HOSTS | portals.HOSTS | {stripe.HOST}
+EVIDENCE_ONLY_HOSTS = PUBLIC_LISTING_FEEDS.keys() | ats.HOSTS | portals.HOSTS | {stripe.HOST, deel.HOST}
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY=json.loads((ROOT/'public/data/job-sources.json').read_text(encoding='utf-8'))
@@ -59,6 +60,9 @@ def safe_url(url, host):
 
 
 def job_url(url, host):
+    if host==deel.HOST:
+        if not deel.role_id(url): raise ValueError('Not an individual Deel overview URL')
+        return url
     if host==stripe.HOST:
         if not stripe.role_id(url): raise ValueError("Not an individual Stripe application URL")
         return url
@@ -96,6 +100,8 @@ def job_url(url, host):
 
 
 def posting_key(url):
+    if urllib.parse.urlsplit(url).hostname==deel.HOST:
+        return deel.role_id(url) or ''
     if urllib.parse.urlsplit(url).hostname==stripe.HOST:
         return stripe.role_id(url) or ""
     if urllib.parse.urlsplit(url).hostname == portals.SLALOM:
@@ -372,6 +378,9 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         except ValueError: pass
     if len(matched) != 1: raise ValueError('Missing or ambiguous matching JobPosting data; '+str(len(candidates))+' structured candidates found')
     source = matched[0]
+    if company=='deel':
+        source=deel.enrich(source,body,url,page.canonical)
+        if source is None: return None
     if company=='meta':
         from meta_public import enrich
         source=enrich(source,body,url)
@@ -402,7 +411,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         req=posting_key(url);identifier_type='posting-id'
     if not title or not req: raise ValueError('Missing title or requisition')
     description = Page(html.unescape(str(source.get('description', '')))).text
-    if company=='home-depot' or source.get('_adapter') in ('meta-public-jobposting-and-matched-details','verizon-public-page-data','oracle-public-requisition-details','valero-public-taleo-display-data','amazon-public-search-and-role-page','apple-public-location-posting','salesforce-public-role-details','employer-pcsx-page-and-public-details','greenhouse-public-first-published','ashby-public-jobposting','verified-employer-portal'):
+    if company=='home-depot' or source.get('_adapter') in ('meta-public-jobposting-and-matched-details','verizon-public-page-data','oracle-public-requisition-details','valero-public-taleo-display-data','amazon-public-search-and-role-page','apple-public-location-posting','salesforce-public-role-details','employer-pcsx-page-and-public-details','greenhouse-public-first-published','ashby-public-jobposting','verified-employer-portal','deel-public-overview'):
         # These readers already isolate the individual role. Navigation,
         # suggested jobs and footer labels cannot populate its filters.
         page.parts=[description]
@@ -556,14 +565,14 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
     remote_restriction = ''
-    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl','clickhouse','grafana-labs','tailscale','ashby','huntress'):
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl','clickhouse','grafana-labs','tailscale','ashby','huntress','deel'):
         from location_worksite import explicit_remote_states
         allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
         if allowed:
             eligible = sorted(set(allowed).intersection(eligible)) if eligible else allowed
         if excluded:
             eligible = sorted(set(eligible).difference(excluded))
-    if arrangement == 'remote' and company in ('clickhouse','grafana-labs','tailscale','ashby','huntress'):
+    if arrangement == 'remote' and company in ('clickhouse','grafana-labs','tailscale','ashby','huntress','deel'):
         from location_worksite import regional_remote_restriction
         regional = regional_remote_restriction(description)
         if regional:
@@ -666,7 +675,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         'travelRequired':travel, 'travelNote':travel_evidence or 'Travel not verified automatically.',
         'postedAt':posted, 'closesAt':deadline,
         'reviewedAt':today, 'status':'closed' if source.get('_employerClosed') or deadline and deadline<today else 'reviewed', 'sector':sector,
-        'sourceNote':'Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.'+(' Employer requisition reference: '+employer_identifier[:100]+'.' if company=='home-depot' and employer_identifier else '')+(' '+source['_homeDepotWorksite'] if company=='home-depot' and source.get('_homeDepotWorksite') else '')+(' Employer work setting: '+source['_salesforceRemoteType']+'. Location labels containing Remote do not override this setting.' if company=='salesforce' and source.get('_salesforceRemoteType') else '')+(' '+deadline_note if deadline_note else ''),
+        'sourceNote':('Verified against Deel’s official job overview. The application form was not checked.' if company=='deel' else 'Automatically checked against the official individual posting. Missing fields remain unknown; pilot coverage is limited.')+(' Employer requisition reference: '+employer_identifier[:100]+'.' if company=='home-depot' and employer_identifier else '')+(' '+source['_homeDepotWorksite'] if company=='home-depot' and source.get('_homeDepotWorksite') else '')+(' Employer work setting: '+source['_salesforceRemoteType']+'. Location labels containing Remote do not override this setting.' if company=='salesforce' and source.get('_salesforceRemoteType') else '')+(' '+deadline_note if deadline_note else ''),
         'checkedAt':now.isoformat(), 'collectionMethod':source.get('_adapter') or 'official-jobposting-jsonld',
         'sourceHash':hashlib.sha256(json.dumps({'structured':source,'locations':locations,'arrangement':arrangement_evidence,'remoteScope':remote_scope,'travel':travel_evidence,'employmentType':employment,'deadline':deadline,'publishedPay':published_pay},sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
         'evidence':{'arrangement':arrangement_evidence,'travel':travel_evidence,'salary':salary_evidence,'deadline':deadline_note,**({'location':location_evidence} if location_evidence else {}),**({'remoteRestriction':remote_restriction} if remote_restriction else {}),**({'employmentType':employment_evidence} if employment_evidence else {})},
@@ -680,6 +689,8 @@ class SourceError(RuntimeError): pass
 class RestrictedRedirect(urllib.request.HTTPRedirectHandler):
     def __init__(self, host): self.host = host
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if self.host==deel.HOST:
+            raise SourceError('Deel request redirected; destination was not fetched: '+req.full_url)
         apple_policy={('https://jobs.apple.com/robots.txt','https://apple.com/pagenotfound'),('https://apple.com/pagenotfound','https://www.apple.com/pagenotfound')}
         if self.host=='jobs.apple.com' and (req.full_url,newurl) in apple_policy:
             # Exact published robots chain terminates at a corporate HTTP 404.
@@ -706,15 +717,18 @@ class Client:
         self.opener = urllib.request.build_opener(RestrictedRedirect(host))
         self.robots = None
         status, body = self.get('https://'+host+'/robots.txt', check=False)
-        if status == 404: body = ''
-        elif status != 200: raise SourceError('Cannot establish crawler rules: HTTP '+str(status))
+        if status == 404 and host!=deel.HOST: body = ''
+        elif status != 200: raise SourceError('Cannot establish crawler rules: HTTP '+str(status)+(': '+deel.ROBOTS if host==deel.HOST else ''))
         self.robots = CrawlerRules()
         self.robots.parse(body.splitlines())
         self.delay = max(delay, self.robots.crawl_delay(UA) or self.robots.crawl_delay('*') or 0)
 
     def get(self, url, check=True):
         safe_url(url, self.host)
-        if check and not self.robots.can_fetch(UA, url): raise SourceError('Crawler rules exclude requested URL')
+        if self.host==deel.HOST and not deel.allowed_url(url):
+            raise SourceError('Deel URL outside the reviewed overview and sitemap routes: '+url)
+        if check and not self.robots.can_fetch(UA, url):
+            raise SourceError('Crawler rules exclude requested URL'+(': '+url if self.host==deel.HOST else ''))
         time.sleep(max(0, self.last+self.delay-time.monotonic()))
         self.last = time.monotonic()
         req = urllib.request.Request(url, headers={'User-Agent':UA,'Accept':'text/html, application/xml;q=0.9, */*;q=0.8'})
@@ -724,8 +738,17 @@ class Client:
                     limit=32_000_000 if urllib.parse.urlsplit(url).path.endswith('.xml') else 25_000_000
                     raw = response.read(limit+1)
                     if len(raw)>limit: raise SourceError('Response exceeds size limit')
-                    return response.status, raw.decode('utf-8-sig')
+                    body=raw.decode('utf-8-sig')
+                    if self.host==deel.HOST and (response.headers.get('Cf-Mitigated') or deel.security_challenge(body)):
+                        raise SourceError('Deel security challenge at '+url+' (HTTP '+str(response.status)+')')
+                    return response.status, body
             except urllib.error.HTTPError as error:
+                if self.host==deel.HOST:
+                    challenge=(error.headers or {}).get('Cf-Mitigated')
+                    if not challenge and error.code in (404,410,502,503,504):
+                        challenge=deel.security_challenge(error.read(65536).decode('utf-8',errors='replace'))
+                    if challenge:
+                        raise SourceError('Deel security challenge at '+url+' (HTTP '+str(error.code)+')') from error
                 if error.code in (404,410): return error.code, ''
                 # Brief gateway/service failures may recover. Denials, rate limits
                 # and challenges are never retried, including challenges with 5xx.
@@ -743,7 +766,7 @@ class Client:
                         time.sleep(max(self.delay,wait));self.last=time.monotonic()
                         continue
                 # Never retry access denial or rate limiting.
-                raise SourceError('Employer request failed: HTTP '+str(error.code)) from error
+                raise SourceError('Employer request failed: HTTP '+str(error.code)+(' at '+url if self.host==deel.HOST else '')) from error
             except (http.client.IncompleteRead,http.client.RemoteDisconnected,TimeoutError,ConnectionResetError,urllib.error.URLError) as error:
                 if attempt==2: raise SourceError('Interrupted employer download after three attempts: '+str(error)) from error
                 time.sleep(2*(attempt+1))
@@ -765,6 +788,8 @@ def discover(client, client_factory=None, *, now=None):
         return url
     # Sitemaps are published discovery documents, not excluded search endpoints.
     published=client.robots.site_maps() if client.robots else None
+    if client.host==deel.HOST:
+        published=[deel.SITEMAP]
     queue=[sitemap_url(u) for u in (published or ['https://'+client.host+'/sitemap.xml']) if urllib.parse.urlsplit(u).hostname==client.host]
     seen=set();found={};dates={};client.discovery_warnings=[]
     while queue and len(seen)<20:
