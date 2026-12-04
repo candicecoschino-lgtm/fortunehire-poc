@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-03T22:48:58.466960+00:00",
+  "attemptedAt": "2026-12-04T12:08:16.276393+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
@@ -1095,6 +1095,39 @@
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T22:48:58.466960+00:00"
+    },
+    "ashby": {
+      "discovered": 39,
+      "checked": 21,
+      "added": 1,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 18,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 3,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 74,
+      "lastSuccessfulAt": "2026-12-04T12:08:16.276393+00:00",
+      "deferredForReview": 1
+    },
+    "huntress": {
+      "discovered": 31,
+      "checked": 20,
+      "added": 5,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 6,
+      "outsidePostingWindow": 9,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 5,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 50,
+      "lastSuccessfulAt": "2026-12-03T22:54:59.386104+00:00"
     }
   }
 }

@@ -52,3 +52,10 @@ test('onboarded employer evidence keeps event marketing and People & Talent visi
     functionContext:{...context,duties:[],category:'People & Talent'}};
   assert.equal(jobFunctionResult(people).primaryFunction,'hr');
 });
+
+
+test('Ashby’s verified function leadership roles are discoverable in Sales and Customer Success',()=>{
+  for(const [title,expected] of [['Head of Mid Market Sales, Americas','sales'],['Head of Customer Education','success']]){
+    assert.equal(jobFunctionResult({companyId:'ashby',title}).primaryFunction,expected);
+  }
+});

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-03",
-  "coverage": "All 91 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "coverage": "All 94 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
-    "access-restricted": 6,
-    "connected": 67,
+    "access-restricted": 7,
+    "connected": 69,
     "paused": 1,
     "verification-needed": 17
   },
@@ -1189,6 +1189,34 @@
       "reason": "The employer careers page links to Greenhouse. U.S. locations, original publication dates, and exact application forms were verified; duplicate requisitions were excluded.",
       "nextStep": "Monitor the existing bounded scheduled refresh and regional hiring evidence.",
       "officialCareerUrl": "https://job-boards.greenhouse.io/tailscale",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "deel",
+      "company": "Deel",
+      "status": "access-restricted",
+      "reason": "Deel’s official careers inventory links to jobs.deel.com/deel/job-details/<id>/application. The portal’s robots.txt rules exclude the exact U.S. application URL, so the application was not fetched and the feed remains disabled.",
+      "nextStep": "Verify a permitted employer application route before enabling collection.",
+      "officialCareerUrl": "https://www.deel.com/careers/",
+      "latestVerificationUrl": "https://jobs.deel.com/deel/job-details/ab961995-cabd-44b3-a466-f7cd9991aac2/application",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "ashby",
+      "company": "Ashby",
+      "status": "connected",
+      "reason": "Ashby’s careers page embeds its public Ashby board. Individual roles and application pages match the employer, posting ID, and employer posted date.",
+      "nextStep": "Monitor the existing capped refresh and role-specific U.S. hiring restrictions.",
+      "officialCareerUrl": "https://jobs.ashbyhq.com/Ashby",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "huntress",
+      "company": "Huntress",
+      "status": "connected",
+      "reason": "Huntress links its public Greenhouse board. Exact postings and applications matched Huntress Labs, their original first-published dates, and explicit U.S. location and work-arrangement evidence.",
+      "nextStep": "Monitor the existing capped refresh and role-specific U.S. hiring restrictions.",
+      "officialCareerUrl": "https://job-boards.greenhouse.io/huntress",
       "reviewedAt": "2026-12-03"
     }
   ]

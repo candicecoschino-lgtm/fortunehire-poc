@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "91 reviewed employers, including 72 from the 2026 Fortune 500 and nineteen additional companies.",
+  "coverage": "94 reviewed employers, including 72 from the 2026 Fortune 500 and twenty-two additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1549,6 +1549,75 @@
         {
           "label": "Company headquarters or registered address",
           "url": "https://tailscale.com/legal/terms"
+        }
+      ]
+    },
+    {
+      "id": "deel",
+      "name": "Deel",
+      "industry": "Global Payroll and Workforce Software",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://www.deel.com/careers/",
+      "profileSource": "https://www.deel.com/about/",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Deel provides global payroll and workforce software. Its privacy policy lists San Francisco as its principal office. Its careers page links to applications on jobs.deel.com.",
+      "supportingSources": [
+        {
+          "label": "Employer recruiting page",
+          "url": "https://jobs.deel.com/"
+        },
+        {
+          "label": "Company headquarters or principal office",
+          "url": "https://www.deel.com/legal/privacy-policy/"
+        }
+      ]
+    },
+    {
+      "id": "ashby",
+      "name": "Ashby",
+      "industry": "Recruiting and Talent Software",
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California"
+      },
+      "careerUrl": "https://jobs.ashbyhq.com/Ashby",
+      "profileSource": "https://www.ashbyhq.com/story",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Ashby provides recruiting software and lists San Francisco as its principal place of business. Its careers page embeds this Ashby board.",
+      "supportingSources": [
+        {
+          "label": "Employer recruiting page",
+          "url": "https://www.ashbyhq.com/careers"
+        },
+        {
+          "label": "Company headquarters or principal office",
+          "url": "https://www.sec.gov/Archives/edgar/data/1913750/000191375024000001/xslFormDX01/primary_doc.xml"
+        }
+      ]
+    },
+    {
+      "id": "huntress",
+      "name": "Huntress",
+      "industry": "Managed Cybersecurity Software",
+      "headquarters": {
+        "city": "Columbia",
+        "state": "Maryland"
+      },
+      "careerUrl": "https://job-boards.greenhouse.io/huntress",
+      "profileSource": "https://www.huntress.com/company/our-story",
+      "reviewedAt": "2026-12-03",
+      "verificationNote": "Huntress provides managed cybersecurity software, lists Columbia as its headquarters, and links its Greenhouse board from its careers page.",
+      "supportingSources": [
+        {
+          "label": "Employer recruiting page",
+          "url": "https://www.huntress.com/company/careers"
+        },
+        {
+          "label": "Company headquarters or principal office",
+          "url": "https://www.huntress.com/contact-us"
         }
       ]
     }
