@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "listYear": 2026,
-  "coverage": "94 reviewed employers, including 72 from the 2026 Fortune 500 and twenty-two additional companies.",
+  "coverage": "97 reviewed employers, including 72 from the 2026 Fortune 500 and twenty-five additional companies.",
   "companies": [
     {
       "id": "alphabet",
@@ -1620,6 +1620,69 @@
           "url": "https://www.huntress.com/contact-us"
         }
       ]
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "industry": "DevSecOps Software",
+      "headquarters": null,
+      "careerUrl": "https://job-boards.greenhouse.io/gitlab",
+      "profileSource": "https://about.gitlab.com/company/",
+      "reviewedAt": "2026-12-04",
+      "verificationNote": "GitLab uses the Greenhouse openings tenant. Its separate Prospects and talent-interest listings are excluded. GitLab’s SEC filing confirms it has no headquarters.",
+      "supportingSources": [
+        {
+          "label": "Employer recruiting page",
+          "url": "https://about.gitlab.com/jobs/"
+        },
+        {
+          "label": "Headquarters or company address information",
+          "url": "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/gtlb-20261031.htm"
+        }
+      ],
+      "headquartersNote": "All-remote company with no headquarters"
+    },
+    {
+      "id": "trm-labs",
+      "name": "TRM Labs",
+      "industry": "Blockchain Intelligence Software",
+      "headquarters": null,
+      "careerUrl": "https://jobs.ashbyhq.com/trm-labs",
+      "profileSource": "https://www.trmlabs.com/our-mission",
+      "reviewedAt": "2026-12-04",
+      "verificationNote": "TRM Labs offers blockchain intelligence software and lists the same posting IDs on its careers site and its Ashby board. The employer describes itself as remote-first.",
+      "supportingSources": [
+        {
+          "label": "Employer recruiting page",
+          "url": "https://www.trmlabs.com/careers"
+        },
+        {
+          "label": "Headquarters or company address information",
+          "url": "https://www.trmlabs.com/careers/faq"
+        }
+      ],
+      "headquartersNote": "Remote-first company. Headquarters not specified."
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "industry": "AI Audio Software",
+      "headquarters": null,
+      "careerUrl": "https://jobs.ashbyhq.com/elevenlabs",
+      "profileSource": "https://elevenlabs.io/press",
+      "reviewedAt": "2026-12-04",
+      "verificationNote": "ElevenLabs develops AI audio software. Its official careers site and Ashby board use the same role IDs. The company lists its U.S. legal address in New York.",
+      "supportingSources": [
+        {
+          "label": "Employer recruiting page",
+          "url": "https://elevenlabs.io/careers/positions"
+        },
+        {
+          "label": "Headquarters or company address information",
+          "url": "https://elevenlabs.io/contact-legal"
+        }
+      ],
+      "headquartersNote": "U.S. headquarters city not verified"
     }
   ]
 }

@@ -146,6 +146,16 @@ function verifiedPortalFunction(job, duties) {
       /\b(?:people (?:operations|services)|compensation analyst|benefits specialist)\b/i.test(title)) {
     return makeResult('hr','employer category',[title,'People & Talent']);
   }
+  const category=job.functionContext?.category;
+  if (job.companyId==='gitlab' && category==='Talent Acquisition' &&
+      /\b(?:TA|talent) operations specialist\b/i.test(title)) {
+    return makeResult('hr','employer category',[title,category]);
+  }
+  if (job.companyId==='trm-labs' &&
+      ((['Sales','Direct Sales'].includes(category) && /^(?:capture manager|account director)\b/i.test(title)) ||
+       (category==='Go-To-Market' && /^business development executive\b/i.test(title)))) {
+    return makeResult('sales','employer category',[title,category]);
+  }
   if (job.companyId==='ge-vernova') {
     if (/\btool crib (?:attendant|technician)\b/i.test(title)) return makeResult('logistics','job title',[title]);
     if (/\bcores and castings materials internship\b/i.test(title)) {

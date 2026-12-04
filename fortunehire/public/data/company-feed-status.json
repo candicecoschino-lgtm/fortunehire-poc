@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-04",
-  "coverage": "All 94 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
+  "coverage": "All 97 directory companies have a reviewed feed status. Connected does not mean complete job coverage. A failed check does not establish that a paid provider is required.",
   "counts": {
     "access-restricted": 6,
-    "connected": 70,
+    "connected": 73,
     "paused": 1,
     "verification-needed": 17
   },
@@ -1218,6 +1218,33 @@
       "nextStep": "Monitor the existing capped refresh and role-specific U.S. hiring restrictions.",
       "officialCareerUrl": "https://job-boards.greenhouse.io/huntress",
       "reviewedAt": "2026-12-03"
+    },
+    {
+      "companyId": "gitlab",
+      "company": "GitLab",
+      "status": "connected",
+      "reason": "Verified exact applications on the employer’s Greenhouse openings board with original first-published dates. The Prospects tenant is excluded.",
+      "nextStep": "Monitor the existing capped refresh and role-specific U.S. hiring restrictions.",
+      "officialCareerUrl": "https://job-boards.greenhouse.io/gitlab",
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "companyId": "trm-labs",
+      "company": "TRM Labs",
+      "status": "connected",
+      "reason": "Matched the employer’s Ashby board, individual role dates, and exact application forms.",
+      "nextStep": "Monitor the existing capped refresh and role-specific U.S. hiring restrictions.",
+      "officialCareerUrl": "https://jobs.ashbyhq.com/trm-labs",
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "companyId": "elevenlabs",
+      "company": "ElevenLabs",
+      "status": "connected",
+      "reason": "Matched the employer’s Ashby board, individual role dates, and exact application forms.",
+      "nextStep": "Monitor the existing capped refresh and role-specific U.S. hiring restrictions.",
+      "officialCareerUrl": "https://jobs.ashbyhq.com/elevenlabs",
+      "reviewedAt": "2026-12-04"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 70 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 73 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -157,3 +157,7 @@ ClickHouse uses the employer-linked public Ashby board and exact dated roles and
 ## Deel, Ashby, and Huntress
 
 Ashby embeds its own public Ashby board. Discovery uses the listed U.S. locations and exact role and application pages verify identity and posted dates. Huntress uses its employer-linked Greenhouse board and original first-published dates. A role's Remote US location verifies the work arrangement. Region and time-zone restrictions still control state eligibility. Deel uses its public sitemap and exact individual overview URLs. The collector checks the portal’s crawler rules, then verifies the overview’s canonical URL, Deel JobPosting identity, original posting date, and U.S. location. Remote and state eligibility depend on the role’s work arrangement and restrictions. Deel’s outbound links say “View job on Deel” and open the verified overview. The collector does not fetch the portal’s application or API routes. Existing caps, pacing, scheduling, and closure checks apply.
+
+## GitLab, TRM Labs, and ElevenLabs
+
+GitLab uses the Greenhouse openings board and first-published date. Its separate Prospects tenant and expressions of interest are excluded. TRM Labs and ElevenLabs use their official Ashby boards and exact individual roles and application forms. The employer-posted JobPosting date controls freshness on Ashby. Explicit role text can narrow the ATS location label or override its workplace setting. State eligibility stays unknown where a metro or time-zone residency restriction cannot be verified at the state level. The existing ATS caps, pacing, and schedule apply.

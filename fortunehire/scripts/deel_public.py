@@ -26,13 +26,6 @@ def allowed_url(url):
     return url in (ROBOTS, SITEMAP) or role_id(url) is not None
 
 
-def security_challenge(body):
-    return bool(re.search(
-        r'<title>\s*(?:just a moment|access denied|attention required|security verification)|'
-        r'(?:id=["\x27]cf-challenge-running|/cdn-cgi/challenge-platform/)', body, re.I
-    ))
-
-
 def overview_job(body, req, title):
     for script in re.findall(r'<script[^>]*>self\.__next_f\.push\((\[.*?\])\)\s*;?</script>', body, re.S):
         data = json.loads(script)
