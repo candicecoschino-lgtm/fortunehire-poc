@@ -30,6 +30,7 @@ import requested_ats_feeds as ats
 import verified_career_portals as portals
 import stripe_public as stripe
 import deel_public as deel
+from refresh_progress import SourceProgress, emit as emit_progress, request_event
 from public_listing_feeds import (
     FEEDS as PUBLIC_LISTING_FEEDS, has_application, role_id as public_listing_role_id,
     spectrum_posting_date,
@@ -739,6 +740,13 @@ class Client:
         self.delay = max(delay, self.robots.crawl_delay(UA) or self.robots.crawl_delay('*') or 0)
 
     def get(self, url, check=True):
+        try:
+            return self._get(url, check)
+        except (SourceError, ValueError, urllib.error.URLError, TimeoutError) as error:
+            request_event("request_error", url=url, error=str(error)[:500])
+            raise
+
+    def _get(self, url, check):
         safe_url(url, self.host)
         if self.host==deel.HOST and not deel.allowed_url(url):
             raise SourceError('Deel URL outside the reviewed overview and sitemap routes: '+url)
@@ -779,13 +787,19 @@ class Client:
                             try:wait=max(wait,(parsedate_to_datetime(retry_after)-datetime.now(timezone.utc)).total_seconds())
                             except (TypeError,ValueError,OverflowError):wait=None
                     if wait is not None and wait<=60:
-                        time.sleep(max(self.delay,wait));self.last=time.monotonic()
+                        delay = max(self.delay, wait)
+                        request_event("request_retry", url=url, attempt=attempt+1,
+                                      delaySeconds=round(delay, 3), error=f"HTTP {error.code}")
+                        time.sleep(delay);self.last=time.monotonic()
                         continue
                 # Never retry access denial or rate limiting.
                 raise SourceError('Employer request failed: HTTP '+str(error.code)+(' at '+url if self.host in ats.HOSTS | {ats.GREENHOUSE_API, deel.HOST} else '')) from error
             except (http.client.IncompleteRead,http.client.RemoteDisconnected,TimeoutError,ConnectionResetError,urllib.error.URLError) as error:
                 if attempt==2: raise SourceError('Interrupted employer download after three attempts: '+str(error)) from error
-                time.sleep(2*(attempt+1))
+                delay = 2*(attempt+1)
+                request_event("request_retry", url=url, attempt=attempt+1, delaySeconds=delay,
+                              error=str(error)[:500])
+                time.sleep(delay)
 
 
 def discover(client, client_factory=None, *, now=None):
@@ -819,7 +833,9 @@ def discover(client, client_factory=None, *, now=None):
             continue
         if status!=200: continue
         try: root=ET.fromstring(body)
-        except ET.ParseError as error: raise SourceError('Invalid employer sitemap response') from error
+        except ET.ParseError as error:
+            request_event("discovery_error", url=sitemap, error="Invalid employer sitemap response")
+            raise SourceError('Invalid employer sitemap response') from error
         ns=root.tag.split('}',1)[0]+'}' if root.tag.startswith('{') else ''
         if root.tag==ns+'sitemapindex':
             children=[entry.findtext(ns+'loc') for entry in root.findall(ns+'sitemap')]
@@ -881,7 +897,7 @@ def same_abbott_posting_in_another_locale(previous, job):
 
 
 def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=100, discovery_dates=None,
-              *, capture_qualification=None):
+              *, capture_qualification=None, progress=None):
     """Never close by absence from a sitemap or partial crawl."""
     host = SOURCES[company][0]
     previous = [j for j in old_jobs if j['companyId']==company]
@@ -907,9 +923,16 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
     hinted_keys={pair[0] for pair in hinted}
     candidates=hinted+[pair for pair in candidates if pair[0] not in hinted_keys]
     reopen = [(discovered[k],j) for k,j in old_urls.items() if j['status']=='closed' and k in discovered and recent_posting(j,now)]
+    existing_count = len(queue)
     queue += (reopen+[(u,None) for k,u in candidates])[:min(max_new,room)]
+    if progress:
+        progress.emit("posting_plan", existing=existing_count, new=len(queue)-existing_count)
     closures = []
-    for url, old in queue:
+    for index, (url, old) in enumerate(queue):
+        if progress and (index == 0 or index == existing_count):
+            checking_existing = index < existing_count
+            progress.begin("revalidate" if checking_existing else "new_candidates",
+                           planned=existing_count if checking_existing else len(queue)-existing_count)
         job_url(url,host)
         body='' # Never inspect a previous role's response after a fetch failure.
         try:
@@ -964,15 +987,29 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
                 elif not first: missing[old['id']]=now.isoformat()
                 continue
             if old is None and isinstance(error,ValueError):
-                report['warnings'].append({'url':url,'error':'Candidate quarantined: '+str(error)[:180]})
+                warning = {"url":url, "error":"Candidate quarantined: "+str(error)[:180]}
+                report['warnings'].append(warning)
+                if progress:
+                    progress.emit("source_warning", **warning)
                 source_state.setdefault('quarantined',{})[posting_key(url)]=now.isoformat()
                 continue
-            report['errors'].append({'url':url,'error':str(error)[:200]})
+            issue = {"url":url, "error":str(error)[:200]}
+            report['errors'].append(issue)
+            if progress:
+                progress.emit("source_error", **issue)
             # Access denial/rate limiting stops this employer; no retries or bypass.
             if isinstance(error,SourceError): break
+        finally:
+            if progress:
+                progress.posting_finished()
+    if progress:
+        progress.begin("reconcile")
     # Refuse bulk closure signals; outages must not empty the board.
     if len(closures)>max(2,len(active)*0.25):
-        report['errors'].append({'error':'Bulk closure guard: previous records retained'})
+        message = "Bulk closure guard: previous records retained"
+        report['errors'].append({"error":message})
+        if progress:
+            progress.emit("source_error", error=message, potentialClosures=len(closures))
     else:
         for key in closures:
             by_id[key]['status']='closed'; by_id[key]['closedAt']=now.isoformat(); report['closed'] += 1
@@ -997,6 +1034,8 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
     data = json.loads(path.read_text(encoding='utf-8'))
     selected = tuple(dict.fromkeys(companies)) if companies else tuple(SOURCES)
     scoped = companies is not None
+    emit_progress("run_started", sources=selected, maxNew=max_new,
+                  postingWindowDays=POSTING_MAX_AGE_DAYS)
     qualification_path = root/'public/data/resume-qualifications.json'
     qualified = {}
     if not scoped:
@@ -1037,13 +1076,15 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             shared_clients[host] = Client(host)
         return shared_clients[host]
 
-    def failure(company, error):
+    def failure(company, error, progress):
+        progress.emit("source_error", error=str(error)[:300])
         last_success = data.get('automation', {}).get('sources', {}).get(company, {}).get('lastSuccessfulAt')
         return company, None, None, {'errors': [{'error': str(error)[:300]}], 'lastSuccessfulAt': last_success}
 
-    def collect(company):
+    def collect(company, progress):
         host,sector=SOURCES[company]
         try:
+            progress.begin("setup", host=host)
             if company=='jpmorgan-chase':
                 from jpm_public import create
                 client=create(Client,SourceError,approved=REGISTRY['sources'].get(company,{}).get('approvedPublicJobPolicy') is True)
@@ -1054,13 +1095,17 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 source_cap = ats.ACTIVE_CAP if host in ats.HOSTS else 100
             if host in ats.HOSTS:
                 client.ats_company = company
+            progress.begin("discovery")
             discovered = discover(client, source_client, now=now)
             if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):
                 from meta_public import discovery_order
                 client.discovery_dates=discovery_order(discovered,state.get(company,{}).get('discoveryFirstSeen',{}),now)
+            progress.emit("discovery_result", discovered=len(discovered))
+            progress.begin("plan")
             refreshed, source_state, result = reconcile(company,data['jobs'],state.get(company,{}),discovered,
                 lambda url:public_fetch(client,url,source_client),now,max_new=source_max_new,cap=source_cap,
-                discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification)
+                discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification,
+                progress=progress)
             if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
             if company in ats.ROLE_TEXT_BOARDS | {'clickhouse','grafana-labs','tailscale','ashby','huntress'}:
@@ -1073,23 +1118,34 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 result['lastSuccessfulAt']=data.get('automation',{}).get('sources',{}).get(company,{}).get('lastSuccessfulAt')
             return company,refreshed,source_state,result
         except Exception as error:
-            return failure(company, error)
-    def collect_with_host_pacing(company):
+            return failure(company, error, progress)
+
+    def collect_with_host_pacing(company, submitted_at):
         host = ats.GREENHOUSE if company in ('stripe','cribl') else SOURCES[company][0]
-        if host not in ats_locks:
-            return collect(company)
-        with ats_locks[host]:
-            if host in denied:
-                return failure(company, f'Shared ATS host blocked collection: {denied[host]}')
-            result = collect(company)
-            error = next((row['error'] for row in result[3]['errors']
-                          if re.search(r'\bHTTP (?:401|403|429)\b|Employer security challenge', row['error'])), None)
-            if error and (company not in ('stripe','cribl') or ats.GREENHOUSE_API in error):
-                denied[host] = error
+        with SourceProgress(company, submitted_at) as progress:
+            if host not in ats_locks:
+                result = collect(company, progress)
+            else:
+                progress.begin("shared_host_wait", host=host)
+                with ats_locks[host]:
+                    if host in denied:
+                        result = failure(company, f'Shared ATS host blocked collection: {denied[host]}', progress)
+                    else:
+                        result = collect(company, progress)
+                        error = next((row['error'] for row in result[3]['errors']
+                                      if re.search(r'\bHTTP (?:401|403|429)\b|Employer security challenge', row['error'])), None)
+                        if error and (company not in ('stripe','cribl') or ats.GREENHOUSE_API in error):
+                            denied[host] = error
+            progress.end()
+            totals = result[3]
+            progress.emit("source_finished", outcome="error" if totals["errors"] else "success",
+                          errors=len(totals["errors"]), **{key:totals[key] for key in (
+                              "discovered", "checked", "added", "changed", "closed", "skipped",
+                              "outsidePostingWindow", "unavailable") if key in totals})
             return result
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for future in as_completed([pool.submit(collect_with_host_pacing,key) for key in selected]):
+        for future in as_completed([pool.submit(collect_with_host_pacing,key,time.monotonic()) for key in selected]):
             company,refreshed,source_state,result=future.result()
             if refreshed is not None:
                 jobs=[j for j in jobs if j['companyId']!=company]+refreshed
@@ -1097,6 +1153,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             if not result['errors']: successes+=1
             report['sources'][company]=result
             print(company+': '+str(result.get('activeTracked','retained'))+' tracked; '+str(len(result['errors']))+' errors',flush=True)
+    emit_progress("data_preparation_started", completedSources=len(report['sources']))
     from location_worksite import apply_location_policy
     from employment_type import apply_employment_policy
     prepared=[]
@@ -1120,6 +1177,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
         atomic_json(qualification_path, {'version': 1, 'jobs': matching_records(data['jobs'], qualified)})
     atomic_json(state_path,state)
     atomic_json(root/'public/data/collection-status.json', data['automation'])
+    emit_progress('report_written', completedSources=len(report['sources']))
     print(json.dumps(report,indent=2))
     return not any(s.get('errors') for s in report['sources'].values())
 
