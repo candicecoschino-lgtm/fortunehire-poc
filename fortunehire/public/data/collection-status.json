@@ -1189,6 +1189,54 @@
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T22:48:58.466960+00:00"
+    },
+    "gitlab": {
+      "discovered": 116,
+      "checked": 20,
+      "added": 14,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 3,
+      "outsidePostingWindow": 3,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 14,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 234,
+      "lastSuccessfulAt": "2026-12-04T12:36:27.284324+00:00"
+    },
+    "trm-labs": {
+      "discovered": 90,
+      "checked": 20,
+      "added": 5,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 15,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 5,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 110,
+      "lastSuccessfulAt": "2026-12-04T12:36:27.284324+00:00"
+    },
+    "elevenlabs": {
+      "discovered": 51,
+      "checked": 20,
+      "added": 6,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 3,
+      "outsidePostingWindow": 11,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 6,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 95,
+      "lastSuccessfulAt": "2026-12-04T12:36:27.284324+00:00"
     }
   }
 }

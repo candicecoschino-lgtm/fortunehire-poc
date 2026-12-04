@@ -483,6 +483,10 @@ def normalize_posting(body, url, company, now, *, include_source=False):
             arrangement_evidence=tag[0]
         remote = national_remote
         if remote: arrangement, arrangement_evidence = 'remote', remote[0]
+    if company in ats.ROLE_TEXT_BOARDS:
+        role_worksite=ats.role_text_worksite(description)
+        if role_worksite:
+            arrangement,arrangement_evidence=role_worksite
     if arrangement=='unknown' and company=='verizon':
         role=re.search(r"\bIn this (remote|hybrid) role\b|\bIn this (worksite-based) role, you[\u2019']ll work onsite at a defined location",description,re.I)
         if role:
@@ -565,16 +569,20 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     unresolved_worksite=arrangement=='unknown' and bool(source.get('_ambiguousWorksite') or source.get('_salesforceRemoteType') or source.get('_pcsxWorksite') or re.search(r'\b(?:This|The) (?:role|position|job)\b[^.\n]{0,140}\b(?:remote or hybrid|hybrid or remote|on[- ]?site or remote|remote or on[- ]?site)\b',description,re.I))
     if arrangement != 'remote': eligible = []
     remote_restriction = ''
-    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl','clickhouse','grafana-labs','tailscale','ashby','huntress','deel'):
+    if arrangement == 'remote' and company in ('cresta','ramp','slalom','stripe','supabase','reddit','chainguard','temporal','cribl','clickhouse','grafana-labs','tailscale','ashby','huntress','deel','gitlab','trm-labs','elevenlabs'):
         from location_worksite import explicit_remote_states
         allowed, excluded, remote_restriction = explicit_remote_states(description, STATES)
         if allowed:
             eligible = sorted(set(allowed).intersection(eligible)) if eligible else allowed
         if excluded:
             eligible = sorted(set(eligible).difference(excluded))
-    if arrangement == 'remote' and company in ('clickhouse','grafana-labs','tailscale','ashby','huntress','deel'):
+    if arrangement == 'remote' and company in ('clickhouse','grafana-labs','tailscale','ashby','huntress','deel','gitlab','trm-labs','elevenlabs'):
         from location_worksite import regional_remote_restriction
         regional = regional_remote_restriction(description)
+        if company in ats.ROLE_TEXT_BOARDS:
+            regional = ats.role_text_restriction(description) or (
+                regional if not ats.work_hours_without_residency(regional) else ''
+            )
         if regional:
             remote_restriction = ' '.join(filter(None, (remote_restriction, regional)))
     # Generic internet/home-office requirements do not impose state residency.
@@ -683,6 +691,13 @@ def normalize_posting(body, url, company, now, *, include_source=False):
     return (job, source) if include_source else job
 
 
+def security_challenge(body):
+    return bool(re.search(
+        r'<title>\s*(?:just a moment|access denied|attention required|security verification)|'
+        r'(?:id=["\x27]cf-challenge-running|/cdn-cgi/challenge-platform/)', body, re.I
+    ))
+
+
 class SourceError(RuntimeError): pass
 
 
@@ -728,9 +743,10 @@ class Client:
         if self.host==deel.HOST and not deel.allowed_url(url):
             raise SourceError('Deel URL outside the reviewed overview and sitemap routes: '+url)
         if check and not self.robots.can_fetch(UA, url):
-            raise SourceError('Crawler rules exclude requested URL'+(': '+url if self.host==deel.HOST else ''))
+            raise SourceError('Crawler rules exclude requested URL'+(': '+url if self.host in ats.HOSTS | {ats.GREENHOUSE_API, deel.HOST} else ''))
         time.sleep(max(0, self.last+self.delay-time.monotonic()))
         self.last = time.monotonic()
+        checked_ats=self.host in ats.HOSTS | {ats.GREENHOUSE_API}
         req = urllib.request.Request(url, headers={'User-Agent':UA,'Accept':'text/html, application/xml;q=0.9, */*;q=0.8'})
         for attempt in range(3):
             try:
@@ -739,16 +755,16 @@ class Client:
                     raw = response.read(limit+1)
                     if len(raw)>limit: raise SourceError('Response exceeds size limit')
                     body=raw.decode('utf-8-sig')
-                    if self.host==deel.HOST and (response.headers.get('Cf-Mitigated') or deel.security_challenge(body)):
-                        raise SourceError('Deel security challenge at '+url+' (HTTP '+str(response.status)+')')
+                    if (checked_ats or self.host==deel.HOST) and (response.headers.get('Cf-Mitigated') or security_challenge(body)):
+                        raise SourceError('Employer security challenge at '+url+' (HTTP '+str(response.status)+')')
                     return response.status, body
             except urllib.error.HTTPError as error:
-                if self.host==deel.HOST:
+                if self.host==deel.HOST or checked_ats:
                     challenge=(error.headers or {}).get('Cf-Mitigated')
                     if not challenge and error.code in (404,410,502,503,504):
-                        challenge=deel.security_challenge(error.read(65536).decode('utf-8',errors='replace'))
+                        challenge=security_challenge(error.read(65536).decode('utf-8',errors='replace'))
                     if challenge:
-                        raise SourceError('Deel security challenge at '+url+' (HTTP '+str(error.code)+')') from error
+                        raise SourceError('Employer security challenge at '+url+' (HTTP '+str(error.code)+')') from error
                 if error.code in (404,410): return error.code, ''
                 # Brief gateway/service failures may recover. Denials, rate limits
                 # and challenges are never retried, including challenges with 5xx.
@@ -766,7 +782,7 @@ class Client:
                         time.sleep(max(self.delay,wait));self.last=time.monotonic()
                         continue
                 # Never retry access denial or rate limiting.
-                raise SourceError('Employer request failed: HTTP '+str(error.code)+(' at '+url if self.host==deel.HOST else '')) from error
+                raise SourceError('Employer request failed: HTTP '+str(error.code)+(' at '+url if self.host in ats.HOSTS | {ats.GREENHOUSE_API, deel.HOST} else '')) from error
             except (http.client.IncompleteRead,http.client.RemoteDisconnected,TimeoutError,ConnectionResetError,urllib.error.URLError) as error:
                 if attempt==2: raise SourceError('Interrupted employer download after three attempts: '+str(error)) from error
                 time.sleep(2*(attempt+1))
@@ -1047,7 +1063,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 discovery_dates=client.discovery_dates,capture_qualification=None if scoped else capture_qualification)
             if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
-            if company in ('clickhouse','grafana-labs','tailscale','ashby','huntress'):
+            if company in ats.ROLE_TEXT_BOARDS | {'clickhouse','grafana-labs','tailscale','ashby','huntress'}:
                 result['boardPostingsObserved']=client.board_postings_observed
             if company=='stripe': result['inventory']=client.stripe_discovery
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings
@@ -1067,7 +1083,7 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 return failure(company, f'Shared ATS host blocked collection: {denied[host]}')
             result = collect(company)
             error = next((row['error'] for row in result[3]['errors']
-                          if re.search(r'\bHTTP (?:401|403|429)\b', row['error'])), None)
+                          if re.search(r'\bHTTP (?:401|403|429)\b|Employer security challenge', row['error'])), None)
             if error and (company not in ('stripe','cribl') or ats.GREENHOUSE_API in error):
                 denied[host] = error
             return result

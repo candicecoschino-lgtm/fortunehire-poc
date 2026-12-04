@@ -59,6 +59,19 @@ def greenhouse_detail(**fields):
 
 
 class RequestedAtsFeedTests(TestCase):
+    def test_gitlab_tenant_and_role_specific_timezones(self):
+        base = "https://job-boards.greenhouse.io"
+        self.assertEqual(ats.role(base + "/gitlab/jobs/12345"), ("gitlab", "12345"))
+        self.assertIsNone(ats.role(base + "/gitlabcrm/jobs/12345"))
+        condition = "Must be located in East or Central timezones in the US."
+        self.assertEqual(ats.role_text_restriction(condition), condition)
+        self.assertFalse(ats.role_text_restriction("Preference for Eastern time zones."))
+        self.assertTrue(ats.work_hours_without_residency(
+            "This role can be based anywhere in the United States, with the ability to operate across CST or PST timezones."
+        ))
+        self.assertEqual(ats.role_text_worksite("This is an overview. This role is hybrid.")[0], "hybrid")
+        self.assertIsNone(ats.role_text_worksite("This role is remote or hybrid."))
+
     def test_huntress_uses_the_role_location_inside_a_multiline_header(self):
         url = "https://job-boards.greenhouse.io/huntress/jobs/12345"
         role = '<h1>Synthetic role</h1><form id="application-form" action="/huntress/jobs/12345"></form>'

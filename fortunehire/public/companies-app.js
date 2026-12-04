@@ -23,7 +23,7 @@ function card(c) {
   title.append(element('h3',c.name));
   if (c.listYear !== undefined) title.append(element('div', `Fortune 500 · ${c.listYear}`, 'list-year'));
   top.append(mark,title);
-  const dl = element('dl'); dl.append(element('dt','Industry'),element('dd',c.industry),element('dt','Headquarters'),element('dd',`${c.headquarters.city}, ${c.headquarters.state}`));
+  const dl = element('dl'); dl.append(element('dt','Industry'),element('dd',c.industry),element('dt','Headquarters'),element('dd',c.headquarters ? `${c.headquarters.city}, ${c.headquarters.state}` : c.headquartersNote));
   const career = link('Visit official careers ↗',c.careerUrl); career.className = 'career-link'; career.setAttribute('aria-label',`Visit ${c.name} official careers (opens in a new tab)`);
   const details = element('details'); const summary = element('summary','Sources & review date');
   const date = new Date(`${c.reviewedAt}T12:00:00Z`).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
@@ -79,7 +79,7 @@ async function load() {
     if (!response.ok) throw new Error('Data unavailable');
     const data = validateData(await response.json()); companies=data.companies;
     options('company', [...companies].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name]));
-    for (const key of ['industry','state','city']) options(key,[...new Set(companies.map(c=>key==='industry'?c.industry:c.headquarters[key]))].sort().map(s=>[s,s]));
+    for (const key of ['industry','state','city']) options(key,[...new Set(companies.map(c=>key==='industry'?c.industry:c.headquarters?.[key]).filter(Boolean))].sort().map(s=>[s,s]));
     $('coverage').textContent=`${companies.length} employers reviewed`;
     restore(); ready = true; render(false);
   } catch {

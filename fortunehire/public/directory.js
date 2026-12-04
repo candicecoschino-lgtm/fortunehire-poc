@@ -5,7 +5,7 @@ export function readFilters(search) {
   return Object.fromEntries(keys.map(key => [key, key === 'sort' ? (params.get(key) === 'desc' ? 'desc' : 'asc') : (params.get(key) || '').slice(0, 120)]));
 }
 export function filterCompanies(companies, f) {
-  return companies.filter(c => (!normalize(f.q) || normalize(c.name).includes(normalize(f.q))) && (!f.company || c.id === f.company) && (!f.industry || c.industry === f.industry) && (!f.state || c.headquarters.state === f.state) && (!f.city || c.headquarters.city === f.city)).sort((a,b) => (f.sort === 'desc' ? -1 : 1) * a.name.localeCompare(b.name, 'en-US'));
+  return companies.filter(c => (!normalize(f.q) || normalize(c.name).includes(normalize(f.q))) && (!f.company || c.id === f.company) && (!f.industry || c.industry === f.industry) && (!f.state || c.headquarters?.state === f.state) && (!f.city || c.headquarters?.city === f.city)).sort((a,b) => (f.sort === 'desc' ? -1 : 1) * a.name.localeCompare(b.name, 'en-US'));
 }
 export function serializeFilters(filters) {
   const params = new URLSearchParams();
@@ -18,7 +18,9 @@ export function validateData(data) {
   for (const c of data.companies) {
     if (!/^[a-z0-9-]+$/.test(c.id) || ids.has(c.id)) throw new Error('Invalid or duplicate ID');
     ids.add(c.id);
-    for (const value of [c.name,c.industry,c.headquarters?.city,c.headquarters?.state,c.verificationNote]) if (typeof value !== 'string' || !value.trim()) throw new Error('Missing company field');
+    for (const value of [c.name,c.industry,c.verificationNote]) if (typeof value !== 'string' || !value.trim()) throw new Error('Missing company field');
+    const headquartersDetails=c.headquarters===null?[c.headquartersNote]:[c.headquarters?.city,c.headquarters?.state];
+    if(headquartersDetails.some(value=>typeof value!=='string'||!value.trim())) throw new Error('Missing company headquarters information');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(c.reviewedAt)) throw new Error('Invalid review date');
     const hasMembership = c.listYear !== undefined || c.membershipSource !== undefined;
     if (hasMembership && (!Number.isInteger(c.listYear) || c.listYear !== data.listYear || typeof c.membershipSource !== 'string')) throw new Error('Invalid Fortune 500 membership');

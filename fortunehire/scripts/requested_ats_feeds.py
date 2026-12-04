@@ -15,6 +15,9 @@ GREENHOUSE = "job-boards.greenhouse.io"
 CRIBL = "cribl.io"
 GREENHOUSE_API = "boards-api.greenhouse.io"
 BOARDS = {
+    "gitlab": (GREENHOUSE, "gitlab", "GitLab", "about.gitlab.com"),
+    "trm-labs": (ASHBY, "trm-labs", "TRM Labs", "www.trmlabs.com"),
+    "elevenlabs": (ASHBY, "ElevenLabs", "ElevenLabs", "elevenlabs.io"),
     "chainguard": (GREENHOUSE, "chainguard", "Chainguard", "www.chainguard.dev"),
     "cribl": (CRIBL, "cribl", "Cribl", CRIBL),
     "temporal": (ASHBY, "temporal", "Temporal Technologies", "temporal.io"),
@@ -33,6 +36,7 @@ BOARDS = {
     "perplexity": (ASHBY, "Perplexity", "Perplexity", "www.perplexity.ai"),
 }
 HOSTS = {board[0] for board in BOARDS.values()}
+ROLE_TEXT_BOARDS = {"gitlab", "trm-labs", "elevenlabs"}
 ACTIVE_CAP = 40
 UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 US_OFFICES = {
@@ -200,7 +204,11 @@ def discover(client, client_factory):
         if not isinstance(rows, list) or (data.get("meta") or {}).get("total") != len(rows):
             raise ValueError("Incomplete public Greenhouse job inventory")
         for row in rows:
-            if company in ("grafana-labs", "tailscale", "huntress") and not greenhouse_us_location(company, row):
+            if company in ("grafana-labs", "tailscale", "huntress", "gitlab") and not greenhouse_us_location(company, row):
+                continue
+            if company == "gitlab" and re.search(
+                    r"\b(?:expression of interest|talent (?:pool|community|network)|prospects)\b",
+                    row.get("title", ""), re.I):
                 continue
             req = str(row.get("id", ""))
             url = greenhouse_role_url(row.get("absolute_url", ""), company, req)
@@ -226,16 +234,20 @@ def discover(client, client_factory):
             hints = {"remote - us"}
         if company == "clickhouse":
             hints = CLICKHOUSE_US_METROS | set(map(str.casefold, CLICKHOUSE_US_REGIONS))
+        if company == "trm-labs":
+            hints = US_HINTS | {"north america", "san francisco, california", "portland, or", "los angeles, california"}
+        if company == "elevenlabs":
+            hints = US_HINTS | {"washington, d.c.", "remote", "north america"}
         for row in rows:
             req = row.get("id", "")
             locations = [row, *(row.get("secondaryLocations") or [])]
             if re.fullmatch(UUID, req) and any(
                 str(location.get("locationName", "")).casefold() in hints for location in locations
             ):
-                found[req] = f"https://{host}/{board}/{req}"
+                found[req] = f"https://{host}/{board.lower() if company == 'elevenlabs' else board}/{req}"
     if not found:
         raise ValueError("No verified employer job links in ATS inventory")
-    client.board_postings_observed = len(rows) if company in ("clickhouse", "grafana-labs", "tailscale", "ashby", "huntress") else None
+    client.board_postings_observed = len(rows) if company in ROLE_TEXT_BOARDS | {"clickhouse", "grafana-labs", "tailscale", "ashby", "huntress"} else None
     client.discovery_dates = dates
     client.discovery_limited = True
     client.discovery_warnings = []
@@ -287,8 +299,54 @@ def cribl_matches_role(body, row):
     return False
 
 
+def role_text_worksite(description):
+    """Recognize an explicit requirement for this role over the ATS's label."""
+    match = re.search(
+        r"\b(?:this|the) (?:role|position|job) (?:is|will be) (?:a |an )?(?:fully |100% )?"
+        r"(remote(?:-first)?|hybrid|on[- ]?site)\b"
+        r"(?!\s+(?:or|and)\s+(?:remote|hybrid|on[- ]?site)\b)",
+        description, re.I,
+    )
+    if not match:
+        return None
+    kind = re.sub(r"[- ]", "", match[1].lower())
+    return {"remote": "remote", "remotefirst": "remote", "hybrid": "hybrid", "onsite": "on-site"}[kind], match[0]
+
+
+def work_hours_without_residency(line):
+    """Work-hour coverage does not narrow an explicit anywhere-in-U.S. location."""
+    return bool(
+        re.search(r"\b(?:based|executed|worked) (?:from )?anywhere in the United States\b", line, re.I)
+        and re.search(r"\bability to operate (?:in|across)\b", line, re.I)
+    )
+
+
+def role_text_restriction(description):
+    """Keep location and time-zone requirements that cannot be mapped to states."""
+    lines = [line.strip() for line in description.splitlines() if line.strip()]
+    for index, line in enumerate(lines):
+        if re.fullmatch(r"(?:required )?time[ -]?zones?\s*:", line, re.I):
+            zones = []
+            for following in lines[index + 1:index + 6]:
+                if not re.match(r"(?:Eastern|Central|Pacific|Mountain|Atlantic|Alaska|Hawaii)\s+(?:Standard|Daylight|Time)\b", following, re.I):
+                    break
+                zones.append(following)
+            if zones:
+                return line + " " + "; ".join(zones)
+        if len(line) <= 650 and re.search(
+            r"\b(?:must|need to|required to)\s+(?:be\s+(?:located|based)|live|reside)\b"
+            r"[^.\n]{0,220}\b(?:time[ -]?zones?|metro(?:politan)? area|territory|region|"
+            r"east coast|west coast|EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b", line, re.I
+        ):
+            return line
+    return ""
+
+
 def greenhouse_us_location(company, row):
     label = ((row.get("location") or {}).get("name") or "").strip()
+    if company == "gitlab":
+        return bool({"Remote, United States", "Remote, North America", "Remote"}
+                    & set(re.split(r";\s*", label)))
     if company == "huntress":
         return label in ("United States of America", "Remote US")
     if company == "grafana-labs":
@@ -300,7 +358,17 @@ def greenhouse_board_worksite(source, company, row):
     if not greenhouse_us_location(company, row):
         return
     label = row["location"]["name"].strip()
-    if company == "huntress":
+    if company == "gitlab":
+        source["jobLocationType"] = "TELECOMMUTE"
+        if "Remote, United States" in re.split(r";\s*", label):
+            source.update(_verifiedUsRemoteLocation=True,
+                          applicantLocationRequirements=[{"@type": "Country", "name": "United States"}])
+        else:
+            source["_remoteLocationNote"] = "Employer location: " + label
+            plain = text(Document(source["description"]).root)
+            if re.search(r"\b(?:must be|be located|based|open to (?:candidates|applicants)) (?:in |within )(?:the )?(?:United States|U\.S\.)", plain, re.I):
+                source["_verifiedUsRemoteLocation"] = True
+    elif company == "huntress":
         # Some country labels omit work arrangement. Require the detailed role's
         # own location declaration, not the employer's remote-first boilerplate.
         lines = (line for node in Document(source["description"]).nodes if node["tag"] in ("p", "div", "li")
@@ -379,7 +447,7 @@ def greenhouse_source(body, row, company, req, url):
         "description": html.unescape(row.get("content") or ""),
         "_adapter": "greenhouse-public-first-published",
     }
-    if company in ("grafana-labs", "tailscale", "huntress"):
+    if company in ("grafana-labs", "tailscale", "huntress", "gitlab"):
         greenhouse_board_worksite(source, company, row)
     if company in ("chainguard", "cribl"):
         greenhouse_remote_location(source, company, labels)
@@ -525,12 +593,29 @@ def ashby_source(body, company, req, url, ramp_posting=None):
         label = str(posting.get("locationName") or "").strip()
         if posting.get("workplaceType") == "Remote" and label and label != "United States (Remote)":
             row["_remoteLocationNote"] = "Employer location: " + label
-    if company in ("temporal", "ashby") or not row.get("jobLocationType"):
+    if company in ("temporal", "ashby", "trm-labs", "elevenlabs") or not row.get("jobLocationType"):
         # Temporal emits TELECOMMUTE on some office-based postings. The
         # exact posting's workplace field distinguishes remote from hybrid.
         kind = {"OnSite":"ON_SITE", "Hybrid":"HYBRID", "Remote":"TELECOMMUTE"}.get(posting.get("workplaceType"))
         if kind:
             row["jobLocationType"] = kind
+    if company in ("trm-labs", "elevenlabs"):
+        requirements = row.get("applicantLocationRequirements") or []
+        if isinstance(requirements, dict):
+            requirements = [requirements]
+        if any(loc.get("@type") == "Country" and str(loc.get("name", "")).upper() in US_COUNTRIES
+               for loc in requirements):
+            row["_verifiedUsRemoteLocation"] = True
+        label = posting.get("locationName") or ""
+        teams = posting.get("teamNames") or []
+        if teams and isinstance(teams[-1], str):
+            row["occupationalCategory"] = teams[-1]
+        role_text = text(Document(row.get("description") or "").root)
+        us_role = bool(re.search(r"\b(?:based in|based anywhere in|reside in|located in) the United States\b",
+                                 role_text, re.I))
+        if label and label not in ("Remote", "United States") and not us_role:
+            labels = [label, *(loc.get("locationName") for loc in posting.get("secondaryLocations") or [])]
+            row["_remoteLocationNote"] = "Employer locations: " + "; ".join(dict.fromkeys(filter(None, labels)))
     return row
 
 
@@ -551,12 +636,14 @@ def fetch(client, url, body):
         if source is None:
             return 404, ""  # A matching posting explicitly marked unlisted.
         status, application = client.get(url.rstrip("/") + "/application")
-        if company in ("supabase", "temporal", "clickhouse", "ashby") and status in (404, 410):
+        if company in ("supabase", "temporal", "clickhouse", "ashby", "trm-labs", "elevenlabs") and status in (404, 410):
             return status, ""
         if status != 200:
             raise ValueError("Public Ashby application unavailable")
         posting = (ashby_data(application, company).get("posting") or {})
         if (posting.get("id") != req or posting.get("isListed") is not True
-                or posting.get("isConfidential") is not False):
+                or posting.get("isConfidential") is not False
+                or (company in ROLE_TEXT_BOARDS and
+                    " ".join(str(posting.get("title", "")).split()) != " ".join(source["title"].split()))):
             raise ValueError("Conflicting Ashby application identity")
     return 200, '<script type="application/ld+json">' + json.dumps(source).replace("<", "\\u003c") + "</script>"
