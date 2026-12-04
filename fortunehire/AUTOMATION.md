@@ -27,6 +27,8 @@ GitHub Actions runs at 10:17 and 22:17 UTC daily and can be run manually through
 
 Run `python -m unittest discover -s test -p 'test_*.py' -v`, `npm test`, and `node scripts/validate-jobs.mjs`. Lifecycle fixtures are explicitly synthetic and are never published. The original 22 reviewed roles remain filter regression fixtures; the current production dataset is validated separately. Live runs prove connectivity and current field extraction. Simulated lifecycle tests prove handling of changes and closures; observing a real employer change over time requires later runs.
 
+For an interrupted run, open the GitHub Actions **Check employer postings** step and look for `refresh_progress` JSON lines. The collector flushes each event to the step log as it happens, before it writes the final report. The start event lists every selected source. Per-source events report worker queue time, shared ATS lock wait, setup and discovery, planned and processed existing and new posting checks, retries, errors, and final counts when available. These events describe in-progress work. The validated publication step determines what reached the catalog.
+
 Check `public/data/collection-status.json` and the workflow summary after each run. If coverage is reliable, increase scope deliberately and add adapters rather than removing the pilot limits silently.
 
 ## Shared format handling

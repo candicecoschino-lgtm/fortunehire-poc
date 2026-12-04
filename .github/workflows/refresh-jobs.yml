@@ -89,8 +89,10 @@ jobs:
       - name: Record refresh status
         if: always()
         run: |
-          if [ -f public/data/collection-status.json ]; then
-            echo '### Official job collection' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Official job collection' >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- public/data/collection-status.json; then
+            echo 'This run did not write a new collection report. See the refresh_progress lines in Check employer postings for any partial results.' >> "$GITHUB_STEP_SUMMARY"
+          else
             echo '```json' >> "$GITHUB_STEP_SUMMARY"
             cat public/data/collection-status.json >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
