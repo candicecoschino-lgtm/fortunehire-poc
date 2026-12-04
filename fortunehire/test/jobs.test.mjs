@@ -164,3 +164,15 @@ test('Meta application links require the exact public posting route and employer
  assert.equal(validateJobs({schemaVersion:1,jobs:[j]},companies).length,1);
  for(const url of [j.url+'?private=1',j.url+'#redirect','https://www.metacareers.com/jobsearch/','https://www.metacareers.com/job/12345',j.url.replace('www.metacareers.com','other.example')])assert.throws(()=>validateJobs({schemaVersion:1,jobs:[{...j,url}]},companies));
 });
+
+test('only Deel can use a matching official Deel overview as its job link',()=>{
+ const requisitionId='10000000-0000-0000-0000-000000000001';
+ const url=`https://jobs.deel.com/deel/job-details/${requisitionId}/overview`;
+ const job={...structuredClone(data.jobs[0]),id:`deel-${requisitionId}`,companyId:'deel',requisitionId,url};
+ const validate=changes=>validateJobs({schemaVersion:1,jobs:[{...job,...changes}]},companies);
+ assert.equal(validate({}).length,1);
+ for(const invalid of [
+   {companyId:'boeing'}, {requisitionId:'other-id'}, {url:url.replace('/overview','/application')},
+   {url:url+'?utm=example'}, {url:url+'#fragment'}, {url:url.replace('jobs.deel.com','www.deel.com')},
+ ])assert.throws(()=>validate(invalid),/Invalid official job URL/);
+});

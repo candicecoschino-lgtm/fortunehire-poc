@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-04T12:08:16.276393+00:00",
+  "attemptedAt": "2026-12-04T12:23:29.248028+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
@@ -1128,6 +1128,21 @@
       "discoveryLimited": true,
       "boardPostingsObserved": 50,
       "lastSuccessfulAt": "2026-12-03T22:54:59.386104+00:00"
+    },
+    "deel": {
+      "discovered": 228,
+      "checked": 20,
+      "added": 2,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 17,
+      "outsidePostingWindow": 1,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 2,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-04T12:23:29.248028+00:00"
     }
   }
 }

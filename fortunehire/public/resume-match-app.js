@@ -93,7 +93,7 @@ function matchCard({job, category, duties, requirements, preferred, hasDuties}) 
       evidenceList(preferred, (item, li) => li.append(item.posting, create('span', `Your profile — ${item.fact}`))));
   }
   details.append(create('p', 'Review the official posting for the full requirements.'));
-  const apply = create('a', 'View posting and apply at employer ↗');
+  const apply = create('a', job.companyId === 'deel' ? 'View job on Deel' : 'View posting and apply at employer ↗');
   apply.href = job.url;
   apply.target = '_blank';
   apply.rel = 'noopener noreferrer';

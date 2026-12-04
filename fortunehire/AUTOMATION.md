@@ -1,6 +1,6 @@
 # Official job collection pilot
 
-The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 69 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
+The collector reads published XML sitemaps, official individual JobPosting/page data, and explicitly reviewed public job-search interfaces for the 70 employers enabled in public/data/job-sources.json. See FEED-EXPANSION.md for the audit and remaining work. It does not call excluded endpoints, sign in, collect applicant information, or use a paid provider. It checks crawler rules on every run and stops on access denial or rate limiting.
 
 ## Scope and schedule
 
@@ -156,4 +156,4 @@ ClickHouse uses the employer-linked public Ashby board and exact dated roles and
 
 ## Deel, Ashby, and Huntress
 
-Ashby embeds its own public Ashby board. Discovery uses the listed U.S. locations and exact role and application pages verify identity and posted dates. Huntress uses its employer-linked Greenhouse board and original first-published dates. A role's Remote US location verifies the work arrangement. Region and time-zone restrictions still control state eligibility. Deel’s official careers inventory links to Deel-hosted application URLs even though it carries Ashby identifiers. The portal’s crawler rules exclude the application route, so Deel remains directory-only. Existing ATS caps and refresh scheduling apply.
+Ashby embeds its own public Ashby board. Discovery uses the listed U.S. locations and exact role and application pages verify identity and posted dates. Huntress uses its employer-linked Greenhouse board and original first-published dates. A role's Remote US location verifies the work arrangement. Region and time-zone restrictions still control state eligibility. Deel uses its public sitemap and exact individual overview URLs. The collector checks the portal’s crawler rules, then verifies the overview’s canonical URL, Deel JobPosting identity, original posting date, and U.S. location. Remote and state eligibility depend on the role’s work arrangement and restrictions. Deel’s outbound links say “View job on Deel” and open the verified overview. The collector does not fetch the portal’s application or API routes. Existing caps, pacing, scheduling, and closure checks apply.
