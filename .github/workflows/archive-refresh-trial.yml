@@ -1,0 +1,28 @@
+name: Archive FortuneHire refresh trial logs
+on:
+  push:
+    branches: [codex/refresh-timeout-45-trial]
+    paths:
+      - '.github/workflows/archive-refresh-trial.yml'
+permissions:
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the refresh job log from run 103
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --output refresh.log \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/146105969861/logs"
+          grep --quiet --fixed-strings 'refresh_progress {"event":"report_written","completedSources":73}' refresh.log
+      - name: Save the trial log
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-trial-logs-run-103
+          path: refresh.log
+          if-no-files-found: error
