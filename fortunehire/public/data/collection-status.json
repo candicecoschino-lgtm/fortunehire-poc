@@ -1,200 +1,254 @@
 {
   "schemaVersion": 1,
-  "attemptedAt": "2026-12-07T13:07:28.189371+00:00",
+  "attemptedAt": "2026-12-07T13:28:43.763839+00:00",
   "postingWindowDays": 14,
   "coverage": "U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.",
   "sources": {
     "deel": {
       "discovered": 224,
-      "checked": 2,
-      "added": 0,
+      "checked": 22,
+      "added": 2,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
+      "skipped": 15,
+      "outsidePostingWindow": 3,
       "warnings": [],
       "errors": [],
-      "activeTracked": 2,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "citigroup": {
-      "discovered": 2989,
-      "checked": 5,
-      "added": 0,
-      "changed": 0,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 1,
       "activeTracked": 4,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "boeing": {
-      "discovered": 997,
-      "checked": 71,
-      "added": 0,
+    "citigroup": {
+      "discovered": 2989,
+      "checked": 24,
+      "added": 1,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 13,
+      "skipped": 15,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://jobs.citi.com/job/pune/db2-application-database-administrator-assistant-vice-president/287/104289200544",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
+      "unavailable": 2,
+      "activeTracked": 5,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "boeing": {
+      "discovered": 1036,
+      "checked": 91,
+      "added": 8,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 5,
-      "activeTracked": 71,
+      "unavailable": 12,
+      "activeTracked": 80,
       "pendingClosureChecks": 5,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "chevron": {
       "discovered": 120,
-      "checked": 11,
-      "added": 0,
+      "checked": 31,
+      "added": 2,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 2,
+      "skipped": 18,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 2,
-      "activeTracked": 11,
+      "activeTracked": 13,
       "pendingClosureChecks": 2,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "unitedhealth-group": {
       "discovered": 6419,
-      "checked": 87,
-      "added": 0,
-      "changed": 9,
-      "closed": 6,
-      "skipped": 0,
-      "outsidePostingWindow": 11,
+      "checked": 100,
+      "added": 12,
+      "changed": 2,
+      "closed": 0,
+      "skipped": 5,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 13,
-      "activeTracked": 81,
+      "unavailable": 7,
+      "activeTracked": 95,
       "pendingClosureChecks": 7,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "att": {
       "discovered": 1997,
-      "checked": 79,
-      "added": 0,
-      "changed": 3,
+      "checked": 99,
+      "added": 19,
+      "changed": 1,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 26,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 3,
-      "activeTracked": 79,
+      "activeTracked": 99,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "cigna": {
       "discovered": 506,
-      "checked": 35,
-      "added": 0,
-      "changed": 4,
-      "closed": 2,
-      "skipped": 0,
-      "outsidePostingWindow": 8,
+      "checked": 53,
+      "added": 7,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 8,
+      "outsidePostingWindow": 2,
       "warnings": [],
       "errors": [],
-      "unavailable": 4,
-      "activeTracked": 33,
-      "pendingClosureChecks": 2,
+      "unavailable": 3,
+      "activeTracked": 43,
+      "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "comcast": {
       "discovered": 626,
-      "checked": 76,
-      "added": 0,
-      "changed": 4,
-      "closed": 4,
-      "skipped": 0,
-      "outsidePostingWindow": 13,
+      "checked": 92,
+      "added": 5,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 14,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 9,
-      "activeTracked": 72,
+      "unavailable": 5,
+      "activeTracked": 78,
       "pendingClosureChecks": 5,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "elevance-health": {
-      "discovered": 248,
-      "checked": 83,
-      "added": 0,
-      "changed": 1,
-      "closed": 11,
-      "skipped": 0,
-      "outsidePostingWindow": 19,
+      "discovered": 247,
+      "checked": 92,
+      "added": 16,
+      "changed": 2,
+      "closed": 0,
+      "skipped": 2,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 21,
-      "activeTracked": 72,
+      "unavailable": 10,
+      "activeTracked": 90,
       "pendingClosureChecks": 10,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "fedex": {
-      "discovered": 3102,
-      "checked": 89,
-      "added": 0,
-      "changed": 46,
-      "closed": 7,
-      "skipped": 0,
-      "outsidePostingWindow": 16,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 21,
-      "activeTracked": 82,
-      "pendingClosureChecks": 14,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "ford": {
       "discovered": 872,
-      "checked": 77,
-      "added": 0,
-      "changed": 0,
-      "closed": 2,
-      "skipped": 0,
-      "outsidePostingWindow": 19,
+      "checked": 95,
+      "added": 14,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 5,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 4,
-      "activeTracked": 75,
+      "unavailable": 2,
+      "activeTracked": 90,
       "pendingClosureChecks": 2,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "fedex": {
+      "discovered": 3105,
+      "checked": 100,
+      "added": 17,
+      "changed": 39,
+      "closed": 0,
+      "skipped": 1,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 14,
+      "activeTracked": 99,
+      "pendingClosureChecks": 14,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "lowes": {
       "discovered": 3022,
-      "checked": 69,
-      "added": 0,
-      "changed": 3,
+      "checked": 89,
+      "added": 2,
+      "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 15,
-      "warnings": [],
+      "skipped": 2,
+      "outsidePostingWindow": 3,
+      "warnings": [
+        {
+          "url": "https://talent.lowes.com/in/en/job/JR-02723440/Senior-Analyst",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725515/Market-Delivery-Support-Specialist",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02726020/Part-Time-Fulfillment-Associate-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725982/Part-Time-Receiver-Stocker-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725952/Part-Time-Receiver-Stocker-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725947/Full-Time-Sales-Associate-Building-Materials-Opening",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725933/Full-Time-CDL-Delivery-Driver",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725930/Part-Time-Fulfillment-Associate-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725923/Full-Time-Sales-Associate-Building-Materials-Closing",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725922/Part-Time-Fulfillment-Associate-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725919/Part-Time-Fulfillment-Associate-Flexible",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://talent.lowes.com/us/en/job/JR-02725918/Full-Time-Cashier-Opening",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
       "errors": [
         {
           "error": "Bulk closure guard: previous records retained"
         }
       ],
-      "unavailable": 34,
-      "activeTracked": 69,
+      "unavailable": 35,
+      "activeTracked": 71,
       "pendingClosureChecks": 34,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-12-02T20:18:21.092576+00:00"
@@ -209,166 +263,248 @@
     },
     "mckesson": {
       "discovered": 679,
-      "checked": 55,
-      "added": 0,
-      "changed": 0,
-      "closed": 3,
-      "skipped": 0,
-      "outsidePostingWindow": 15,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 4,
-      "activeTracked": 52,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "nike": {
-      "discovered": 976,
-      "checked": 63,
-      "added": 0,
+      "checked": 72,
+      "added": 11,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 21,
+      "skipped": 4,
+      "outsidePostingWindow": 5,
       "warnings": [],
       "errors": [],
       "unavailable": 1,
       "activeTracked": 63,
       "pendingClosureChecks": 1,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "nike": {
+      "discovered": 976,
+      "checked": 83,
+      "added": 1,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 18,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 65,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "target": {
       "discovered": 14198,
-      "checked": 63,
-      "added": 0,
-      "changed": 1,
-      "closed": 1,
+      "checked": 82,
+      "added": 17,
+      "changed": 0,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 6,
+      "outsidePostingWindow": 2,
       "warnings": [],
       "errors": [],
       "unavailable": 3,
-      "activeTracked": 62,
+      "activeTracked": 79,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "general-motors": {
       "discovered": 547,
-      "checked": 81,
-      "added": 0,
-      "changed": 0,
-      "closed": 4,
-      "skipped": 0,
-      "outsidePostingWindow": 23,
+      "checked": 97,
+      "added": 7,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 12,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 16,
-      "activeTracked": 77,
+      "unavailable": 12,
+      "activeTracked": 85,
       "pendingClosureChecks": 12,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "centene": {
       "discovered": 422,
-      "checked": 68,
-      "added": 0,
-      "changed": 0,
-      "closed": 6,
+      "checked": 82,
+      "added": 14,
+      "changed": 2,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 31,
+      "outsidePostingWindow": 4,
       "warnings": [],
       "errors": [],
-      "unavailable": 14,
-      "activeTracked": 62,
+      "unavailable": 8,
+      "activeTracked": 78,
       "pendingClosureChecks": 8,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "caterpillar": {
-      "discovered": 775,
-      "checked": 22,
-      "added": 0,
-      "changed": 17,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 15,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 5,
-      "activeTracked": 21,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "walmart": {
       "discovered": 15474,
-      "checked": 83,
-      "added": 0,
+      "checked": 100,
+      "added": 16,
       "changed": 0,
-      "closed": 2,
-      "skipped": 0,
-      "outsidePostingWindow": 9,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 7,
-      "activeTracked": 81,
-      "pendingClosureChecks": 5,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "disney": {
-      "discovered": 660,
-      "checked": 71,
-      "added": 0,
-      "changed": 0,
-      "closed": 3,
-      "skipped": 0,
-      "outsidePostingWindow": 23,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 6,
-      "activeTracked": 68,
-      "pendingClosureChecks": 3,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "cisco": {
-      "discovered": 1407,
-      "checked": 63,
-      "added": 0,
-      "changed": 5,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 30,
+      "outsidePostingWindow": 0,
       "warnings": [],
-      "errors": [
+      "errors": [],
+      "unavailable": 8,
+      "activeTracked": 97,
+      "pendingClosureChecks": 5,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "caterpillar": {
+      "discovered": 774,
+      "checked": 41,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 20,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 4,
+      "activeTracked": 21,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "disney": {
+      "discovered": 659,
+      "checked": 88,
+      "added": 9,
+      "changed": 1,
+      "closed": 0,
+      "skipped": 10,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 3,
+      "activeTracked": 78,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "abbott": {
+      "discovered": 2162,
+      "checked": 49,
+      "added": 0,
+      "changed": 21,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 4,
+      "warnings": [
         {
-          "error": "Bulk closure guard: previous records retained"
+          "url": "https://www.jobs.abbott/global/ru/job/31166887/Key-Account-Specialist",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169289/-HCM-SE-Gi%C3%A1m-s%C3%A1t-B%C3%A1n-h%C3%A0ng-C%E1%BA%A5p-cao-K%C3%AAnh-Si%C3%AAu-Th%E1%BB%8B-Ph%E1%BB%A5-tr%C3%A1ch-BHX-WinMart-Mom-Baby-Pharma",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169288/Medical-Representative-Established-Pharmaceuticals-Division",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169276/-%EC%95%A0%EB%B3%B4%ED%8A%B8%EB%9E%98%ED%94%BC%EB%93%9C%EC%A7%84%EB%8B%A8-Sales-Representative",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169157/T%C4%B1bbi-Sat%C4%B1%C5%9F-Temsilcisi-Bursa",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169156/Sr-Financial-Analyst-Financial-Analyst",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169155/Senior-Key-Account-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/fr/job/31169154/Key-Account-Manager-Lifecare-Trivandrum",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169141/Therapy-Business-Manager-Metabolics-Hyderabad",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169088/Network-Engineer",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/ru/job/31169028/Training-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://www.jobs.abbott/global/fr/job/31169027/Professional-Education-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
-      "unavailable": 25,
-      "activeTracked": 63,
-      "pendingClosureChecks": 25,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-11-25T04:54:36.646401+00:00"
+      "errors": [],
+      "unavailable": 2,
+      "activeTracked": 27,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "cencora": {
       "discovered": 1042,
-      "checked": 16,
-      "added": 0,
-      "changed": 1,
+      "checked": 36,
+      "added": 1,
+      "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 6,
-      "warnings": [],
+      "skipped": 10,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620833/Farmasistudent",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620807/Apoteker",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2619680/Technology-and-Solutions-Strategist-Animal-Health-Central-States-Region",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2621086/Farmas%C3%B8yt",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620835/Apotekmedarbeider",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620683/Apoteker",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620057/Senior-Analyst-MAWM",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2620004/Lead-Engineer-MAWM",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.cencora.com/us/en/job/R2619851/Payroll-Specialist",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
       "errors": [],
-      "activeTracked": 16,
+      "activeTracked": 17,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "coca-cola": {
       "errors": [
@@ -378,59 +514,178 @@
       ],
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
-    "abbott": {
-      "discovered": 2126,
-      "checked": 29,
-      "added": 0,
-      "changed": 25,
+    "cisco": {
+      "discovered": 1407,
+      "checked": 83,
+      "added": 5,
+      "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 20,
+      "skipped": 15,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [
+        {
+          "error": "Bulk closure guard: previous records retained"
+        }
+      ],
+      "unavailable": 25,
+      "activeTracked": 68,
+      "pendingClosureChecks": 25,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-11-25T04:54:36.646401+00:00"
+    },
+    "cardinal-health": {
+      "discovered": 814,
+      "checked": 100,
+      "added": 6,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 4,
+      "outsidePostingWindow": 1,
       "warnings": [],
       "errors": [],
-      "activeTracked": 29,
-      "pendingClosureChecks": 0,
+      "unavailable": 4,
+      "activeTracked": 95,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "cvs-health": {
+      "discovered": 7802,
+      "checked": 87,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1113812/Case-Manager-Registered-Nurse-Remote",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1023862/Health-Care-Quality-Management-Specialist-Remote-Must-Reside-in-FL",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123699/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123688/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123674/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123653/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123613/Store-Associate",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123482/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123477/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123469/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123447/Pharmacy-Technician",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123369/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123308/Store-Associate",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123225/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123223/Shift-Supervisor",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123015/Store-Manager-in-Training",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1123011/Store-Manager-in-Training",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1122537/Store-Manager-in-Training",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1117907/Director-Strategic-Operations-Chief-of-Staff-HR-Technology",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://jobs.cvshealth.com/us/en/job/R1124159/Pharmacy-Intern",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
+      "unavailable": 4,
+      "activeTracked": 67,
+      "pendingClosureChecks": 4,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "pepsico": {
       "discovered": 2666,
-      "checked": 2,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 2,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "phillips-66": {
-      "discovered": 41,
       "checked": 22,
       "added": 0,
       "changed": 0,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 8,
+      "closed": 0,
+      "skipped": 9,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "activeTracked": 21,
+      "unavailable": 11,
+      "activeTracked": 2,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "phillips-66": {
+      "discovered": 41,
+      "checked": 36,
+      "added": 8,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 1,
+      "outsidePostingWindow": 6,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 29,
       "pendingClosureChecks": 3,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "bank-of-america": {
       "discovered": 10,
-      "checked": 21,
+      "checked": 30,
       "added": 0,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
+      "skipped": 9,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [
         {
@@ -447,110 +702,95 @@
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T22:48:58.466960+00:00"
     },
-    "cardinal-health": {
-      "discovered": 814,
-      "checked": 89,
-      "added": 0,
-      "changed": 1,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 5,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 4,
-      "activeTracked": 89,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "cvs-health": {
-      "discovered": 7811,
-      "checked": 72,
-      "added": 0,
-      "changed": 12,
-      "closed": 5,
-      "skipped": 0,
-      "outsidePostingWindow": 28,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 9,
-      "activeTracked": 67,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
     "humana": {
       "discovered": 1802,
-      "checked": 47,
-      "added": 0,
+      "checked": 67,
+      "added": 2,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 39,
-      "warnings": [],
-      "errors": [
+      "skipped": 2,
+      "outsidePostingWindow": 12,
+      "warnings": [
         {
-          "url": "https://careers.humana.com/us/en/job/R-434249/Home-Health-Registered-Nurse",
-          "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+          "url": "https://careers.humana.com/us/en/job/R-438637/Regional-Clinical-Manager",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-436175/Associate-Director-Consumer-Service-Operations",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-438513/Software-Engineer",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        },
+        {
+          "url": "https://careers.humana.com/us/en/job/R-438897/Home-Health-Registered-Nurse",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
+      "errors": [],
       "unavailable": 2,
-      "activeTracked": 47,
+      "activeTracked": 49,
       "pendingClosureChecks": 2,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "verizon": {
-      "discovered": 1069,
-      "checked": 66,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 27,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 4,
-      "activeTracked": 66,
-      "pendingClosureChecks": 4,
-      "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "valero": {
-      "discovered": 6,
-      "checked": 1,
-      "added": 0,
+    "dell": {
+      "discovered": 12,
+      "checked": 37,
+      "added": 10,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
+      "unavailable": 3,
+      "activeTracked": 37,
+      "pendingClosureChecks": 3,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "verizon": {
+      "discovered": 1056,
+      "checked": 86,
+      "added": 20,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 4,
+      "activeTracked": 86,
+      "pendingClosureChecks": 4,
+      "discoveryLimited": false,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "valero": {
+      "discovered": 6,
+      "checked": 5,
+      "added": 0,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 3,
+      "warnings": [
+        {
+          "url": "https://valero.taleo.net/careersection/2/jobdetail.ftl?job=26001GE",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
+      "errors": [],
       "activeTracked": 1,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "dell": {
-      "discovered": 12,
-      "checked": 32,
-      "added": 0,
-      "changed": 1,
-      "closed": 5,
-      "skipped": 0,
-      "outsidePostingWindow": 12,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 8,
-      "activeTracked": 27,
-      "pendingClosureChecks": 3,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "costco": {
       "discovered": 20,
-      "checked": 2,
-      "added": 0,
+      "checked": 13,
+      "added": 11,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
@@ -558,26 +798,26 @@
       "warnings": [],
       "errors": [],
       "unavailable": 1,
-      "activeTracked": 2,
+      "activeTracked": 13,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "kroger": {
       "discovered": 20,
-      "checked": 96,
-      "added": 0,
-      "changed": 2,
+      "checked": 100,
+      "added": 4,
+      "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 3,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 8,
-      "activeTracked": 96,
+      "activeTracked": 100,
       "pendingClosureChecks": 8,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "fannie-mae": {
       "errors": [
@@ -588,13 +828,13 @@
       "lastSuccessfulAt": "2026-11-27T19:29:26.379275+00:00"
     },
     "ups": {
-      "discovered": 10,
-      "checked": 48,
-      "added": 0,
-      "changed": 6,
+      "discovered": 7,
+      "checked": 53,
+      "added": 5,
+      "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 7,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [
         {
@@ -602,52 +842,80 @@
         }
       ],
       "unavailable": 28,
-      "activeTracked": 48,
+      "activeTracked": 53,
       "pendingClosureChecks": 28,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-18T00:09:59.620147+00:00"
     },
     "amazon": {
       "discovered": 20,
-      "checked": 59,
-      "added": 0,
+      "checked": 79,
+      "added": 20,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 32,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 3,
-      "activeTracked": 59,
+      "activeTracked": 79,
       "pendingClosureChecks": 3,
       "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "nvidia": {
+      "errors": [
+        {
+          "error": "Employer request failed: HTTP 429"
+        }
+      ],
       "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+    },
+    "home-depot": {
+      "discovered": 20,
+      "checked": 73,
+      "added": 20,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 73,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "salesforce": {
       "discovered": 471,
-      "checked": 56,
-      "added": 0,
-      "changed": 7,
-      "closed": 1,
+      "checked": 75,
+      "added": 19,
+      "changed": 1,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 13,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 9,
-      "activeTracked": 55,
+      "unavailable": 8,
+      "activeTracked": 75,
       "pendingClosureChecks": 8,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "apple": {
       "discovered": 20,
-      "checked": 67,
-      "added": 0,
-      "changed": 3,
+      "checked": 86,
+      "added": 18,
+      "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 31,
-      "warnings": [],
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://jobs.apple.com/en-us/details/114438158/us-specialist",
+          "error": "Candidate quarantined: Missing or ambiguous matching JobPosting data; 0 structured candidates found"
+        }
+      ],
       "errors": [
         {
           "url": "https://jobs.apple.com/en-us/details/200695705-3126/us-senior-manager",
@@ -686,19 +954,19 @@
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
-      "activeTracked": 67,
+      "activeTracked": 85,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-16T13:22:07.027637+00:00"
     },
     "meta": {
       "discovered": 1447,
-      "checked": 59,
-      "added": 0,
+      "checked": 79,
+      "added": 11,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 12,
+      "skipped": 4,
+      "outsidePostingWindow": 5,
       "warnings": [],
       "errors": [
         {
@@ -726,105 +994,74 @@
           "error": "Missing or ambiguous matching JobPosting data; 0 structured candidates found"
         }
       ],
-      "activeTracked": 59,
+      "activeTracked": 70,
       "pendingClosureChecks": 0,
       "discoveryLimited": false,
       "lastSuccessfulAt": "2026-11-19T03:33:12.151908+00:00"
     },
-    "home-depot": {
-      "discovered": 20,
-      "checked": 53,
-      "added": 0,
-      "changed": 2,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 53,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "nvidia": {
-      "discovered": 20,
-      "checked": 92,
-      "added": 0,
-      "changed": 5,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 2,
-      "activeTracked": 92,
-      "pendingClosureChecks": 2,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
     "oracle": {
       "discovered": 20,
-      "checked": 54,
-      "added": 0,
-      "changed": 2,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 13,
+      "checked": 73,
+      "added": 13,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 7,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
-      "unavailable": 8,
-      "activeTracked": 53,
+      "unavailable": 7,
+      "activeTracked": 66,
       "pendingClosureChecks": 7,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "jpmorgan-chase": {
-      "discovered": 17,
-      "checked": 15,
-      "added": 0,
+      "discovered": 20,
+      "checked": 20,
+      "added": 5,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 1,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [],
       "unavailable": 1,
-      "activeTracked": 15,
+      "activeTracked": 20,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "intuit": {
       "discovered": 15,
-      "checked": 21,
-      "added": 0,
-      "changed": 1,
+      "checked": 34,
+      "added": 11,
+      "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 5,
+      "outsidePostingWindow": 2,
       "warnings": [],
       "errors": [],
       "unavailable": 1,
-      "activeTracked": 21,
+      "activeTracked": 32,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "nationwide": {
       "discovered": 108,
-      "checked": 65,
-      "added": 0,
-      "changed": 1,
-      "closed": 3,
+      "checked": 82,
+      "added": 17,
+      "changed": 0,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 21,
+      "outsidePostingWindow": 3,
       "warnings": [],
       "errors": [],
-      "unavailable": 22,
-      "activeTracked": 62,
+      "unavailable": 19,
+      "activeTracked": 79,
       "pendingClosureChecks": 19,
       "discoveryLimited": false,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "cresta": {
       "discovered": 63,
@@ -839,32 +1076,32 @@
       "activeTracked": 0,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "charter-communications": {
       "discovered": 15,
-      "checked": 39,
-      "added": 0,
-      "changed": 31,
-      "closed": 2,
+      "checked": 52,
+      "added": 1,
+      "changed": 0,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 4,
+      "outsidePostingWindow": 14,
       "warnings": [],
       "errors": [],
-      "unavailable": 4,
-      "activeTracked": 37,
+      "unavailable": 2,
+      "activeTracked": 38,
       "pendingClosureChecks": 2,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "uber-technologies": {
       "discovered": 911,
-      "checked": 33,
-      "added": 0,
-      "changed": 1,
+      "checked": 53,
+      "added": 6,
+      "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 8,
+      "skipped": 14,
+      "outsidePostingWindow": 0,
       "warnings": [],
       "errors": [
         {
@@ -873,80 +1110,82 @@
         }
       ],
       "unavailable": 1,
-      "activeTracked": 33,
+      "activeTracked": 39,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-11-30T20:27:51.167832+00:00"
     },
     "anthropic": {
-      "discovered": 671,
-      "checked": 22,
-      "added": 0,
+      "discovered": 672,
+      "checked": 40,
+      "added": 8,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 11,
-      "warnings": [],
+      "skipped": 7,
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5501828008",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5501827008",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5501804008",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        }
+      ],
       "errors": [],
-      "activeTracked": 22,
+      "activeTracked": 30,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "temporal": {
-      "discovered": 74,
-      "checked": 5,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 5,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "clickhouse": {
-      "discovered": 99,
-      "checked": 2,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 2,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 2,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "boardPostingsObserved": 216,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "chainguard": {
       "discovered": 102,
-      "checked": 8,
+      "checked": 28,
       "added": 0,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [],
+      "skipped": 2,
+      "outsidePostingWindow": 17,
+      "warnings": [
+        {
+          "url": "https://job-boards.greenhouse.io/chainguard/jobs/4733191006",
+          "error": "Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job."
+        }
+      ],
       "errors": [],
       "activeTracked": 8,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "cribl": {
-      "discovered": 72,
-      "checked": 8,
-      "added": 0,
+    "temporal": {
+      "discovered": 74,
+      "checked": 25,
+      "added": 2,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 1,
+      "outsidePostingWindow": 18,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 7,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "cribl": {
+      "discovered": 72,
+      "checked": 28,
+      "added": 1,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 5,
+      "outsidePostingWindow": 14,
       "warnings": [],
       "errors": [
         {
@@ -954,133 +1193,123 @@
           "error": "Greenhouse role detail unavailable"
         }
       ],
-      "activeTracked": 9,
+      "activeTracked": 10,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-04T17:18:11.551035+00:00"
     },
     "grafana-labs": {
       "discovered": 43,
-      "checked": 0,
+      "checked": 20,
       "added": 0,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 1,
+      "outsidePostingWindow": 20,
       "warnings": [],
       "errors": [],
       "activeTracked": 0,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "boardPostingsObserved": 136,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "ashby": {
-      "discovered": 37,
-      "checked": 2,
-      "added": 0,
+    "clickhouse": {
+      "discovered": 99,
+      "checked": 22,
+      "added": 1,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 2,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "boardPostingsObserved": 72,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "tailscale": {
-      "discovered": 44,
-      "checked": 5,
-      "added": 0,
-      "changed": 5,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 5,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "boardPostingsObserved": 90,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "huntress": {
-      "discovered": 30,
-      "checked": 3,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 2,
+      "outsidePostingWindow": 19,
       "warnings": [],
       "errors": [],
       "activeTracked": 3,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "boardPostingsObserved": 50,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "boardPostingsObserved": 216,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "supabase": {
-      "discovered": 83,
-      "checked": 9,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 0,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 9,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "ramp": {
-      "discovered": 168,
+    "ashby": {
+      "discovered": 37,
       "checked": 6,
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
       "outsidePostingWindow": 3,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 3,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 72,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "tailscale": {
+      "discovered": 44,
+      "checked": 25,
+      "added": 1,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 19,
       "warnings": [],
       "errors": [],
       "activeTracked": 6,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "boardPostingsObserved": 90,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "slalom": {
-      "discovered": 423,
-      "checked": 15,
-      "added": 0,
+    "huntress": {
+      "discovered": 30,
+      "checked": 17,
+      "added": 2,
       "changed": 0,
       "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 3,
+      "skipped": 2,
+      "outsidePostingWindow": 10,
       "warnings": [],
       "errors": [],
-      "activeTracked": 15,
+      "activeTracked": 5,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "boardPostingsObserved": 50,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "supabase": {
+      "discovered": 82,
+      "checked": 29,
+      "added": 1,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 3,
+      "outsidePostingWindow": 16,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 10,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "stripe": {
       "discovered": 24,
-      "checked": 28,
-      "added": 0,
-      "changed": 1,
-      "closed": 6,
+      "checked": 27,
+      "added": 5,
+      "changed": 0,
+      "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 5,
-      "warnings": [],
+      "outsidePostingWindow": 0,
+      "warnings": [
+        {
+          "url": "https://stripe.com/careers/apply/technical-program-manager-security/8431441",
+          "error": "Candidate quarantined: Individual posting does not verify Stripe as the hiring organization"
+        }
+      ],
       "errors": [],
-      "unavailable": 6,
-      "activeTracked": 22,
+      "activeTracked": 27,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "inventory": {
@@ -1090,23 +1319,53 @@
         "nonUS": 35,
         "unlisted": 6
       },
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
-    "openai": {
-      "discovered": 640,
-      "checked": 33,
-      "added": 0,
-      "changed": 2,
-      "closed": 1,
-      "skipped": 0,
-      "outsidePostingWindow": 2,
+    "slalom": {
+      "discovered": 423,
+      "checked": 35,
+      "added": 10,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 3,
+      "outsidePostingWindow": 7,
       "warnings": [],
       "errors": [],
-      "unavailable": 2,
-      "activeTracked": 32,
+      "activeTracked": 25,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "ramp": {
+      "discovered": 168,
+      "checked": 26,
+      "added": 12,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 8,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 18,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "ge-vernova": {
+      "discovered": 20,
+      "checked": 68,
+      "added": 16,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 68,
       "pendingClosureChecks": 1,
       "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "servicenow": {
       "errors": [
@@ -1116,60 +1375,45 @@
       ],
       "lastSuccessfulAt": "2026-12-03T12:39:52.935208+00:00"
     },
-    "chime": {
-      "discovered": 77,
-      "checked": 8,
-      "added": 0,
-      "changed": 1,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 2,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 8,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "ge-vernova": {
-      "discovered": 20,
-      "checked": 54,
-      "added": 0,
-      "changed": 1,
-      "closed": 2,
-      "skipped": 0,
-      "outsidePostingWindow": 9,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 3,
-      "activeTracked": 52,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "perplexity": {
-      "discovered": 121,
-      "checked": 12,
-      "added": 0,
-      "changed": 3,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 3,
-      "warnings": [],
-      "errors": [],
-      "activeTracked": 12,
-      "pendingClosureChecks": 0,
-      "discoveryLimited": true,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "reddit": {
-      "discovered": 175,
-      "checked": 20,
-      "added": 0,
+    "openai": {
+      "discovered": 640,
+      "checked": 40,
+      "added": 8,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 7,
+      "outsidePostingWindow": 0,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 40,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "chime": {
+      "discovered": 77,
+      "checked": 28,
+      "added": 2,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 18,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 10,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "reddit": {
+      "discovered": 175,
+      "checked": 39,
+      "added": 7,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 8,
+      "outsidePostingWindow": 4,
       "warnings": [],
       "errors": [
         {
@@ -1177,59 +1421,74 @@
           "error": "Greenhouse role detail unavailable"
         }
       ],
-      "activeTracked": 21,
+      "activeTracked": 28,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "lastSuccessfulAt": "2026-12-03T22:48:58.466960+00:00"
     },
-    "trm-labs": {
-      "discovered": 90,
-      "checked": 5,
-      "added": 0,
+    "perplexity": {
+      "discovered": 121,
+      "checked": 32,
+      "added": 1,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 0,
+      "outsidePostingWindow": 19,
       "warnings": [],
       "errors": [],
-      "activeTracked": 5,
+      "activeTracked": 13,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
-      "boardPostingsObserved": 108,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
-    },
-    "elevenlabs": {
-      "discovered": 49,
-      "checked": 5,
-      "added": 0,
-      "changed": 0,
-      "closed": 0,
-      "skipped": 0,
-      "outsidePostingWindow": 1,
-      "warnings": [],
-      "errors": [],
-      "unavailable": 1,
-      "activeTracked": 5,
-      "pendingClosureChecks": 1,
-      "discoveryLimited": true,
-      "boardPostingsObserved": 92,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     },
     "gitlab": {
       "discovered": 117,
-      "checked": 14,
-      "added": 0,
+      "checked": 34,
+      "added": 2,
       "changed": 0,
       "closed": 0,
       "skipped": 0,
-      "outsidePostingWindow": 0,
+      "outsidePostingWindow": 18,
       "warnings": [],
       "errors": [],
-      "activeTracked": 14,
+      "activeTracked": 16,
       "pendingClosureChecks": 0,
       "discoveryLimited": true,
       "boardPostingsObserved": 230,
-      "lastSuccessfulAt": "2026-12-07T13:07:28.189371+00:00"
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "elevenlabs": {
+      "discovered": 49,
+      "checked": 25,
+      "added": 5,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 9,
+      "outsidePostingWindow": 6,
+      "warnings": [],
+      "errors": [],
+      "unavailable": 1,
+      "activeTracked": 10,
+      "pendingClosureChecks": 1,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 92,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
+    },
+    "trm-labs": {
+      "discovered": 90,
+      "checked": 25,
+      "added": 7,
+      "changed": 0,
+      "closed": 0,
+      "skipped": 0,
+      "outsidePostingWindow": 13,
+      "warnings": [],
+      "errors": [],
+      "activeTracked": 12,
+      "pendingClosureChecks": 0,
+      "discoveryLimited": true,
+      "boardPostingsObserved": 108,
+      "lastSuccessfulAt": "2026-12-07T13:28:43.763839+00:00"
     }
   }
 }
