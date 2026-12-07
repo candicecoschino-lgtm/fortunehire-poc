@@ -4,41 +4,40 @@ on:
     branches: [codex/verify-refresh-rollout]
     paths:
       - '.github/workflows/verify-refresh-rollout.yml'
-permissions:
-  actions: write
-  contents: read
+permissions: {}
 jobs:
-  start-full-refresh:
+  compare-live-catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 15
     steps:
-      - name: Wait for the push run and start one full production refresh
+      - name: Compare production Netlify jobs.json with the validated GitHub catalog
         env:
-          GH_TOKEN: ${{ github.token }}
+          CATALOG_COMMIT: f092b782151c17ec9279dfe7463db062c8c5b0c6
         run: |
           set -euo pipefail
-          api="repos/$GITHUB_REPOSITORY"
-          workflow="$api/actions/workflows/417387424"
-          rollout_created=$(gh api "$api/actions/runs/47827087215" --jq '.created_at')
-          for attempt in {1..85}; do
-            runs=$(gh api "$workflow/runs?branch=main&per_page=30")
-            full=$(jq -r --arg start "$rollout_created" '.workflow_runs | map(select(.created_at >= $start and (.event == "schedule" or .event == "workflow_dispatch"))) | sort_by(.created_at) | first | .html_url // empty' <<< "$runs")
-            if [[ -n "$full" ]]; then
-              echo "Using full production run $full"
-              exit 0
-            fi
-            active=$(jq '[.workflow_runs[] | select(.status != "completed")] | length' <<< "$runs")
-            if [[ "$active" == "0" ]] && [[ $(gh api "$api/actions/runs/47827087215" --jq '.status') == "completed" ]]; then
-              blob=$(gh api "$api/contents/.github/workflows/refresh-jobs.yml?ref=main" --jq '.sha')
-              if [[ "$blob" != "9609be5ee8ffcb98c41bce6808ee861867b87215" ]]; then
-                echo "The production workflow changed after the timeout rollout."
-                exit 1
+          published="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$CATALOG_COMMIT/fortunehire/public/data/jobs.json"
+          live="https://fortunehire.netlify.app/data/jobs.json"
+          curl --fail --silent --show-error --location --compressed --retry 3 --max-time 30 "$published" --output github-jobs.json
+          jq -e '(.jobs | length) == 3736' github-jobs.json > /dev/null
+          printf 'Catalog commit: %s\n' "$CATALOG_COMMIT"
+          printf 'GitHub file: '
+          sha256sum github-jobs.json
+          for attempt in {1..25}; do
+            if curl --fail --silent --show-error --location --compressed --max-time 15 \
+              --header 'Cache-Control: no-cache' --dump-header netlify-headers.txt \
+              "$live" --output netlify-jobs.json; then
+              if cmp --silent github-jobs.json netlify-jobs.json; then
+                printf 'Netlify file: '
+                sha256sum netlify-jobs.json
+                wc -c github-jobs.json netlify-jobs.json
+                echo "Netlify matches the catalog commit byte for byte."
+                exit 0
               fi
-              gh api --method POST "$workflow/dispatches" -f ref=main
-              echo "Requested one full production refresh on main."
-              exit 0
+              printf 'Attempt %s, live file digest: ' "$attempt"
+              sha256sum netlify-jobs.json
+              jq -r '"Live collection timestamp: \(.automation.attemptedAt), records: \(.jobs | length)"' netlify-jobs.json || true
             fi
-            sleep 30
+            sleep 25
           done
-          echo "A production refresh stayed active throughout the waiting period."
+          echo "Netlify did not serve the catalog commit during the verification window."
           exit 1
