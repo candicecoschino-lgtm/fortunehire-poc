@@ -1,0 +1,44 @@
+name: Verify FortuneHire refresh rollout
+on:
+  push:
+    branches: [codex/verify-refresh-rollout]
+    paths:
+      - '.github/workflows/verify-refresh-rollout.yml'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  start-full-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Wait for the push run and start one full production refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          workflow="$api/actions/workflows/417387424"
+          rollout_created=$(gh api "$api/actions/runs/47827087215" --jq '.created_at')
+          for attempt in {1..85}; do
+            runs=$(gh api "$workflow/runs?branch=main&per_page=30")
+            full=$(jq -r --arg start "$rollout_created" '.workflow_runs | map(select(.created_at >= $start and (.event == "schedule" or .event == "workflow_dispatch"))) | sort_by(.created_at) | first | .html_url // empty' <<< "$runs")
+            if [[ -n "$full" ]]; then
+              echo "Using full production run $full"
+              exit 0
+            fi
+            active=$(jq '[.workflow_runs[] | select(.status != "completed")] | length' <<< "$runs")
+            if [[ "$active" == "0" ]] && [[ $(gh api "$api/actions/runs/47827087215" --jq '.status') == "completed" ]]; then
+              blob=$(gh api "$api/contents/.github/workflows/refresh-jobs.yml?ref=main" --jq '.sha')
+              if [[ "$blob" != "9609be5ee8ffcb98c41bce6808ee861867b87215" ]]; then
+                echo "The production workflow changed after the timeout rollout."
+                exit 1
+              fi
+              gh api --method POST "$workflow/dispatches" -f ref=main
+              echo "Requested one full production refresh on main."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "A production refresh stayed active throughout the waiting period."
+          exit 1
