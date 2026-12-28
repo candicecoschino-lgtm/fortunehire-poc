@@ -2,7 +2,7 @@
   "version": 1,
   "jobs": {
     "abbott-31155806": {
-      "catalogSourceHash": "988f45852d9e8a938fbdc5a418d463cc37e1a461585cc2c60bf7802637a95119",
+      "catalogSourceHash": "b05efd2fc11493eefe1e01249eec482e33c55d61f9ca2d5f4a3c63edaf09242c",
       "evidence": [
         {
           "kind": "required",
@@ -32,8 +32,79 @@
         }
       ]
     },
+    "abbott-31156880": {
+      "catalogSourceHash": "5a6e28f34c6e236ebb5ef068716e5c0187e6afa4671f6d7036e03beb6ba43001",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Bachelors Degree (preferably in finance, accounting or economics)",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "3-5 years financial analysis experience.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability to plan, implement, and administer financial information and control systems.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge of the principles, processes and standards for integrated financial analysis and reporting.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Highly proficient in Excel.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Financial planning experience in either a Commercial, Manufacturing or Corporate background.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Demonstrated problem solving and analysis within a broad framework of Abbott’s financial policies (CFMs), and Generally Accepted Accounting Principles.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Strong understanding of Balance Sheet, Investments and Cash flow Statements.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Ability and desire to search out and evaluate business problems and opportunities, as well as the capability to direct efforts to achieve answers and results.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Strong verbal and written communications with ability to effectively communicate at multiple levels of an organization.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Proven experience with advanced Excel functions (e.g., XLOOKUP, INDEX/MATCH, SUMIFS)",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        }
+      ]
+    },
     "abbott-31156996": {
-      "catalogSourceHash": "f4ba00d155083d670a54e4e482ad378f07cef371254dd81f8d9f5f89de04b559",
+      "catalogSourceHash": "91ee52ff3b6163732c66bf7ecc70fb4f1c0012ddc7ea9982889c7663863d73f1",
       "evidence": [
         {
           "kind": "required",
@@ -142,7 +213,7 @@
       ]
     },
     "abbott-31157469": {
-      "catalogSourceHash": "39307032d78fad74613f4fa1a7b1d352d09d4287f41dc4d5e9e3ab1feb40086d",
+      "catalogSourceHash": "c662c958b077e02367f52207e5b7fbb995aa0fe9254347b72fa5c81e2776de8c",
       "evidence": [
         {
           "kind": "required",
@@ -601,76 +672,6 @@
         }
       ]
     },
-    "abbott-31168984": {
-      "catalogSourceHash": "5af3949426e49774c02af16d1f6eae933585aaee397e5e684591182e18564732",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree in Finance, Accounting, Business or related field",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "3+ years of combined experience in financial analysis, FP&A, accounting, cost accounting, or a combination of related finance and accounting functions",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Proficient with MS Office Suite (Excel, PowerPoint and Word) including strong Excel skills, including ability to work with large data sets, build financial models, perform data analysis, and create reporting tools",
-          "types": [
-            "education",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated experience working with financial system applications",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong attention to detail",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "MBA, CPA or CMA preferred",
-          "types": [
-            "education",
-            "certification"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Working knowledge of Hyperion Essbase and/or SAP",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Manufacturing cost accounting experience",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to work effectively and with flexibility under uncertainty and changing priorities",
-          "types": []
-        }
-      ]
-    },
     "abbott-31168991": {
       "catalogSourceHash": "4c8c2732b9d306366826ba31907401450437b59ccb3481d6ce3d76e0ce84c869",
       "evidence": [
@@ -908,7 +909,7 @@
       ]
     },
     "abbott-31169226": {
-      "catalogSourceHash": "274da971930ece81f120a3f9dbd9a4ecd0749f4197ca547034df610f4ea02c6c",
+      "catalogSourceHash": "750b89ece628c0e3538a6a81655ab5e34cef5efdd29541cf6de48760d76d594f",
       "evidence": [
         {
           "kind": "required",
@@ -1017,7 +1018,7 @@
       ]
     },
     "abbott-31169255": {
-      "catalogSourceHash": "bee0681c499f15842b882a0d40ff2d161eb01e457aae0d15a5695ee2f7de6596",
+      "catalogSourceHash": "f1c26779853a3167fb92f156ea5e8cef449225057517b837df0c84e7f2c61fa6",
       "evidence": [
         {
           "kind": "required",
@@ -6150,6 +6151,57 @@
         }
       ]
     },
+    "apple-200695562-0670": {
+      "catalogSourceHash": "333e3efc75b8235b252cbb14e5fb75c763f8e68915f16d384a839249f64035cb",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "7+ years of security or loss prevention experience with multi-store responsibility, including at least 5 years of direct, on-the-floor retail loss prevention experience.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "3+ years managing multiple direct reports within a retail or multi-store environment.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability to work extended periods at a desk/computer.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Flexibility to work varying shifts — nights, weekends, and holidays — as business needs require.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Wicklander & Zulawski interview and interrogation certification.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified Forensic Interviewer (CFI) or LPQ certification.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Prior experience managing contract guarding programs and associated budgets.",
+          "types": [
+            "specialized_experience"
+          ]
+        }
+      ]
+    },
     "apple-200695562-0836": {
       "catalogSourceHash": "37ef850d2b6f4a790141d21cf35aa292404467164c76f6f941249b498fa256db",
       "evidence": [
@@ -7803,6 +7855,79 @@
         }
       ]
     },
+    "apple-200699999-0157": {
+      "catalogSourceHash": "567ceed5b7a2fe5f75b8379f3e6e3664c1c21a9cc9d445a53c5b4b52490d59b0",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "10+ years of loss prevention and/or security experience with multi-store, multi-market responsibility.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "5+ years managing managers (not just individual contributors) with responsibility spanning multiple AORs/regions.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Demonstrated experience owning budgets and staffing plans across multiple markets.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to work extended periods at a desk/computer.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Flexibility to work varying shifts — nights, weekends, and holidays — as business needs require.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified Protection Professional (CPP) or equivalent senior-level security credential.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Wicklander & Zulawski interviewing and interrogation certification.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified Forensic Interviewer (CFI), LPQ.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Prior experience managing multiple contract guarding vendors and consolidated multi-market budgets.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience presenting security performance and risk to senior/executive leadership.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Track record of developing managers into next-level leadership roles.",
+          "types": []
+        }
+      ]
+    },
     "apple-200699999-0836": {
       "catalogSourceHash": "f92ae019684b074ad0483fb0158cf08be55fc7c8345907282b7a53b07c630274",
       "evidence": [
@@ -8558,83 +8683,6 @@
         {
           "kind": "preferred",
           "text": "Phenomenal leadership and social skills with a reciprocal approach.",
-          "types": []
-        }
-      ]
-    },
-    "apple-200700950-2974": {
-      "catalogSourceHash": "dc98695bf190cfecab37f8408c26ae62115ce861a91179ecd65784fafa4a3dbb",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "You should:",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Be available to work a schedule based on business needs that may include nights, weekends, and public holidays in your work location, and reliably attend work as scheduled, in line with local laws and subject to any approved accommodations.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Have experience in retail or sales, or related work experience.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Have extensive business solutions experience with Apple products and services.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Be proficient in the local language, both written and spoken (sign language supported).",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "You can:",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Show a track record of strong performance and results in technology or business solutions sales.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Communicate effectively and tailor your communication style to different audiences.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Work in a fast-paced environment and make timely decisions, sometimes under tight deadlines and pressure.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrate excellent organizational and process management skills, the ability to set priorities, and responsiveness to customer requests.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrate excellent learning, negotiation, interpersonal, and customer service skills.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Draw from advanced Apple expertise on mobility adoption and business transformation with general knowledge of key SMB industries, technology trends, and challenges.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Learn, navigate, and use new tools and systems.",
           "types": []
         }
       ]
@@ -14070,20 +14118,6 @@
         }
       ]
     },
-    "att-r-132148": {
-      "catalogSourceHash": "a6a220f64cb65ad568e327ff4aca7b2a18f130f75b6dc2804deef90a335601aa",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Education/Experience: Bachelor’s degree (BS/BA) desired. 2+ years of related experience. Certification is required in some areas.",
-          "types": [
-            "education",
-            "experience",
-            "certification"
-          ]
-        }
-      ]
-    },
     "att-r-132282": {
       "catalogSourceHash": "4268bf750db404bbb7692f4e1464796a5baf9a5dbb944bf42321a738b7aa9493",
       "evidence": [
@@ -16627,6 +16661,64 @@
           "types": [
             "specialized_experience"
           ]
+        }
+      ]
+    },
+    "bank-of-america-26045537": {
+      "catalogSourceHash": "db44fe65de77fd93b6a7c6e9c5f5877f14c49ccdb1c064241b00731599cd8c0c",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "1 years experience",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "1+ years of fraud servicing or call center experience.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Has the ability to learn and adapt to new information and technology platforms",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience working in a financial/banking center",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Fraud detection and prevention experience",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Exhibits sound judgment and discretion when handling sensitive information",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Strong computer application skills, including proficiency with Microsoft Word, Excel, PowerPoint, and Salesforce",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "** 1st shift and 2nd shifts available ***",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "* Must be flexible to work various shifts which may include a weekend day **",
+          "types": []
         }
       ]
     },
@@ -30861,6 +30953,30 @@
         }
       ]
     },
+    "cardinal-health-b4ba2f40-bdc6-4bb0-9de4-d0b09acfdcb1": {
+      "catalogSourceHash": "46342500751d30876498e526e8b652ef0040b490fa51f49750b635f393b08dac",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "High School Diploma or GED, preferred",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "1+ years related work experience and/or training, preferred",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Maintains appropriate licenses, training and certifications",
+          "types": []
+        }
+      ]
+    },
     "cardinal-health-b8486b96-e550-47d6-aa9f-833751c49d7d": {
       "catalogSourceHash": "aea95fc223e818f5e156d121102a888ef907b4572c223870553aa416d71b02ac",
       "evidence": [
@@ -33297,6 +33413,52 @@
         }
       ]
     },
+    "cencora-r2615888": {
+      "catalogSourceHash": "8a9fe482bbc985b63c48d9328155a2242ff3589171ee7f26c88638ef6c7a9784",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Azure Security Engineer Certification",
+          "types": [
+            "certification",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified Cloud Security Professional (CCSP)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certification in Information Security Strategy Management (CISM)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified Information Systems Security Professional (CISSP)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "CompTIA Security +",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Certification Systems Security Certified Practitioner (SSCP)",
+          "types": [
+            "certification"
+          ]
+        }
+      ]
+    },
     "cencora-r2616251": {
       "catalogSourceHash": "263d54d97d4a5038a9002d6a2aaea8800090d3a1e46b4353e4c2fdf243d76311",
       "evidence": [
@@ -33320,6 +33482,28 @@
         {
           "kind": "required",
           "text": "Must be a team player and demonstrate effective communication and problem-solving skills",
+          "types": []
+        }
+      ]
+    },
+    "cencora-r2618721": {
+      "catalogSourceHash": "09e1f58c93a82a47e2ccc58c64a4049c0e7ab1c792b5817ba1da18d18e69ad47",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Requires completion of a high school diploma or general education degree (GED)",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Must possess basic mathematical skills.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Basic computer knowledge preferred.",
           "types": []
         }
       ]
@@ -33427,7 +33611,7 @@
       ]
     },
     "cencora-r2619738": {
-      "catalogSourceHash": "fd53f605829688b07d0e5fff823c339615b4b8f502ffcedd2aff6a6264ae81ab",
+      "catalogSourceHash": "f3089325c6cb7210d4b1d0747d7b1293d9ae672f4d4950a21508652ba396ef3b",
       "evidence": [
         {
           "kind": "required",
@@ -33738,6 +33922,18 @@
           "text": "Certification in logistics operations, or equivalent preferred.",
           "types": [
             "certification"
+          ]
+        }
+      ]
+    },
+    "cencora-r2620955": {
+      "catalogSourceHash": "a91659c34e780957664f9eb29906ef9eca4f5c835439e9097f9513f23b264558",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Active unrestricted pharmacist licensure required in any state",
+          "types": [
+            "license"
           ]
         }
       ]
@@ -34180,6 +34376,84 @@
         }
       ]
     },
+    "cencora-r2621397": {
+      "catalogSourceHash": "03648f16b138ed586725c1e44453a05e835c15156d4b6307ecc551c6e94d2040",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "High School Diploma/GED or equivalent experience required.",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "2+ years of experience in warehouse support, distribution operations, shipping, receiving, inventory control, material handling, or a related field required.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified Supply Chain Professional (CSCP), or equivalent certification preferred.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge in fleet operations administration and transportation support processes.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge in warehouse operations including receiving, storage, order preparation, shipment processing, and inventory movement.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge in logistics documentation, transaction controls, and operational record maintenance.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge in warehouse and transportation systems used for status updates, tracking, and transaction processing.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge in loss prevention, material handling, and operational control requirements.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to process routine and moderately complex operational activities within established procedures.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to identify causes of routine operational issues, analyze basic data, and support issue resolution.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to maintain accurate operational records and transaction visibility across logistics workflows.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to communicate with internal and external contacts to obtain or provide operational information of moderate importance.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to support continuous improvement changes in systems and processes within defined guidelines.",
+          "types": []
+        }
+      ]
+    },
     "cencora-r2621451": {
       "catalogSourceHash": "6c45ad271a6da30529747ee93c9d669c54d25955319ed908f942d8c4e9daf395",
       "evidence": [
@@ -34297,7 +34571,7 @@
       ]
     },
     "cencora-r2621597": {
-      "catalogSourceHash": "28ac848886c9e191c12607973640a80091209928d70d8bb203200a35ebbbd48a",
+      "catalogSourceHash": "a5b1a677c1b295619e229dd4dce7c7d5641815d7cbaa0138ee3d98661bf74cfe",
       "evidence": [
         {
           "kind": "required",
@@ -34424,7 +34698,7 @@
       ]
     },
     "cencora-r2621936": {
-      "catalogSourceHash": "08b3c057050dec4c6a909e3b4f989f8fde1562f66fe6a09ba36410b0c3219af3",
+      "catalogSourceHash": "035a50f9ebb178bf510d47265822e64d9d39959a59adbc5a81296b1a4da2d3bc",
       "evidence": [
         {
           "kind": "required",
@@ -34452,7 +34726,7 @@
       ]
     },
     "cencora-r2621959": {
-      "catalogSourceHash": "599eed32ae1651c7be654a1abd46bc143ef9c8d5e257111fd2737f06d9fa48d3",
+      "catalogSourceHash": "89d092c577f7b2577f74d7adf26f7996aebc2e261f0c55d7f2432d4039ceb788",
       "evidence": [
         {
           "kind": "required",
@@ -34526,7 +34800,7 @@
       ]
     },
     "cencora-r2621996": {
-      "catalogSourceHash": "134f430b0592bb8596f96b6399aff765641674b597131971ed6f076537c20e95",
+      "catalogSourceHash": "0a39f059f32189107d443d71c56e70edde3a409dd82cb00be0b224b4c9f917e6",
       "evidence": [
         {
           "kind": "required",
@@ -34561,7 +34835,7 @@
       ]
     },
     "cencora-r2621999": {
-      "catalogSourceHash": "1012fe70ab55596355dccb519d3683610e6a6af4cd3590e8cf80f44321389e0a",
+      "catalogSourceHash": "02c0745153f993690fda8154bf5fd15bf524cbf92a32cb0ea835f4becef576a8",
       "evidence": [
         {
           "kind": "preferred",
@@ -34571,7 +34845,7 @@
       ]
     },
     "cencora-r2622001": {
-      "catalogSourceHash": "0fd6df8f5efe8e38539e3eff61484d1643b66f8d3e405bad5dba41e68f699b8c",
+      "catalogSourceHash": "69d569aade2b988ea5e4dead1dff0eb54e3d39232452ce6cda09500d178f48d1",
       "evidence": [
         {
           "kind": "preferred",
@@ -44606,63 +44880,6 @@
         }
       ]
     },
-    "cisco-2027609": {
-      "catalogSourceHash": "f196a2d5fc1d41f78b30ac10c70a50f956730afe089d6852c67b5ef35344f243",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "BSEE or equivalent & 12 years of related experience, or MSEE or equivalent & 8 years of experience in high-speed, digital systems design",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Expertise in understanding DfX (Manufacturing/Cost/Quality) methodology and related parallel frameworks",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience with NPI, the product development lifecycle and related operations",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in networking product development",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experiences working with electronic systems manufacturers",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Be able to demonstrate the ability to lead or guide teams made up of multi-functional teams within Cisco",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong analytical and problem-solving skills with ability to tackle technical problems",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to provide high-level crisis management through anticipation of issues, problems or events and actively resolving them",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Have the capacity to see and articulate a vision that inspires change!",
-          "types": []
-        }
-      ]
-    },
     "cisco-2028003": {
       "catalogSourceHash": "b112b285d45cfaec00b4a03e22280002a4c5a19e628cfa2c6be68595cd8b754c",
       "evidence": [
@@ -45008,58 +45225,6 @@
         }
       ]
     },
-    "cisco-2028719": {
-      "catalogSourceHash": "27beb83ee1d37ea0ee533b3c80f52066a28664b166a7017f44997adc7aeafe12",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree with 5+ years of relevant experience or master's degree with 3+ years of relevant experience.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience in software design and development using C, C++, or P4, including contributions to production‑quality systems.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience in troubleshooting, debugging, and resolving sophisticated software issues across large, distributed codebases, with practical experience in using tools such as GDB, PDB, etc.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience with Layer 2 (L2) and Layer 3 (L3) networking technologies, protocols, and data‑plane behaviors.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience in Python with the ability to develop scalable, maintainable, and production-ready software solutions.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with network‑processor software programming is a strong plus.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        }
-      ]
-    },
     "cisco-2028810": {
       "catalogSourceHash": "e33a0b4120ef51c4da95c20fd223630f035d4c86a94007c9ff76fe002e7c437b",
       "evidence": [
@@ -45122,71 +45287,6 @@
           "kind": "preferred",
           "text": "Passionate about learning new technologies",
           "types": []
-        }
-      ]
-    },
-    "cisco-2029023": {
-      "catalogSourceHash": "967d5461e61915b4960cf90260cd487633bc9e94085b02b6e3bf61eca708a5a4",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelors + 7 years of related experience, or Masters + 4 years of related experience, or PhD + 1 year of related experience.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Prior experience with software design skills using C or C++",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Prior experience with writing drivers or SDK for ASICS",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Prior experience with scripting languages such as Python or TCL",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Prior experience working with Emulator or ASIC bring up environments",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior experience in overall architecture of software systems: Linux kernel drivers (PCIE or I2C)",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior experience with troubleshooting or debugging skills",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Prior experience with test equipment automation like IXIA or Spirent",
-          "types": [
-            "specialized_experience"
-          ]
         }
       ]
     },
@@ -45880,6 +45980,125 @@
         {
           "kind": "preferred",
           "text": "Previous experience with AI SaaS, security and Infrastructure",
+          "types": [
+            "specialized_experience"
+          ]
+        }
+      ]
+    },
+    "cisco-2030611": {
+      "catalogSourceHash": "75bdfe8ab5df069c8d8c311cb1d7c2178b84833ddb74cbfda5ab4a02127889bc",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Technology stack: Hands-on experience with React, Go or Ruby, with containers and Kubernetes, and with AWS cloud services.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Process improvement: Has led changes to the development process that produced measurable results, such as shorter cycle times or fewer defects reaching production.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Mentoring and knowledge sharing: Has mentored engineers and led knowledge sharing within the team.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Domain experience: Experience with Cisco networking devices, licensing management, or software.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        }
+      ]
+    },
+    "cisco-2030612": {
+      "catalogSourceHash": "558c99813f343d813d8cd1798f78aa7c369b6bd994a10540dfc14b6aa1123192",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "8 years of overall software quality assurance and testing experience in enterprise environments, helping develop complex software products.",
+          "types": [
+            "experience",
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "6 years coding experience using Java or Python to build and maintain automated test frameworks from scratch.",
+          "types": [
+            "experience",
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "4 years of experience in API testing efforts, making sure applications successfully meet all external API interface and integration requirements.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "2 years of experience designing and running performance, load, and scale tests using tools like JMeter or Locust, focusing on simulating complex loads and gathering meaningful results.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "4 years of experience running automated test suites within CI/CD pipelines, keeping regression suites stable, accessible to both QA and developers, and well-optimized without relying on arbitrary time limits.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "5 years of experience tracking test execution, documentation, and traceability matrices for multiple engineering workstreams using Jira and Xray. Around 2 years of experience working with AWS and cloud tools to deploy and prep applications specifically for testing.",
+          "types": [
+            "experience",
+            "specialized_experience",
+            "technical_competency"
+          ]
+        }
+      ]
+    },
+    "cisco-2030759": {
+      "catalogSourceHash": "5e10013380e1772c031232cbfcdb0e0b9dcd11cb53f4abbd6819420609d1faaf",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "A Bachelor's degree in Business, Communications, Supply Chain, Mathematics, Finance, Industrial Engineering, Statistics, Information Systems, or a related field with 1 years of relevant work experience",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Hands-on CRM experience, particularly with Salesforce.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Proficiency in Microsoft Excel for data tracking, list management, and forecasting.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Demonstrated experience using sales acceleration and prospecting tools such as ZoomInfo, LinkedIn Sales Navigator, or Outreach.",
           "types": [
             "specialized_experience"
           ]
@@ -46724,76 +46943,6 @@
         {
           "kind": "preferred",
           "text": "Experience defining and tracking measurable service-level objectives (SLOs) around design system adoption, frontend performance, and developer velocity.",
-          "types": []
-        }
-      ]
-    },
-    "cisco-2032112": {
-      "catalogSourceHash": "c22e9161a48c40def7389c3c185eafdd72dcf9611f382c1a94e53d1421d1c5ce",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "7+ years of sales experience managing high-complexity sales cycles with an average duration of 24 months or longer.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "7+ years of experience managing a variable deal size ranging from $50K to over $1M.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "7+ years experience with multi-architecture enterprise agreements and software consumption models.",
-          "types": [
-            "experience",
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "7+ years experience using data to drive forecasts and implicate customer needs.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "in-person customer/partner meetings are required for this role.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to influence account managers, specialists, and channel partners through strong technical knowledge.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience tailoring market entry strategies to align with the specific decision criteria of Economic Buyers.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Background in consultative selling within a strategic territory or large mix of accounts.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Expertise in navigating the \"Paper Process\" and complex negotiations for enterprise-scale opportunities.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong executive presence with a history of building trust-based relationships with C-level leadership.",
           "types": []
         }
       ]
@@ -48855,7 +49004,7 @@
       ]
     },
     "cisco-2035190": {
-      "catalogSourceHash": "ba55747212b5b9e18806f420e03705516ead990858e78673696c101d3d9795a4",
+      "catalogSourceHash": "78bebf2ca5a184d593bfb8c0eb53c9b4a3ba525a9a07058c908bb78533ad1984",
       "evidence": [
         {
           "kind": "required",
@@ -48915,7 +49064,7 @@
       ]
     },
     "cisco-2035215": {
-      "catalogSourceHash": "5cf5fa9e5770df94b72daa65f345f7ecad10ff0367dac36d68b1d91f05fbc914",
+      "catalogSourceHash": "87c093b4c912a7414adff768e2ddf26954d05963a41f5415837b7447c693cffe",
       "evidence": [
         {
           "kind": "required",
@@ -48960,6 +49109,78 @@
           "types": [
             "specialized_experience"
           ]
+        }
+      ]
+    },
+    "cisco-2035362": {
+      "catalogSourceHash": "340503bf5f67d82683a9a761fee170fe8a0e501faa0abfa8cdf06968b0c9d143",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "-A Master's degree with 0 years of work experience; or -A Bachelor's degree with 2 years of work experience.",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Qualifying education and work experience should be in Computer Science, Computer Engineering, Software Engineering, or a related field.",
+          "types": [
+            "experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Foundational programming ability in Python and familiarity with using or testing REST APIs.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Knowledge of software development fundamentals, such as debugging, version control, writing clear code, and testing changes.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Willingness to learn approved AI-assisted engineering tools and verify generated code and content for accuracy, and interest in enterprise networking and willingness to learn routing, switching, wireless, network design, and customer deployment workflows.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Coursework, internship, academic project, or professional exposure to networking, cloud-managed systems generative AI, large language models (LLMs), prompt design, AI agents, or enterprise software.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Basic knowledge of networking concepts such as routing, switching, wireless, IP addressing, or network troubleshooting, gained through coursework, projects, or internships.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Exposure to software testing, test plans, automated test frameworks, regression testing, or CI/CD pipelines.",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience using APIs, Python libraries, or scripts to automate a technical task.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity with Git or another version control system and collaborative code review.",
+          "types": []
         }
       ]
     },
@@ -49099,6 +49320,118 @@
           "kind": "preferred",
           "text": "Familiarity with event-driven architectures and high-volume, low-latency systems within capital markets is preferred.",
           "types": []
+        }
+      ]
+    },
+    "citigroup-261018307": {
+      "catalogSourceHash": "ab2f16a9150811d287f2bb64a9b2246abd6214b5c25318f8c976579e7f648fbb",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Knowledge of Microsoft Office (Excel, Outlook, and Word) and experience using Money Guide Pro, or NaviPlan Select, or similar financial planning software preferred.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Basic understanding of investment and financial planning strategies preferred.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must be a self-starter, problem solver and a goal-oriented team player able to work without direction.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must meet ALL US FINRA Registration requirements within 150 days of starting in the role.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Insurance Group 1 required.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must meet ALL Insurance Group 1 requirements within 150 days of starting in the role.",
+          "types": []
+        }
+      ]
+    },
+    "citigroup-261018496": {
+      "catalogSourceHash": "6d514c2de36a755a409e7f363cde1763ce5b1aaa9baaba1b42c7be8284906077",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Knowledge of Microsoft Office (Excel, Outlook, and Word) and experience using Money Guide Pro, or NaviPlan Select, or similar financial planning software preferred.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Basic understanding of investment and financial planning strategies preferred.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must be a self-starter, problem solver and a goal-oriented team player able to work without direction.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must meet ALL US FINRA Registration requirements within 150 days of starting in the role.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Insurance Group 1 required.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must meet ALL Insurance Group 1 requirements within 150 days of starting in the role.",
+          "types": []
+        }
+      ]
+    },
+    "citigroup-261018854": {
+      "catalogSourceHash": "c4d822b1890f9769b6bd3a291cc7ce3b83bdd8d4951f9e2feed2cadc5adbf794",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Bachelor's Degree/University degree or equivalent experience",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Previous banking, retail, or sales experience preferred",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bilingual English/Spanish Speaking Preferred",
+          "types": []
+        }
+      ]
+    },
+    "citigroup-26998715": {
+      "catalogSourceHash": "64e5c7413ea25eb684712b8c87be028c3faf7ea7c5046f24b6e7e71a97124afc",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Requires at least an Associate’s degree, or foreign equivalent, in Business Management, Business Administration, Finance or related field and 10 years of experience as a Business Risk Senior Manager, Operational Risk and Control Officer, Operational Risk Senior Analyst, Business Risk Senior Manager, or related position conducting risk assessments, due diligence, monitoring compliance, and managing supplier lifecycle. 10 years / Full span of experience must include: Ensuring adherence to internal risk management policies and external regulatory requirements in third-party and supplier engagements; Coordinating documentation, walkthroughs, and responses for internal audits, external audits, and regulatory examinations; Managing third-party performance through monitoring of SLAs, KPIs, and issue tracking processes to ensure contractual compliance; Utilizing third-party risk management systems to identify control gaps, escalate risks, and coordinate mitigation efforts; Identifying control gaps, assessing control effectiveness, and supporting remediation through Corrective Action Plans (CAPs); Supporting risk mitigation strategies through analysis of risk data and identification of emerging risks; Collaborating with cross-functional stakeholders, including business, compliance, risk management, audit, and technology teams; and Preparing and analyzing reports to support risk governance, regulatory compliance, and business decision-making. Applicants submit resumes at https://jobs.citi.com/. Please reference Job ID #26998716. EO Employer.",
+          "types": [
+            "education",
+            "experience"
+          ]
         }
       ]
     },
@@ -49767,6 +50100,19 @@
         }
       ]
     },
+    "comcast-r450499": {
+      "catalogSourceHash": "9f912c78f8fc71421e8c6638a4348d7c74b2a92efd09b38e1c9a7a6078f892e7",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "While possessing the stated degree is preferred, Comcast also may consider applicants who hold some combination of coursework and experience, or who have extensive related professional experience.",
+          "types": [
+            "education",
+            "experience"
+          ]
+        }
+      ]
+    },
     "comcast-r450550": {
       "catalogSourceHash": "109ce174279fcc1153ad50e94921dc1cb29398b4691e6567436f948a12eb90ff",
       "evidence": [
@@ -49795,6 +50141,19 @@
     },
     "comcast-r450572": {
       "catalogSourceHash": "a9743eb2507d29f52c9a6942770633266f8c1a93679d0b2cae693de993bcd69d",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "While possessing the stated degree is preferred, Comcast also may consider applicants who hold some combination of coursework and experience, or who have extensive related professional experience.",
+          "types": [
+            "education",
+            "experience"
+          ]
+        }
+      ]
+    },
+    "comcast-r450599": {
+      "catalogSourceHash": "16ac749e243afc8820a2eb37c26a2c1dd1cf37e007b19ed45f9e138b490f9c00",
       "evidence": [
         {
           "kind": "preferred",
@@ -49977,6 +50336,35 @@
           "types": [
             "education",
             "experience"
+          ]
+        }
+      ]
+    },
+    "comcast-r450782": {
+      "catalogSourceHash": "e6f8176e90cb461ea5051124b12f80cdbd0bbd41d94cdb4d32f7f80373d7f3f6",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "High School Diploma or equivalent",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Adjusting to a flexible work schedule to meet retail operational needs, including evenings, weekends, and holidays as necessary",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Regular, consistent, and punctual attendance.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to carry and/or lift 25-pound boxes, and the ability to move around the store constantly.",
+          "types": [
+            "physical"
           ]
         }
       ]
@@ -50704,156 +51092,6 @@
           "kind": "preferred",
           "text": "Multi-state licenses (preferred)",
           "types": []
-        }
-      ]
-    },
-    "cvs-health-r1067722": {
-      "catalogSourceHash": "b663920426ec2d9626f240d3450a36de79fc6954684ff9f0bc3d8cb75999cbdf",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "3+ years building enterprise or cloud-based software",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "3+ years of experience using with Python/R and/or JAVA for data analysis",
-          "types": [
-            "experience",
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "2+ years with CI/CD (GitHub Actions preferred)",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years on GCP, Azure, or AWS",
-          "types": [
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years shipping AI/ML or GenAI solutions in production",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "1+ years with FastAPI, Flask, or Spring Boot",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "1+ years building UIs with React",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Hands-on experience calling LLM APIs",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Hands-on experience in AI orchestration frameworks (LangChain, LangGraph, LlamaIndex, CrewAI, etc.)",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Hands-on experience building RAG pipelines and integrating vector databases",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Solid prompt engineering skills",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Docker & Kubernetes deployment experience",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with relational/NoSQL databases and knowledge of GCP cloud stores(Spanner , BigTable)",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with MLOps / LLMOps practices, data engineering, analytics engineering, machine learning, NLP, or transformer model concepts",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with non-relational datastores like BigQuery",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with Claude, Azure OpenAI, Vertex AI, OpenAI, or Gemini",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with multi-agent AI architectures",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with Message Queueing or Pub/Sub systems",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Knowledge of UI design tools such as Figma",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with Scrum/Agile development methodologies",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Master’s degree in above fields preferred",
-          "types": [
-            "education"
-          ]
         }
       ]
     },
@@ -51778,54 +52016,6 @@
           "kind": "required",
           "text": "Work-from-Home colleagues are required to work within the state and city where they have confirmed they currently live",
           "types": []
-        }
-      ]
-    },
-    "cvs-health-r1115052": {
-      "catalogSourceHash": "39a2a4497110e1eff0e4f08f4e90dfb7f554152f5c28e663fb46cc5a9487595f",
-      "evidence": [
-        {
-          "kind": "preferred",
-          "text": "Advanced proficiency in Microsoft Word, Excel, and Outlook",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to multitask, prioritize, and effectively adapt to a fast-paced changing environment while providing outstanding care.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Effective verbal and written communication skills",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Bilingual",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Compact Licensure",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Associate's Degree Required",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor's Degree Preferred",
-          "types": [
-            "education"
-          ]
         }
       ]
     },
@@ -53107,6 +53297,74 @@
         }
       ]
     },
+    "cvs-health-r1127193": {
+      "catalogSourceHash": "80b7116b0942cfe26aff66ce5a3b7650542c45b5e70814ce12db8a52f96d0929",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Active, unrestricted RN license in your state of residence.",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "3+ years clinical nursing experience.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience demonstrating knowledge of ICD-9/10, CPT coding and HCPC.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Demonstrated knowledge of clinical and medical policy guidelines, including MCG, InterQual, or other medically appropriate clinical guidelines, as well as applicable state regulatory requirements, with the ability to efficiently access, interpret, and apply these guidelines.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Utilization Review/Utilization Management experience.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Managed care experience in Utilization Review, Medical Claims Review, or other specific program experience as needed or equivalent experience preferred.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Multi-state/compact privileges and have the ability to be licensed in all noncompact states preferred.",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Hospital acute care/medical experience preferred.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Appeals experience in Utilization Management",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor's degree in Nursing preferred.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
     "cvs-health-r1127370": {
       "catalogSourceHash": "a75c5bbb7fbcff03d019314ae6f9aa31dc11ee9ad31da78f7db75c4c43817572",
       "evidence": [
@@ -53128,6 +53386,55 @@
         {
           "kind": "preferred",
           "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1127748": {
+      "catalogSourceHash": "aa7e996fc9ed7a96ca550abd4e79938ebce507a394b6c627ec1c67dfcfc7b393",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "2+ years of experience as a Registered Nurse in adult acute care/critical care setting",
+          "types": [
+            "experience",
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Must have active current and unrestricted RN licensure in state of residence",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Must be available to work weekends, holidays, and evening hours as required to meet business needs.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "2+ years of clinical experience required in med surg or specialty area.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Managed Care experience preferred, especially Utilization Management.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Preference for those residing in ET or CT zones.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor's Degree in Nursing preferred.",
           "types": [
             "education"
           ]
@@ -53940,6 +54247,696 @@
           "kind": "preferred",
           "text": "Ability to work in the home store, and across the market in other locations, to meet business needs",
           "types": []
+        }
+      ]
+    },
+    "cvs-health-r1139990": {
+      "catalogSourceHash": "e42a661dc1687f784cd63475c8bbadf4311e17de5c3b877c7e1594143c17268d",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Once in role, Technicians are required to complete a rigorous company training program and satisfy all registration, licensing, and certification requirements according to their State’s Board of Pharmacy guidelines. Until the Pharmacy Technician has completed all necessary requirements, duties may be restricted by the Pharmacy Manager.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Must comply with any state board of pharmacy requirements or laws governing the practice of pharmacy, which includes but is not limited to, age, education, and licensure/certification",
+          "types": [
+            "certification",
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "If the state board of pharmacy does not address or mandate a minimum age requirement, must be at least 16 years of age",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "If the state board of pharmacy does not address or mandate a minimum educational requirement, must have a high school diploma or equivalent, or be actively enrolled in high school or high school equivalency program",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "State-level licensure and national certification requirements vary by state, click here to learn more.",
+          "types": [
+            "certification",
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Regular and predictable attendance, including nights and weekends",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to complete required training within designated timeframe",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Attention and Focus:",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to concentrate on a task over a period of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to pivot quickly from one task to another to meet patient and business needs",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to confirm prescription information and label accuracy, ensuring patient safety",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Customer Service and Team Orientation:",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Actively look for ways to help people, and do so in a friendly manner",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Notice and understand patients’ reactions, and respond appropriately",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Communication Skills: Use and understand verbal and written communication to interact with patients and colleagues",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Communication Skills: Utilize active listening by giving full attention to what others are saying, taking time to understand the points being made, asking questions as appropriate, and not interrupting at inappropriate times",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Mathematical Reasoning:",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to use math to solve a problem, such as determining the total number of tablets to dispense, day’s supply, and/or number of full bottles and additional bottles needed to fill a prescription",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Problem Resolution:",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Identifying challenging patient or colleague interactions and choosing the best course of action when faced multiple options",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Physical Demands:",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Be mobile and remain upright for extended periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Lift, scan, and bag items",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Reach overhead; stretch or reach out with the body, arms, and/or legs to grasp items",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Move fingers repetitively; picking, pinching, typing, or otherwise working primarily with fingers rather than whole hand or arm",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Extend hand(s) and arm(s) multiple directions to place, move, or lift items",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Control precision; quickly adjust machines to exact positions",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Stoop to a considerable degree, requiring full use of the lower extremities and back muscles to move items between low and high positions, including bending spine at the waist",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Close visual acuity to perform activities such as: transcribing, viewing a computer terminal, reading, visual inspection involving small parts",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Occasionally lift of up to 20 lbs and/or exert up to 20 lbs. of force; Frequently lift of up to 10 lbs and/or exert up to 10 lbs. of force; Consistently lift and/or exert a negligible amount of force to move objects.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Express or exchange ideas by means of spoken word where detailed or important spoken instructions must be conveyed accurately",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Have the ability to receive detailed information through oral communication",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Any additional tasks as directed by Supervisor or Manager",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "1-3 years previous experience as a Pharmacy Technician",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Previous experience in a pharmacy, retail, medical, or customer service setting",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Ability to work in the home store, and across the market in other locations, to meet business needs",
+          "types": []
+        }
+      ]
+    },
+    "cvs-health-r1139996": {
+      "catalogSourceHash": "7eae398c036221a03d59bfe5739d59ae85928a066c97a8a7a0743004e00a3e1b",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills and supervision skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140000": {
+      "catalogSourceHash": "9c5ee54ee4501ed5930269be1e290522b422c8d342eff2adb54a71e3a3095b3d",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "At least 16 years of age Physical Requirements:",
+          "types": [
+            "experience",
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Remaining upright on the feet, particularly for sustained periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Lifting and exerting up to 35 lbs of force occasionally, up to 10 lbs of force frequently, and a negligible amount of force regularly to move objects to and from, including overhead lifting",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Visual Acuity - Having close visual acuity to perform activities such as: viewing a computer terminal, reading, visual inspection involving small parts/details",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Previous experience in a retail or customer service setting",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140004": {
+      "catalogSourceHash": "03b40db08acae41ef961a0f752a7b0e7ad7fdee2a457bb4fd16678d39dc13a86",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, advanced analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills, leadership, supervision, and influencing skill",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail manager or supervisor",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "High school diploma or equivalent required",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140009": {
+      "catalogSourceHash": "8c7dd6c652949ce8cf266a1fdfff24b086598ee526eb03846dc3358fb0634390",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills and supervision skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140020": {
+      "catalogSourceHash": "5842ce32ce5533dfa64de7729cb706c8006ff6806a1647584909cf0397fedb8e",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "At least 16 years of age Physical Requirements:",
+          "types": [
+            "experience",
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Remaining upright on the feet, particularly for sustained periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Lifting and exerting up to 35 lbs of force occasionally, up to 10 lbs of force frequently, and a negligible amount of force regularly to move objects to and from, including overhead lifting",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Visual Acuity - Having close visual acuity to perform activities such as: viewing a computer terminal, reading, visual inspection involving small parts/details",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Previous experience in a retail or customer service setting",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140022": {
+      "catalogSourceHash": "015f87d6db968bb39bb48632b7bedc7e7f9e476360e250e19cceee908b7c4668",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "At least 16 years of age Physical Requirements:",
+          "types": [
+            "experience",
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Remaining upright on the feet, particularly for sustained periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Lifting and exerting up to 35 lbs of force occasionally, up to 10 lbs of force frequently, and a negligible amount of force regularly to move objects to and from, including overhead lifting",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Visual Acuity - Having close visual acuity to perform activities such as: viewing a computer terminal, reading, visual inspection involving small parts/details",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Previous experience in a retail or customer service setting",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Education High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140046": {
+      "catalogSourceHash": "c5186989540b8905a6a356835b673c210c967bca9507a8a5aaa2e194d51df348",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, advanced analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills, leadership, supervision, and influencing skill",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail manager or supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140047": {
+      "catalogSourceHash": "80798ba96766117472470f20bafceaac9676e838332da4292cadca8c9b0f667c",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "At least 16 years of age Physical Requirements:",
+          "types": [
+            "experience",
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Remaining upright on the feet, particularly for sustained periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Lifting and exerting up to 35 lbs of force occasionally, up to 10 lbs of force frequently, and a negligible amount of force regularly to move objects to and from, including overhead lifting",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Visual Acuity - Having close visual acuity to perform activities such as: viewing a computer terminal, reading, visual inspection involving small parts/details",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Previous experience in a retail or customer service setting",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Education High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140051": {
+      "catalogSourceHash": "6e69ed592719186d742ca57f35b4dd312936ca617f62d2dec78db22ed4d7683a",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills and supervision skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140062": {
+      "catalogSourceHash": "240e9fb6175a52625f4a772dc00f50769f5eceda4f972e2436113bd22324e619",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills and supervision skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140065": {
+      "catalogSourceHash": "b0e3165c11c2667f08bbac3161c7f587549061674d7dcda5322f899ba62b4ae5",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "One year of NP experience preferred; qualified new graduates may be considered",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Active, unrestricted Family Nurse Practitioner (FNP) license in good standing",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Obtain and maintain multi-state licensure, based on business needs",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability to provide holistic, evidence‑based care including counseling related to pregnancy prevention, STI prevention, and safer sex practices",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to order/administer vaccines and injections (COVID‑19, influenza, TB testing, Depo‑Provera, etc.)",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "DOT certification exam completed within 30 days of employment",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Active Basic Life Support (BLS) certification",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability to pass a respirator FIT test",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Physical presence at assigned clinic required",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Prior PA experience preferred",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Active, unrestricted state PA/Physician Associate license (or eligibility to obtain upon hire)",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Active BLS certification",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience with the EPIC electronic health record",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Prior MinuteClinic precepting rotation (if less than one year of provider experience; preferred but not required)",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience conducting patient assessments and exercising sound clinical decision‑making in a virtual care environment",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Familiarity with digital health tools and virtual communication technologies",
+          "types": []
+        }
+      ]
+    },
+    "cvs-health-r1140067": {
+      "catalogSourceHash": "c57697d4f173f57fe942320aaf0df373a4a63e0674cd4badcfa34e25cb7f9985",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills and supervision skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
+        }
+      ]
+    },
+    "cvs-health-r1140068": {
+      "catalogSourceHash": "c9f9fbff087a51570bb76e8d75ad00dc6f8d4acac962d71326789cc291929d32",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Deductive reasoning ability, analytical skills and computer skills.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Advanced communication skills and supervision skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Experience as a retail supervisor",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "High School diploma or equivalent preferred but not required.",
+          "types": [
+            "education"
+          ]
         }
       ]
     },
@@ -58662,6 +59659,51 @@
         }
       ]
     },
+    "dell-303290": {
+      "catalogSourceHash": "e77b2eae246098e522c5b50466eb97e1e6b8aa054a235d4d4e0cfc005960efcc",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "8+ years of related experience in a professional role or equivalent experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Advanced skills in systems installation and analysis; comfort with versioned artifacts.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to interpret specifications and site requirements; strong attention to detail.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Experience organizing case data and ensuring metadata/licensing is documented.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Clear communication and project management across cross‑functional teams.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor’s degree in Engineering or Engineering Technology.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "OEM professional certifications; reliability/quality methods (e.g., FMEA).",
+          "types": []
+        }
+      ]
+    },
     "dell-303309": {
       "catalogSourceHash": "934102a186e5520a3031dd61d91b542f59f78ca180739ddcd2f806b62de29b91",
       "evidence": [
@@ -59008,6 +60050,398 @@
           "kind": "preferred",
           "text": "OEM professional certifications; reliability/quality methods (e.g., FMEA).",
           "types": []
+        }
+      ]
+    },
+    "dell-303944": {
+      "catalogSourceHash": "4371cee650655dfd0651353af06310c999bc3aec784a8fc6c3dd81a40578ffb3",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "7+ years of professional experience, plus either an Associate's Degree in a technical discipline OR an equivalent combination of professional experience and education",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience delivering technical Field Services supporting hardware and software at client sites",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience in a customer facing role, including successfully reporting and presenting to all levels of the organization",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience working in locations where client has a large, concentrated deployment of assets and experience with networking and Fiber",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Strong organizational skills and strong communication skills both written and oral",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Dell EMC Proven Professional Specialist Level certification (1 or more: CPSD (Converged, Hyper Converged) and Server (PowerEdge)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Industry certifications CompTIA Certifications: Tech+, A+, Security+, Network+, etc. and Networking certifications CCNA or equivalent",
+          "types": [
+            "certification"
+          ]
+        }
+      ]
+    },
+    "dell-303989": {
+      "catalogSourceHash": "77f0bc6c463776d9cd52ed591b78205bfc4197edd06cb15132fa70bde26ac697",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "5+ years of professional experience, plus either an Associate's Degree in a technical discipline OR an equivalent combination of professional experience and education",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience delivering technical Field Services supporting hardware and software at client sites",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience in a customer facing role, including successfully reporting and presenting to all levels of the organization",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience working in locations where client has a large, concentrated deployment of assets and experience with networking and Fiber",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Must be able to lift a minimum of 50 lbs waist high to replace components on the server stacks",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Dell EMC Proven Professional Specialist Level certification (1 or more: CPSD (Converged, Hyper Converged) and Server (PowerEdge)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Industry certifications CompTIA Certifications: Tech+, A+, Security+, Network+, etc. and Networking certifications CCNA or equivalent",
+          "types": [
+            "certification"
+          ]
+        }
+      ]
+    },
+    "dell-303990": {
+      "catalogSourceHash": "dabbb11a3766be8140ff3ea1d6e5e90393553e2cf95202c80a06a53dd1a1c179",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "5+ years of professional experience, plus either an Associate's Degree in a technical discipline OR an equivalent combination of professional experience and education",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience delivering technical Field Services supporting hardware and software at client sites",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience in a customer facing role, including successfully reporting and presenting to all levels of the organization",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience working in locations where client has a large, concentrated deployment of assets and experience with networking and Fiber",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Must be able to lift a minimum of 50 lbs waist high to replace components on the server stacks",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Dell EMC Proven Professional Specialist Level certification (1 or more: CPSD (Converged, Hyper Converged) and Server (PowerEdge)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Industry certifications CompTIA Certifications: Tech+, A+, Security+, Network+, etc. and Networking certifications CCNA or equivalent",
+          "types": [
+            "certification"
+          ]
+        }
+      ]
+    },
+    "dell-303991": {
+      "catalogSourceHash": "56dc7dc7be8dc34b045bb5c128ef446b6cbd9690294603705a20c7b8e9400736",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "8+ years of related experience in a professional role or equivalent experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Advanced skills in systems installation and analysis; comfort with versioned artifacts",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to interpret specifications and site requirements; strong attention to detail",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Experience organizing case data and ensuring metadata/licensing is documented",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Clear communication and project management across cross‑functional teams",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor’s degree in Engineering or Engineering Technology.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "OEM professional certifications; reliability/quality methods (e.g., FMEA)",
+          "types": []
+        }
+      ]
+    },
+    "dell-303994": {
+      "catalogSourceHash": "4f591b7d362d03b17c030c7410a5cb823b8129a5f68b18bdf89e4f46caa90623",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "8+ years of related experience in a professional role or equivalent experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Advanced skills in systems installation and analysis; comfort with versioned artifacts.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to interpret specifications and site requirements; strong attention to detail.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Experience organizing case data and ensuring metadata/licensing is documented.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Clear communication and project management across cross‑functional teams.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor’s degree in Engineering or Engineering Technology.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "OEM professional certifications; reliability/quality methods (e.g., FMEA).",
+          "types": []
+        }
+      ]
+    },
+    "dell-303995": {
+      "catalogSourceHash": "38ab77c2826622ad110dd2f72e58b07baa26b37ffeb37172595ec3d883ef4668",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "8+ years of related experience in a professional role or equivalent experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Advanced skills in systems installation and analysis; comfort with versioned artifacts.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to interpret specifications and site requirements; strong attention to detail.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Experience organizing case data and ensuring metadata/licensing is documented.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Clear communication and project management across cross‑functional teams.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor’s degree in Engineering or Engineering Technology.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "OEM professional certifications; reliability/quality methods (e.g., FMEA).",
+          "types": []
+        }
+      ]
+    },
+    "dell-303996": {
+      "catalogSourceHash": "53356c46d872403655296292f306c54d8d12e85eca1d865c51dfbd3e375b6c71",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "8+ years of related experience in a professional role or equivalent experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Advanced skills in systems installation and analysis; comfort with versioned artifacts.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to interpret specifications and site requirements; strong attention to detail.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Experience organizing case data and ensuring metadata/licensing is documented.",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Clear communication and project management across cross‑functional teams.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bachelor’s degree in Engineering or Engineering Technology.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "OEM professional certifications; reliability/quality methods (e.g., FMEA).",
+          "types": []
+        }
+      ]
+    },
+    "dell-303998": {
+      "catalogSourceHash": "8813a07e6e79ae4ba074105e25a0859435a09f2cac8103a756a1ec046a0c4737",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "7+ years of professional experience, plus either an Associate's Degree in a technical discipline OR an equivalent combination of professional experience and education",
+          "types": [
+            "education",
+            "experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience delivering technical Field Services supporting hardware and software at client sites",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience in a customer facing role, including successfully reporting and presenting to all levels of the organization",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience working in locations where client has a large, concentrated deployment of assets and experience with networking and Fiber",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Strong organizational skills and strong communication skills both written and oral",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Dell EMC Proven Professional Specialist Level certification (1 or more: CPSD (Converged, Hyper Converged) and Server (PowerEdge)",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Industry certifications CompTIA Certifications: Tech+, A+, Security+, Network+, etc. and Networking certifications CCNA or equivalent",
+          "types": [
+            "certification"
+          ]
         }
       ]
     },
@@ -59912,64 +61346,6 @@
         }
       ]
     },
-    "disney-10165769": {
-      "catalogSourceHash": "93966c59fb09452c09c7c7d8f485cd73d09a33c164e262d305d0fc370398e7ef",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "At Disney Experiences Technology, our team creates world-class immersive digital experiences for the Company’s premier vacation brands including Disney’s Parks & Resorts worldwide, Disney Cruise Line, Aulani, A Disney Resort & Spa, and Disney Vacation Club. The Disney Experiences Technology team is responsible for the end-to-end digital and physical Guest experience for all technology & digital-led initiatives across the Attractions & Entertainment, Food & Beverage, Resorts & Transportation, and Merchandise lines of business as well as other initiatives including the MyDisneyExperience app and Hey, Disney!",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "We are seeking rising juniors and seniors for our paid, 12-week Site Reliability Engineering Internship Program based in Orlando, FL. As a Disney Tech Intern, you will gain hands-on experience working alongside experienced engineers on real-world projects, with opportunities for professional development, mentorship, and networking.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "This internship sits in the Connected Products organization within Technology & Digital for Disney Experiences. The Site Reliability Engineer Intern will support the team that creates, implements, and supports IoT, Connected Toys, Computer Vision, and RF installations for Disney Parks, working alongside experienced engineers across software, electrical, mechanical, network, and sensor disciplines to keep these systems reliable.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Hands-on experience with microcontrollers, single-board computers, or hardware projects (for example Raspberry Pi or Arduino)",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Exposure to Bluetooth Low Energy, UWB, RF, or IoT concepts",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Basic understanding of electrical or low voltage systems",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Familiarity with monitoring or observability tools, and with Git and CI/CD",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Exposure to cloud platforms (AWS, Azure, or Google Cloud)",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong written and verbal communication skills and attention to detail",
-          "types": []
-        }
-      ]
-    },
     "disney-10165931": {
       "catalogSourceHash": "5e01568a6f5048abb443623a6b0f415ee38cf103b500bc8257a8a5f419de410f",
       "evidence": [
@@ -60278,38 +61654,6 @@
           "kind": "preferred",
           "text": "Strong collaboration and relationship-building skills.",
           "types": []
-        }
-      ]
-    },
-    "disney-10166370": {
-      "catalogSourceHash": "728e8250cb611f8d813ed06c765e0af5afd69d875b3887803f7ae957b3f81abe",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "At Disney Experiences Technology, our team creates world-class immersive digital experiences for the Company’s premier vacation brands including Disney’s Parks & Resorts worldwide, Disney Cruise Line, Aulani, A Disney Resort & Spa, and Disney Vacation Club. The Disney Experiences Technology team is responsible for the end-to-end digital and physical Guest experience for all technology & digital-led initiatives across the Attractions & Entertainment, Food & Beverage, Resorts & Transportation, and Merchandise lines of business as well as other initiatives including the MyDisneyExperience app and Hey, Disney!",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "We are seeking rising juniors and seniors for our paid, 12-week Software Engineering Internship Program based in Orlando, FL. As a Disney Tech Intern, you will gain hands-on experience working alongside experienced engineers on real-world projects, with opportunities for professional development, mentorship, and networking.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Technology is changing quickly, and so is the way software gets built. Our team is exploring the next evolution of software development: an AI Software Factory where people set the vision, intent, requirements, priorities, and quality bar, while AI-powered tools and autonomous agents help turn that intent into working software.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "And here’s the fun part: we don’t know exactly what our AI Software Factory will look like when you arrive. That’s intentional. The tools will change. Models will improve. New agent patterns will emerge. What matters to us is that you are already experimenting, learning, and building with AI , and that you are excited to help us discover what comes next.",
-          "types": [
-            "technical_competency"
-          ]
         }
       ]
     },
@@ -72266,6 +73610,232 @@
         }
       ]
     },
+    "fedex-p25-406376-1": {
+      "catalogSourceHash": "67e6e57813365c4dc03d19ebc8a4123c35958618eb07d4a4145d2a272720b891",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "High school diploma or equivalent education",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "6+ months of specialized experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Excellent verbal and written communication skills",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "For new hires, must meet all FedEx Office employment qualifications in force at time of hiring",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "For current FedEx Office team members, must meet hiring criteria for the position and transfer requirements as outlined in the Team Member Handbook",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to stand during entire shift, excluding meal and rest periods",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to move and lift 55 pounds",
+          "types": [
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to bend/twist at the waist and knees",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to communicate effectively with customers, vendors, and other team members",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to perform work activities requiring cooperation and instruction",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to function in a fast-paced environment, under substantial pressure",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to maintain attention and concentration for extended periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to work with minimal supervision",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to report regularly to work and maintain established business hours in order to support the FedEx Office business; regular attendance and/or reporting could include regular attendance at a physical location and/or maintaining established business hours depending on the scope and nature of the position",
+          "types": []
+        }
+      ]
+    },
+    "fedex-p25-406406-1": {
+      "catalogSourceHash": "fa9852c4d91ee016670cd33bbd599eb974924e0969d12ae0438dcba012e44add",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "High school diploma or equivalent education",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "6+ months of specialized experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Excellent verbal and written communication skills",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to stand during entire shift, excluding meal and rest periods",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to move and lift 55 pounds",
+          "types": [
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to bend/twist at the waist and knees",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to communicate effectively with customers, vendors, and other team members",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to perform work activities requiring cooperation and instruction",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to function in a fast-paced environment, under substantial pressure",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to maintain attention and concentration for extended periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to work with minimal supervision",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to report regularly to work and maintain established business hours in order to support the FedEx Office business; regular attendance and/or reporting could include regular attendance at a physical location and/or maintaining established business hours depending on the scope and nature of the position",
+          "types": []
+        }
+      ]
+    },
+    "fedex-p25-406407-1": {
+      "catalogSourceHash": "9100ef48718f506391f411b234811b961f3e3db763c4ed69a423b420ad4fc766",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "High school diploma or equivalent education",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "6+ months of specialized experience",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Excellent verbal and written communication skills",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to stand during entire shift, excluding meal and rest periods",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability to move and lift 55 pounds",
+          "types": [
+            "physical"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to bend/twist at the waist and knees",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to communicate effectively with customers, vendors, and other team members",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to perform work activities requiring cooperation and instruction",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to function in a fast-paced environment, under substantial pressure",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to maintain attention and concentration for extended periods of time",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to work with minimal supervision",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Ability, on a consistent basis, to report regularly to work and maintain established business hours in order to support the FedEx Office business; regular attendance and/or reporting could include regular attendance at a physical location and/or maintaining established business hours depending on the scope and nature of the position",
+          "types": []
+        }
+      ]
+    },
     "fedex-p25-406448-1": {
       "catalogSourceHash": "e1f7ab809eb5ae02bf5d78a540956daaebb71f0fba0dfdef2daf145cfd7fc73a",
       "evidence": [
@@ -72431,6 +74001,38 @@
         {
           "kind": "preferred",
           "text": "Ability to work independently.",
+          "types": []
+        }
+      ]
+    },
+    "fedex-p25-406540-1": {
+      "catalogSourceHash": "1797b2ae11db077ee534956cedf8d711edcaebd9a7c732abe3333373f1920c23",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "High School Diploma or GED required",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Certificates in Industrial Maintenance/Mechatronics, electrical or mechanical trade or related area and an associate degree in a related area preferred.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Four (4) years experience in Industrial Maintenance with proficiency in knowledge and demonstrated skills in mechanical power transmission, electrical and working knowledge of PLC/Controls and welding/fabrication skills through job experience, related military experience and/or related education required.",
+          "types": [
+            "specialized_experience",
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Multiple certificates and degrees may be assessed by manager and HR to determine relevancy to minimum qualifications and experience",
           "types": []
         }
       ]
@@ -73985,95 +75587,6 @@
           "types": [
             "specialized_experience"
           ]
-        }
-      ]
-    },
-    "ford-75107": {
-      "catalogSourceHash": "8e8943c5cd28810e0cc4ca0260639967724bcd220707463e0a472625786424d6",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "B.S. in Engineering (Mechanical, Electrical, Industrial, Chemical, or closely related field)",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years of demonstrated experience in Design & Release Engineering, Project Management, and/or Quality Engineering.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Proficiency in managing projects, CAD knowledge and experience, utilizing Excel or other organizational tools to prioritize deliverables.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience with 8D problem-solving techniques (or a strong willingness to learn).",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Eagerness to learn new technologies and the ability to manage multiple projects effectively.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated commitment to quality and a passion for Ford’s continued success.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Ability to lead small, cross-functional teams and facilitate meetings effectively.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Ability to work in a Dearborn office setting regularly, a minimum of 4 days on-site each week, with flexibility for additional support as needed.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Working knowledge in one or more of the following automotive engineering areas is valued: fastener/joint engineering, casting, injection-molded plastics, powertrain module function, calibration/controls, high-voltage battery design/validation, air and coolant sealing, component/sub-system testing, design stack-up execution, prototype or high-volume assembly, welding, and/or new technology development in related areas.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Component engineering experience within High-Voltage EV or Hybrid Propulsion systems",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience executing durability validation plans and reporting technical results.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience contributing to Product Development foundation documents (e.g., DFMEA, Requirements).",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrated ability to interact effectively with diverse internal and external stakeholders.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to analyze, organize, and present data in clear and compelling ways.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Comfortable presenting details to upper management",
-          "types": []
         }
       ]
     },
@@ -78045,69 +79558,6 @@
         }
       ]
     },
-    "ford-75905": {
-      "catalogSourceHash": "b10b88f58a82b3190dbe64900f06ff66c28b95542e5ffc744354a8d09a5fcd55",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "BS in Engineering (Mechanical, Electrical, Aerospace, Industrial, Human Factors), or a combination of equivalent experience and education",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "1 – 5 years of experience in automotive mechanical or occupant package engineering",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Proficiency in CATIA/VisMockup",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Knowledge of Body/Chassis/Powertrain/Electrical systems (geometry and function), attributes (NVH, Climate, Safety, etc.)",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated teamwork and leadership skills, and an ability to manage multiple projects",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Outstanding communication and presentation skills",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proficiency with MS Office applications",
-          "types": [
-            "education",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "MS in engineering",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Global vehicle program experience and knowledge of all phases of program development",
-          "types": []
-        }
-      ]
-    },
     "ford-75943": {
       "catalogSourceHash": "b7adbeed5b86d9027760a2524ddb12faf12efd7d0b8da838b46797091b42365a",
       "evidence": [
@@ -78382,19 +79832,19 @@
         }
       ]
     },
-    "ford-75958": {
-      "catalogSourceHash": "a93fcecef83aba533cd2f22f4986ab05def66dfd9e5bce2321e0ad2c98f5c013",
+    "ford-75957": {
+      "catalogSourceHash": "f116b07e6ceae567b1125bf87c72f20f0018532b368720559c1b25ca384752e8",
       "evidence": [
         {
           "kind": "required",
-          "text": "Bachelor's degree in Mechanical Engineering or a related field",
+          "text": "Bachelor’s degree in electrical engineering, power electronics, electronics engineering, or a related field.",
           "types": [
             "education"
           ]
         },
         {
           "kind": "required",
-          "text": "3+ years of professional experience in vehicle dynamics, chassis system controls, or automotive chassis design",
+          "text": "10+ years of relevant engineering experience in power electronics, electrified propulsion, battery systems, charging systems, or related automotive hardware design.",
           "types": [
             "experience",
             "specialized_experience"
@@ -78402,58 +79852,57 @@
         },
         {
           "kind": "required",
-          "text": "Deep understanding of vehicle dynamics first principles related to ride, steering, handling, and braking.",
+          "text": "5+ years of experience leading engineering teams, including responsibility for managers or multidisciplinary technical organizations.",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Demonstrated experience leading complex hardware products from architecture and design through validation and production launch.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Strong understanding of high-voltage electrical systems, power semiconductor devices, circuit design, thermal management, EMC, and hardware reliability.",
           "types": []
         },
         {
           "kind": "required",
-          "text": "Proven success in optimizing vehicle dynamics systems to meet specific attribute targets.",
+          "text": "Experience working with functional safety, familiar with ISO26262, and automotive product-development processes.",
+          "types": [
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Strong leadership, communication, decision-making, and problem-solving skills.",
           "types": []
         },
         {
           "kind": "preferred",
-          "text": "Master's degree in Mechanical Engineering or a related field",
+          "text": "Doctoral degree in power electronics.",
           "types": [
             "education"
           ]
         },
         {
           "kind": "preferred",
-          "text": "Proficiency in chassis systems architecture including understanding cause-and-effect relationships between design choices, kinematics, and system compliance.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with multibody dynamic solvers or parametric simulation tools (e.g., Adams, CarSim or similar).",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Clear understanding of tire design and development processes.",
+          "text": "Demonstrated ability to manage suppliers, budgets, program commitments, technical risk, and cross-functional stakeholders.",
           "types": []
         },
         {
           "kind": "preferred",
-          "text": "A fundamental understanding of modern chassis controls systems such as Electric Power Steering (EPAS), ABS/ESC braking controls, and/or semi-active damping systems.",
+          "text": "Track record of innovation, patents, publications, or bringing differentiated technologies into production.",
           "types": []
         },
         {
           "kind": "preferred",
-          "text": "Proficiency in MATLAB and/or Python",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "High Performance Driver's Training Certification",
-          "types": [
-            "certification"
-          ]
+          "text": "Experience scaling products across multiple vehicle platforms or global markets.",
+          "types": []
         }
       ]
     },
@@ -98814,7 +100263,7 @@
       ]
     },
     "humana-r-420684": {
-      "catalogSourceHash": "a802418b3a33621df23b075a0ed015267269e1c16535ddbd1e0b826f70f83ad2",
+      "catalogSourceHash": "b71814ca38b0df99105382628c7e549766236b58df6ffefe421c8a7d6c7932c4",
       "evidence": [
         {
           "kind": "required",
@@ -99867,6 +101316,60 @@
         {
           "kind": "preferred",
           "text": "Work at Home Requirements: To ensure Home or Hybrid Home/Office employees’ ability to work effectively, the self-provided internet service of Home or Hybrid Home/Office employees must meet the following criteria: At minimum, a download speed of 25 Mbps and an upload speed of 10 Mbps is required; wireless, wired cable or DSL connection is suggested. In certain roles, the minimum recommended internet speed required by Humana may not be sufficient for business needs. Humana reserves the right to require associates to upgrade their internet service if necessary. Work from a dedicated space lacking ongoing interruptions to protect member PHI / HIPAA information.",
+          "types": []
+        }
+      ]
+    },
+    "humana-r-436002": {
+      "catalogSourceHash": "d56acba6f4d072254046918a2de1d65e587aaa0758aed03c1588307ceff559cd",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Master's degree",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Most hold an active IL license: LCSW, LCPC, or LMFT",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "At least 2 years Experience with Case Management or direct behavioral health care",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Understanding and ability to use medical health record documentation platforms",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Strong knowledge of computer skills, Microsoft platforms and AI assistance software",
+          "types": [
+            "technical_competency"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Ability to work at a computer for most or all of the day",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Must be passionate about contributing to an organization focused on continuously improving consumer experiences",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bilingual a plus",
           "types": []
         }
       ]
@@ -102036,7 +103539,7 @@
       ]
     },
     "humana-r-440013": {
-      "catalogSourceHash": "423c4e8f9978f2c21a5e36b90ea2e38036850d4ad5081720527bfc72f6fbe5bb",
+      "catalogSourceHash": "ad29b52cd19cbf1a1138bf66d19ce4c495e5fdb3becb2fcbab95157f6df5895b",
       "evidence": [
         {
           "kind": "required",
@@ -102426,44 +103929,6 @@
         }
       ]
     },
-    "humana-r-440236": {
-      "catalogSourceHash": "7f7cf28ac0e6646671a6f35e633271e7faabb02c0fc890c852b12a87d212597c",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Associate degree in nursing.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be a Registered Nurse, licensed in the state of Wisconsin.",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree in nursing.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "One (1)+ years of experience with Family Care target group: frail elders and adults with intellectual, developmental, or physical disabilities.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Care Management experience.",
-          "types": []
-        }
-      ]
-    },
     "humana-r-440249": {
       "catalogSourceHash": "7b72e261f221d2f57ab78cbca21b4e0dbeb768f8f454eed97a4ba8e8f6ade9c4",
       "evidence": [
@@ -102560,7 +104025,7 @@
       ]
     },
     "humana-r-440408": {
-      "catalogSourceHash": "b369e110c3b9b0a0eb1f9628cbc8b3e1d8705ed752e0d795f5e19c4523b79717",
+      "catalogSourceHash": "70611421c2bfafd0b10cea7b1d02c4d722792a93738b48a6ab0438ec73ce2151",
       "evidence": [
         {
           "kind": "required",
@@ -102812,7 +104277,7 @@
       ]
     },
     "humana-r-440496": {
-      "catalogSourceHash": "cd0041490367d1ac8f48edd4c4e695e72dea265874e86272506c1b75a70b9d49",
+      "catalogSourceHash": "dd52992e09f55e4b314db37656fbfa9b9d7bce648dd5458504fae7cf60ed1a91",
       "evidence": [
         {
           "kind": "required",
@@ -102993,7 +104458,7 @@
       ]
     },
     "humana-r-440611": {
-      "catalogSourceHash": "d701e865e2479271ef6b3e146b61beaafd10fd3bbba3b42cb5678da0f8af6cab",
+      "catalogSourceHash": "985b52e14430b2e59d1793551855a1456c53aae05ac732e24f498765a4fdacc6",
       "evidence": [
         {
           "kind": "required",
@@ -103106,6 +104571,54 @@
           "types": [
             "technical_competency"
           ]
+        }
+      ]
+    },
+    "humana-r-440642": {
+      "catalogSourceHash": "1da9f8bb459c75d4b23e130f41837aef1eb259bea28bd1fd88d34101c60bd9df",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Med surg, ICU, ER, or acute experience",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Current and unrestricted Registered Nurse licensure",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Current CPR certification",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Experience collaborating with a team of healthcare professionals",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Valid driver's license, auto insurance",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "One year nursing experience",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Home Health experience",
+          "types": []
         }
       ]
     },
@@ -103627,54 +105140,6 @@
         }
       ]
     },
-    "humana-r-440899": {
-      "catalogSourceHash": "b67c221ea6a28db95689be7fc46de426d31914b769466e5e48781547d27d8063",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Current state license to practice Physical Therapy",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Valid driver's license, auto insurance",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Current CPR certification",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience collaborating with a team of healthcare professionals",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Comprehensive knowledge of the physical, emotional, social, and biological changes that occur in the geriatric population",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Read, write, and speak fluent English",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "One year of experience as a Physical Therapy Assistant",
-          "types": [
-            "experience"
-          ]
-        }
-      ]
-    },
     "humana-r-440915": {
       "catalogSourceHash": "b755790ee51b5083230f12afa8cb8f065667b6783a19f80d29e5eb4c116a6e7f",
       "evidence": [
@@ -103955,6 +105420,74 @@
         }
       ]
     },
+    "humana-r-441090": {
+      "catalogSourceHash": "1af51a8256fcfbdef5aa42a948a59e743776fbc8ba300e62e9d852fa6730f17b",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Successful completion of MA school/training program or a Certified/Registered Medical Assistant or 5+ years of experience and approval from Provider.",
+          "types": [
+            "experience",
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "High school diploma or equivalent.",
+          "types": [
+            "education"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "CPR Certified.",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "This role is considered patient facing and is part of the company's Tuberculosis (TB) screening program. If selected for this role, you will be required to be screened for TB.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Certified or Registered – (Arizona, Indiana, & South Carolina candidates require Medical Assistant Certification or Registration).",
+          "types": [
+            "certification"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Phlebotomy experience.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Medication/vaccine administration experience.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "1+ years MA experience.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Value Based Care experience including knowledge of HEDIS, CPT/ICD coding, and CAHPS/HOS Patient Experience.",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Bilingual proficiency in English and Spanish.",
+          "types": [
+            "technical_competency"
+          ]
+        }
+      ]
+    },
     "humana-r-441176": {
       "catalogSourceHash": "0f02ae4eba446e5ad67b4c97abfb75f259f73e54be7c40a1c723827ad5ab856d",
       "evidence": [
@@ -104083,44 +105616,6 @@
         }
       ]
     },
-    "humana-r-441231": {
-      "catalogSourceHash": "9e3686711653940650e1a9a9ffc8589581b729592d29dd5b630e7704ca33d936",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Associate degree in nursing.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be a Registered Nurse, licensed in the state of Wisconsin.",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree in nursing.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "One (1)+ years of experience with Family Care target group: frail elders and adults with intellectual, developmental, or physical disabilities.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Care Management experience.",
-          "types": []
-        }
-      ]
-    },
     "humana-r-441271": {
       "catalogSourceHash": "77f221bd4760dccf242ac438603349352d6894c240e72723b791cf2263406b2e",
       "evidence": [
@@ -104158,54 +105653,6 @@
           "types": [
             "specialized_experience"
           ]
-        }
-      ]
-    },
-    "humana-r-441274": {
-      "catalogSourceHash": "a7d45bd1dd6ec5895358b9342798c18440dbbb57ac397b1266517377c88987ed",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Med surg, ICU, ER, or acute experience",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Current and unrestricted Registered Nurse licensure",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Current CPR certification",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience collaborating with a team of healthcare professionals",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Valid driver's license, auto insurance",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "One year nursing experience",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Home Health experience",
-          "types": []
         }
       ]
     },
@@ -104250,54 +105697,6 @@
         {
           "kind": "preferred",
           "text": "Value-based care fundamentals, including knowledge of HEDIS, CPT/ICD coding, and CAHPS/HOS patient experience measures",
-          "types": []
-        }
-      ]
-    },
-    "humana-r-441283": {
-      "catalogSourceHash": "683af37b39f3a03d1e449dc235cc688dc0a471b2a3d13aece0d17bc3c5a60066",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Med surg, ICU, ER, or acute experience",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Current and unrestricted Registered Nurse licensure",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Current CPR certification",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience collaborating with a team of healthcare professionals",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Valid driver's license, auto insurance",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "One year nursing experience",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Home Health experience",
           "types": []
         }
       ]
@@ -104825,104 +106224,6 @@
           "kind": "preferred",
           "text": "Work at Home Requirements: To ensure Home or Hybrid Home/Office employees’ ability to work effectively, the self-provided internet service of Home or Hybrid Home/Office employees must meet the following criteria: At minimum, a download speed of 25 Mbps and an upload speed of 10 Mbps is required; wireless, wired cable or DSL connection is suggested. In certain roles, the minimum recommended internet speed required by Humana may not be sufficient for business needs. Humana reserves the right to require associates to upgrade their internet service if necessary. Work from a dedicated space lacking ongoing interruptions to protect member PHI / HIPAA information.",
           "types": []
-        }
-      ]
-    },
-    "humana-r-441424": {
-      "catalogSourceHash": "ecb9633b00868004a3831847ea9e9e5d7cef7d47932864948b826ba184f868e8",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree in Business, Analytics, Technology, Engineering, Information Systems, or a related field, or an equivalent combination of relevant education, training, and professional experience.",
-          "types": [
-            "education",
-            "experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Minimum of 10 years of professional experience in product management, platform management, technology operations, or a related function, including leadership of complex data or analytics platforms or products.",
-          "types": [
-            "experience",
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience defining product strategy and driving delivery across multiple products or a major enterprise domain, including initiatives with organization-wide impact and executive-level visibility.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience translating data insights into business recommendations, identifying opportunities, and evaluating resulting business outcomes.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience defining product requirements for enterprise data or analytics capabilities, including data quality, metric governance, or self-service analytics.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated knowledge of AI/ML and generative AI capabilities, including LLMs, AI agents, RAG, or prompt/harness engineering, and their application to enterprise product use cases.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience evaluating AI-enabled analytics capabilities, including explainability, responsible AI practices, and business value.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience collaborating with cross-functional business and technology teams to deliver complex product initiatives.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience preparing and presenting product strategies, performance metrics, business cases, or investment recommendations to senior leadership.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Master's degree or MBA in Business, Technology, Engineering, or a related field.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in healthcare, insurance, or another highly regulated and matrixed industry.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience working within or alongside a large-scale enterprise Data & Analytics organization, including analytics, data products, AI platforms, governance, or portfolio management.",
-          "types": [
-            "specialized_experience",
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience launching or scaling AI-enabled analytics or enterprise intelligence products.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience developing product adoption metrics, outcome measurement frameworks, or business value assessments.",
-          "types": [
-            "specialized_experience"
-          ]
         }
       ]
     },
@@ -105525,6 +106826,16 @@
             "experience",
             "specialized_experience"
           ]
+        }
+      ]
+    },
+    "intuit-25446": {
+      "catalogSourceHash": "5fbd24be80d2f838a492a6b7a433576e954a30c4d25f8852ba5a33e0ea91c0f6",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "A record of turning multi-year visions into MVPs that delivered early value, and of establishing strong operating rhythms (intake, roadmap, metrics) for a platform. Nice to have",
+          "types": []
         }
       ]
     },
@@ -108648,6 +109959,16 @@
         }
       ]
     },
+    "kroger-266158": {
+      "catalogSourceHash": "bd8df3be6b3cf53820d8ecccf0fdc2ace3ceb5e0cebb8ec64b771e8e87f80005",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Retail experience",
+          "types": []
+        }
+      ]
+    },
     "lowes-jr-02703473": {
       "catalogSourceHash": "ae93eeed6de927ca9b26d50aae7c466fb4a8913f23171adfa06f9fbbc9e4fc71",
       "evidence": [
@@ -109998,6 +111319,61 @@
     },
     "lowes-jr-02716450": {
       "catalogSourceHash": "c0c1ba53a065a38c7305b8fb966f90bb3516dec318aa2e7f8899425cb222f1e5",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "6 Months Experience using a computer, including inputting, accessing, modifying, or outputting information",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "6 Months Experience using common retail technology, such as smart phones and tablets",
+          "types": [
+            "experience",
+            "specialized_experience"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "Reading, writing, and performing basic arithmetic (addition and subtraction)",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Able to perform duties that may require prolonged standing, sitting, and other activities necessary to perform job duties",
+          "types": []
+        },
+        {
+          "kind": "required",
+          "text": "Minimally lift 25lbs unassisted or over 25lbs with or without an accommodation",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "6 months of Retail and/or customer service experience",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Bi-lingual skills",
+          "types": []
+        },
+        {
+          "kind": "preferred",
+          "text": "Certification in trade related to department (e.g., hardware, kitchen, plumbing, electrical, lawn and garden, and lumber/building materials)",
+          "types": [
+            "certification"
+          ]
+        }
+      ]
+    },
+    "lowes-jr-02716486": {
+      "catalogSourceHash": "f4e9539a5528840e8d5502b126e8cf1276723c912ba96ec00f3729b7f48184dc",
       "evidence": [
         {
           "kind": "required",
@@ -138507,7 +139883,7 @@
       ]
     },
     "target-r0000482689": {
-      "catalogSourceHash": "7c0b5576efcb362c7f0f640b247c09269befa14da400f96b6cf4844b58cbc175",
+      "catalogSourceHash": "23f8cd88e7e9be09d3284ab77514bb51f9043eb514d09dcf901faea1365826c1",
       "evidence": [
         {
           "kind": "required",
@@ -138519,7 +139895,7 @@
       ]
     },
     "target-r0000482690": {
-      "catalogSourceHash": "82afb7610afefbcff4e105c9eae7c2a797e8d254d6e26e4cf1ef460505a02952",
+      "catalogSourceHash": "44cc32fcf70747474336307d6c16b9cb8f4f7ffe2b4688bf605b62861fb0fd83",
       "evidence": [
         {
           "kind": "required",
@@ -138566,7 +139942,7 @@
       ]
     },
     "target-r0000482691": {
-      "catalogSourceHash": "d3a1186d92cf54a141e6f58f599523337be2b272e2b4b603e0bf7854f09187ce",
+      "catalogSourceHash": "8bda3f860b974cb8387c8c6d8446fb3e23d47fbc7f2bfd4d2f5c0d6d59ba3468",
       "evidence": [
         {
           "kind": "required",
@@ -138578,7 +139954,7 @@
       ]
     },
     "target-r0000482694": {
-      "catalogSourceHash": "e85cbccc4f11050a8f1deaddff614297f4093abd3b2f9200b48d90f38e7a1c38",
+      "catalogSourceHash": "80f2edc85f2909dce0b1bb4846484c9452b617abf68229fb27852309ab123bf9",
       "evidence": [
         {
           "kind": "required",
@@ -138590,7 +139966,7 @@
       ]
     },
     "target-r0000482695": {
-      "catalogSourceHash": "b3e44ef56da4aaa19a7282d368f17ba63775451fafd5407cbb8653286beebbde",
+      "catalogSourceHash": "3dd2839e82dd8b2186cb3cc3f30b26fd5620dc09ec569046fb489a108db06ebe",
       "evidence": [
         {
           "kind": "required",
@@ -138657,7 +140033,7 @@
       ]
     },
     "target-r0000482702": {
-      "catalogSourceHash": "6e4baf629150bc47cdebf78d58d3be1481af0da4b5dbb340e1b7a791b86a1e47",
+      "catalogSourceHash": "afd2b5208bfc8fd27bed6674f3ffb8ab7628428bcfb69861e77da9b1aca13cfb",
       "evidence": [
         {
           "kind": "required",
@@ -138724,7 +140100,7 @@
       ]
     },
     "target-r0000482705": {
-      "catalogSourceHash": "f3bd26639d8ebb799b8b5489101ca1ab10d00cbcba379c0b45fa90bd5c251b55",
+      "catalogSourceHash": "8f7cffdcb1971edd50f5b49ceb0806ea449d726d30874a82e1a1dbbced47e9d0",
       "evidence": [
         {
           "kind": "required",
@@ -138736,7 +140112,7 @@
       ]
     },
     "target-r0000482714": {
-      "catalogSourceHash": "6674acea3f0f5dc3f1de4e5115cd90c9b54a691a0ee0d795b7ce8b197839d01d",
+      "catalogSourceHash": "ed8ea7489da3da8d8a2a877531d173b793045df60de0386c0edb66590be59679",
       "evidence": [
         {
           "kind": "required",
@@ -138803,7 +140179,7 @@
       ]
     },
     "target-r0000482716": {
-      "catalogSourceHash": "d0f1e00ee90256e769c91775933e96f278063e3745fce656feb4e711f77db67e",
+      "catalogSourceHash": "952765e9786f09901eec8055dc5b907546d483e493a0bfe2b2c1a4bfbddbbd2c",
       "evidence": [
         {
           "kind": "required",
@@ -138815,7 +140191,7 @@
       ]
     },
     "target-r0000482722": {
-      "catalogSourceHash": "587ee8edabc2945a3f548286e3860f8cd04aa395b9290fc379bab8b425df7463",
+      "catalogSourceHash": "6f63144c3543b1d06657aacec3e6f6103e088fe96e1c05d72f320b338a85ff0f",
       "evidence": [
         {
           "kind": "required",
@@ -138882,7 +140258,7 @@
       ]
     },
     "target-r0000482731": {
-      "catalogSourceHash": "d7975cb0d5950752d79b8acde361c888126d5ea41db911e4e75e0413554b33b3",
+      "catalogSourceHash": "8b27db909a5c38a702b137b77a732a62236a313d66f6e1461c1962d3559402ce",
       "evidence": [
         {
           "kind": "required",
@@ -138949,7 +140325,7 @@
       ]
     },
     "target-r0000482734": {
-      "catalogSourceHash": "6b439257bf03b60a47f2d08a325efd9f8c0ebf94c5ee03261052c514cbac5e4d",
+      "catalogSourceHash": "cb5054fe374e87ed53a68f2fc3834a15f0dd3e69704bb837abef9cae18cefe9f",
       "evidence": [
         {
           "kind": "required",
@@ -138961,7 +140337,7 @@
       ]
     },
     "target-r0000482741": {
-      "catalogSourceHash": "b121d3c4ac3f85ed56d85e9945646bb3b2535db0b8f3631d94b447c07618af01",
+      "catalogSourceHash": "20920294faeb5068c004894ebae0570ecbdc9e1a438b7883d4e7bcdc028e59cc",
       "evidence": [
         {
           "kind": "required",
@@ -138973,7 +140349,7 @@
       ]
     },
     "target-r0000482742": {
-      "catalogSourceHash": "89bbd79b2e6ded813a0be37ef255aa57e72c51b9a6df39a212fae8cdd31ffdc9",
+      "catalogSourceHash": "dc7ff21505c64c3555f366b7be2599968c88cb5b1fea4c0efea5de1bd8878de1",
       "evidence": [
         {
           "kind": "required",
@@ -138985,7 +140361,7 @@
       ]
     },
     "target-r0000482747": {
-      "catalogSourceHash": "998b278899989b04bfcd43853be1c0d508f2cbe891d62989fb27d5021629f72d",
+      "catalogSourceHash": "56c00ce290b1e471547dccf86b7de6b70c6a4279c9bfb9cd52e647646a5a9537",
       "evidence": [
         {
           "kind": "required",
@@ -138997,7 +140373,7 @@
       ]
     },
     "target-r0000482750": {
-      "catalogSourceHash": "d2e4bab3b0cc2e5f42266125f32bad5b6828784d1dcc5dc9b68e4fa9455298fb",
+      "catalogSourceHash": "24203d4e27730829cd49d7b9cc198f7f428adf7ed753b06701db2b4357557330",
       "evidence": [
         {
           "kind": "required",
@@ -139064,7 +140440,7 @@
       ]
     },
     "target-r0000482754": {
-      "catalogSourceHash": "46745696cc91e1d2a45999cf5eedef135f3cc505dbd97f7cfd934e3068e3376f",
+      "catalogSourceHash": "67c9bec9f63402696f67ee287255e1807c088622e6a483780650a589a55aa786",
       "evidence": [
         {
           "kind": "required",
@@ -139131,7 +140507,7 @@
       ]
     },
     "target-r0000482756": {
-      "catalogSourceHash": "5bb3cc01d30b1fbd354acc8a98c505045df42c8f0e0121a812a5c2f2ed90ff17",
+      "catalogSourceHash": "f4c3d54ea8acc739cdc8f10cd3ca4067e0e0a82d6123c8dae496771a8453bac7",
       "evidence": [
         {
           "kind": "required",
@@ -143922,120 +145298,8 @@
         }
       ]
     },
-    "united-airlines-jr-2026000037": {
-      "catalogSourceHash": "053af247b3bc7793c38077fce5e18447631beebcb9841c8a8cfabadb5163f8ef",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "1+ years of relevant experience in logistics, supply chain, data analysis, forecasting or related field.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience coordinating logistics activities, including inventory management, vendor management, transportation, warehousing, or order fulfillment.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong analytical and problem-solving skills, with the ability to evaluate operational data, identify discrepancies, and recommend solutions.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong organizational and communication skills, with the ability to coordinate across multiple teams and manage competing priorities.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience supporting business process improvements and process standardization.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally authorized to work in the United States for any employer without sponsorship.",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Must be eligible to acquire and maintain credentials vital for the position.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Successful completion of interview required to meet job qualifications.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Reliable, punctual attendance is an essential function of the position.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor’s degree.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "3+ years of relevant experience in logistics, supply chain, data analysis, forecasting or related field.",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Lean Six Sigma Certification.",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Proficient in analytical tools such as SQL, Spotfire, Tableau, STAT, R, etc.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with supply chain analysis, inventory optimization, and demand forecasting.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with business process improvement, including identifying inefficiencies and implementing solutions to optimize operations.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience with project or program management, including coordinating initiatives, tracking deliverables, and managing timelines.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Demonstrates an understanding of the capabilities and limitations of generative AI tools and effectively leverages them to support research, analysis, content creation, and problem-solving. Apply critical thinking to validate AI-generated outputs while adhering to organizational policies for responsible AI use, data privacy, and security.",
-          "types": []
-        }
-      ]
-    },
     "united-airlines-jr-2026000127": {
-      "catalogSourceHash": "f51d03b856736bcd66c1d0ed4b0760c08ee2959e03d5aea8ef4123a685b98e64",
+      "catalogSourceHash": "680344fa6fc204ffaddb3b6d07892ca8d6e65fb88a8eb4fb872ecb93d04e04dd",
       "evidence": [
         {
           "kind": "required",
@@ -144448,7 +145712,7 @@
       ]
     },
     "united-airlines-jr-2026000335": {
-      "catalogSourceHash": "e12b05d4cb9ec7a7a8c80549c6f4e97a813310cb27719ba712eaf99c520d1bd7",
+      "catalogSourceHash": "a06510a28e347a749d412be458b5bc3879d47bea637059e0166c7a91177463ae",
       "evidence": [
         {
           "kind": "required",
@@ -144555,105 +145819,6 @@
         {
           "kind": "preferred",
           "text": "Demonstrates an understanding of the capabilities and limitations of generative AI tools and effectively leverages them to support research, analysis, content creation, and problem-solving. Apply critical thinking to validate AI-generated outputs while adhering to organizational policies for responsible AI use, data privacy, and security.",
-          "types": []
-        }
-      ]
-    },
-    "united-airlines-jr-2026000400": {
-      "catalogSourceHash": "2882ba4ad9870ff3916419cbe8cfab48e65b7ee4fbabea6372c4dda896b2e4c2",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor's degree or 4 years of relevant work experience",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years’ experience in an operations or fast-paced business environment or successful completion of a company-sponsored training program",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience leading teams and delivering customer service",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Required to attend United's flight attendant training to earn FAA certification if not currently flight qualified",
-          "types": [
-            "certification"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "DOT Safety Sensitive Position",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Able to work on site, weekends, and holidays",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must possess exceptional planning and organizational skills, along with strong written and oral communication skills",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Positive attitude and ability to adapt to constantly changing work environment",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated conflict resolution and decision-making capability",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proven ability to work independently and in a team environment",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Reliable, punctual attendance is an essential function and required of the position",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally authorized to work in the United States for any employer without sponsorship",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor's degree",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Inflight Service, travel industry, or hospitality leadership experience highly preferred",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Experience supervising a unionized workgroup",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrates an understanding of the capabilities and limitations of generative AI tools and effectively leverages them for research, analysis, content creation, and problem-solving. Applies critical thinking to validate AI-generated outputs while adhering to company policies related to responsible AI use, data privacy, and security.",
           "types": []
         }
       ]
@@ -145337,94 +146502,6 @@
         {
           "kind": "required",
           "text": "Knowledge of methods and practices followed in the maintenance of tools, machinery and equipment",
-          "types": []
-        }
-      ]
-    },
-    "united-airlines-sfo00005528": {
-      "catalogSourceHash": "9cc43f194317d1266ddb08a6d5384ef8db484fdab319129b8357460ea0e0f3c2",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "High school diploma or equivalent",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "2+ years’ experience in an operations or fast-paced business environment or successful completion of a company-sponsored training program",
-          "types": [
-            "experience",
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience leading teams and delivering customer service",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Strong written, verbal, and interpersonal communication skills",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proven ability in conflict resolution, decision-making, and team leadership",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Proficient in IT systems and job-relevant software",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Demonstrated strengths in business acumen, continuous improvement, and customer focus",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Strong sense of accountability, teamwork, motivation, and safety orientation",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Must be legally authorized to work in the United States for any employer without sponsorship",
-          "types": [
-            "work_eligibility"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Successful completion of interview required to meet job qualification",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Reliable, punctual attendance is an essential function of the position",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "United will consider applicants with criminal histories consistent with the Fair Chance Ordinance",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Bachelor's degree or related experience",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Union experience",
           "types": []
         }
       ]
@@ -147732,7 +148809,7 @@
       ]
     },
     "unitedhealth-group-2401774": {
-      "catalogSourceHash": "62b629323811d61b689430dc6717cde741f3f4bb38b5dc37b46e85e9fb916236",
+      "catalogSourceHash": "84ef45978980befd9f570532b40fdbd893c9db2f51711fd86ed0fc9a2d29b58f",
       "evidence": [
         {
           "kind": "required",
@@ -148356,7 +149433,7 @@
       ]
     },
     "unitedhealth-group-2403436": {
-      "catalogSourceHash": "142595b9b053a4c944a04f3e86a8973ade4170c309c3df4b73066866728084d1",
+      "catalogSourceHash": "56c52d615416a2d715fe85fde2b99359d24951a652c70db8dcbc0d4f56dcc84c",
       "evidence": [
         {
           "kind": "required",
@@ -149958,7 +151035,7 @@
       ]
     },
     "unitedhealth-group-2405644": {
-      "catalogSourceHash": "6a3d1be04bab5f38cb4b87e79f976e42880275308912a20267a8a2dc6e8f4c31",
+      "catalogSourceHash": "feebeb1c0f6fc019c168e0b6165a27b2890d4cc53dd3f04ceb23448a0f7ddb7c",
       "evidence": [
         {
           "kind": "required",
@@ -151386,7 +152463,7 @@
       ]
     },
     "unitedhealth-group-2407811": {
-      "catalogSourceHash": "b1ebec6d1a7d3709fd112a5ea4a3afcce820a30707fe6220ff8680301c770024",
+      "catalogSourceHash": "e4c99d4e889216c7b8e7ee3959b2d18efc1bf4eac6f06fe5d671ae320fc70a99",
       "evidence": [
         {
           "kind": "required",
@@ -151473,7 +152550,7 @@
       ]
     },
     "unitedhealth-group-2407819": {
-      "catalogSourceHash": "e1722f66693a2e98959bdea2a5295cda06cc8c5037597c189a639b791db67492",
+      "catalogSourceHash": "e106098d38c69674bdb7d09b905dbf7963a2829c8db7cd77acce90c77f7130fd",
       "evidence": [
         {
           "kind": "required",
@@ -151603,7 +152680,7 @@
       ]
     },
     "unitedhealth-group-2408087": {
-      "catalogSourceHash": "aa4a4dc14f5ec8e93223ac66ada3e2cc9fd10f197d6b029f2c4fdfa58b43aaf9",
+      "catalogSourceHash": "108a5bbf69544638a6c22a628b05bd071ad5de967971b1b2b527d93cda8948f1",
       "evidence": [
         {
           "kind": "required",
@@ -151690,7 +152767,7 @@
       ]
     },
     "unitedhealth-group-2408088": {
-      "catalogSourceHash": "4a79af10414a9bcac63a7c4818dfa7d0e78fa7d29f5b9ec13a8713c630b66afa",
+      "catalogSourceHash": "5eede4accfc4ee8fe47e4899a916804e92e3c7302b0c98b08d0cf8030c8ddb28",
       "evidence": [
         {
           "kind": "required",
@@ -151951,7 +153028,7 @@
       ]
     },
     "unitedhealth-group-2408197": {
-      "catalogSourceHash": "9f81504019935df604813ed1b8b26aeaa2db594eb10419df7a27453d686b3f74",
+      "catalogSourceHash": "f3d548a1fbd3d7956e6cc56935042225bd10313482dbf2605d9a1a296806f342",
       "evidence": [
         {
           "kind": "required",
@@ -152654,7 +153731,7 @@
       ]
     },
     "unitedhealth-group-2409087": {
-      "catalogSourceHash": "7cf2d21097e35b3804d40dc234f0c70ba3eca491de8a625e17948b83103ea33e",
+      "catalogSourceHash": "3f31f1eea84f1fb45d04d53aeec1b2aeb5f1c460089ab4ff7f16a818082bd206",
       "evidence": [
         {
           "kind": "required",
@@ -152720,7 +153797,7 @@
       ]
     },
     "unitedhealth-group-2409088": {
-      "catalogSourceHash": "6ccaacd0ae990bc0e8a1715db6949bcc78bc225f15a7ede3ce8e3798f8912c2c",
+      "catalogSourceHash": "5e1aa604369594724ff586ecfb0dd5ce6493ad688b24595240d5526dfcf5fc8c",
       "evidence": [
         {
           "kind": "required",
@@ -160384,88 +161461,6 @@
         }
       ]
     },
-    "verizon-r-1105084": {
-      "catalogSourceHash": "b896ab92f0708d6cb3d5b755602fc7a31093bfa5d78317f862d31e8422b701f3",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "Bachelor’s degree or four or more years of work experience.",
-          "types": [
-            "education",
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Four or more years of relevant experience required, demonstrated through work experience and/or military experience.",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Experience in outside sales, prospecting and negotiation.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "Willingness to work in a mobile working model with travel within your assigned geographic sales territory. Expected travel may be up to approximately 50% of the time.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "Valid driver’s license.",
-          "types": [
-            "license"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "A degree - Associates or Bachelor's Degree or certifications/college courses.",
-          "types": [
-            "education"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Two or more years of business-to-business or outside sales experience, including business acquisition and prospecting/cold calling.",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Technology sales and educational experience i.e. SaaS sales experience, CRM, SalesForce or other client management tools, social media, etc.",
-          "types": [
-            "technical_competency"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Strong presentation skills in a face to face and virtual environment.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Experience in building and maintaining business relationships with all levels of client organizations.",
-          "types": [
-            "specialized_experience"
-          ]
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to work in a fast-paced, self-directed, entrepreneurial environment.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Ability to implement feedback and tailor your approach for success.",
-          "types": []
-        }
-      ]
-    },
     "verizon-r-1105087": {
       "catalogSourceHash": "41fbca823a7cc12896b2e7d3d07c8799dc89114509c15121145b5324d3d6ee32",
       "evidence": [
@@ -163978,36 +164973,6 @@
         }
       ]
     },
-    "walmart-r-2735942": {
-      "catalogSourceHash": "d2719e95fab481a88940a832e7917d8838776354bc6ff136ea28f3d6b01382aa",
-      "evidence": [
-        {
-          "kind": "required",
-          "text": "2 years’ of college; OR 1 year’s retail experience and 1 year’s supervisory experience; OR 2 years’ general work experience and 1 year’s",
-          "types": [
-            "experience"
-          ]
-        },
-        {
-          "kind": "required",
-          "text": "supervisory experience.",
-          "types": []
-        },
-        {
-          "kind": "required",
-          "text": "current state issued Certificate of Eligibility.",
-          "types": []
-        },
-        {
-          "kind": "preferred",
-          "text": "Bachelor of Science in Business Management and Leadership through Live Better U and Bellevue University, General work experience supervising 5 or more direct reports to include the responsibility of performance management, mentoring, hiring, and firing",
-          "types": [
-            "education",
-            "experience"
-          ]
-        }
-      ]
-    },
     "walmart-r-2735950": {
       "catalogSourceHash": "4a9c338df7e956debedec55aa5d00826e5e69bb6de04b86d2b8c5111f33a5803",
       "evidence": [
@@ -165403,6 +166368,52 @@
           "types": [
             "specialized_experience"
           ]
+        }
+      ]
+    },
+    "walmart-r-2747236": {
+      "catalogSourceHash": "7ed68029008ac19454b22341968e3c3263153d80bc56f553d69cd53689ac999d",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Must be 18 years of age or older",
+          "types": [
+            "experience"
+          ]
+        }
+      ]
+    },
+    "walmart-r-2747247": {
+      "catalogSourceHash": "3f4363a23044ceb93ffd167254fdccbaac82bc2c6ba0e9807fb8ad0373655b51",
+      "evidence": [
+        {
+          "kind": "required",
+          "text": "Valid state-issued driver's license.",
+          "types": [
+            "license"
+          ]
+        },
+        {
+          "kind": "required",
+          "text": "18 years of age or older.",
+          "types": [
+            "experience"
+          ]
+        },
+        {
+          "kind": "preferred",
+          "text": "Auto service industry, Retail Experience",
+          "types": []
+        }
+      ]
+    },
+    "walmart-r-2747268": {
+      "catalogSourceHash": "10bfdeed9159a3640f3c58e0edd5596254900d183ba6657cd3025939bf238451",
+      "evidence": [
+        {
+          "kind": "preferred",
+          "text": "Retail experience including operating front end equipment (for example, cash register), Working with mobile retail applications",
+          "types": []
         }
       ]
     }
