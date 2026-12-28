@@ -83,19 +83,18 @@ jobs:
       - name: Check employer postings
         id: collect
         continue-on-error: true
-        run: python scripts/collect_jobs.py --max-new "${{ github.event_name == 'push' && '0' || '20' }}"
+        timeout-minutes: 40
+        run: python scripts/collect_jobs.py --progress-report "$RUNNER_TEMP/fortunehire-collection.json" --max-new "${{ github.event_name == 'push' && '0' || '20' }}"
       - name: Validate the publication dataset
-        run: node scripts/validate-jobs.mjs
+        run: node scripts/validate-jobs.mjs --progress-report "$RUNNER_TEMP/fortunehire-collection.json"
       - name: Record refresh status
         if: always()
         run: |
           echo '### Official job collection' >> "$GITHUB_STEP_SUMMARY"
-          if git diff --quiet -- public/data/collection-status.json; then
-            echo 'This run did not write a new collection report. See the refresh_progress lines in Check employer postings for any partial results.' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/fortunehire-collection.json" ]; then
+            node scripts/summarize-collection.mjs "$RUNNER_TEMP/fortunehire-collection.json" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo '```json' >> "$GITHUB_STEP_SUMMARY"
-            cat public/data/collection-status.json >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo 'No collection report was written. See Check employer postings for details.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Publish validated data and retain previous successful records
         run: python scripts/publish_refresh.py

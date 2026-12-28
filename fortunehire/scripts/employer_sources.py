@@ -97,6 +97,7 @@ def public_search(client, client_factory):
         status,body=client.get('https://www.amazon.jobs/en/search.json?'+urlencode({'sort':'recent','result_limit':20,'country':'USA'}))
         if status!=200:raise ValueError('Amazon public search unavailable')
         data=amazon_rows(body);found={};dates={};records={}
+        client.verified_empty_discovery = type(data.get('hits')) is int and data['hits'] == 0 and not data['jobs']
         for row in data['jobs'][:20]:
             req=str(row.get('id_icims',''));path=row.get('job_path','')
             if row.get('country_code') not in ('US','USA') or amazon_id(path)!=req:continue

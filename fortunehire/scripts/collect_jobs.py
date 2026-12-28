@@ -25,6 +25,7 @@ from employer_adapters import extract as extract_employer_page, Document, ups_op
 from employer_sources import public_search, public_fetch
 from zoneinfo import ZoneInfo
 from crawler_rules import CrawlerRules
+from collection_health import VERIFIED_HEALTH, reconcile_totals, source_health, source_status
 from function_context import extract_function_context
 import requested_ats_feeds as ats
 import verified_career_portals as portals
@@ -43,6 +44,7 @@ REGISTRY=json.loads((ROOT/'public/data/job-sources.json').read_text(encoding='ut
 SOURCES={key:(value['host'],value['sector']) for key,value in REGISTRY['sources'].items()}
 UA = 'FortuneHirePilot/0.1 (+https://fortunehire.netlify.app/)'
 POSTING_MAX_AGE_DAYS = 14
+VERIFICATION_MAX_AGE_DAYS = 7
 STATES = dict(zip(
     'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(),
     'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|')))
@@ -206,12 +208,40 @@ def date_only(value):
     except ValueError: return None
 
 
+def age_days(value, now):
+    value = date_only(value)
+    if value is None:
+        return None
+    today = now.astimezone(ZoneInfo('America/New_York')).date()
+    return (today-datetime.fromisoformat(value).date()).days
+
+
 def recent_posting(job, now):
-    posted=date_only(job.get('postedAt'))
-    if not posted: return False
-    today=now.astimezone(ZoneInfo('America/New_York')).date()
-    age=(today-datetime.strptime(posted,'%Y-%m-%d').date()).days
-    return 0<=age<=POSTING_MAX_AGE_DAYS
+    age = age_days(job.get('postedAt'), now)
+    return age is not None and 0 <= age <= POSTING_MAX_AGE_DAYS
+
+
+def in_search_window(job, now):
+    original = job.get('originalPostedAt')
+    return recent_posting(job, now) and (not original or recent_posting({'postedAt': original}, now))
+
+
+def old_verification(job, now):
+    age = age_days(job.get('reviewedAt'), now)
+    return job['status'] == 'reviewed' and age is not None and age > VERIFICATION_MAX_AGE_DAYS
+
+
+def expired_posting(job, now):
+    return any(age is not None and age > POSTING_MAX_AGE_DAYS
+               for age in (age_days(job.get('postedAt'), now), age_days(job.get('originalPostedAt'), now)))
+
+
+def active_tracked(job, now):
+    age = age_days(job.get('reviewedAt'), now)
+    deadline = age_days(job.get('closesAt'), now)
+    return (job['status'] == 'reviewed' and not job.get('postingUnavailable')
+            and age is not None and 0 <= age <= VERIFICATION_MAX_AGE_DAYS
+            and in_search_window(job, now) and (deadline is None or deadline <= 0))
 
 
 MONEY = r'\$\s*\d[\d,]*(?:\.\d{1,2})?'
@@ -808,7 +838,8 @@ def discover(client, client_factory=None, *, now=None):
         return stripe.discover(client, client_factory, now or datetime.now(timezone.utc), POSTING_MAX_AGE_DAYS)
     special=public_search(client,client_factory)
     if special is not None:
-        if not special:raise SourceError('Public employer search contains no verified U.S. job URLs')
+        if not special and not getattr(client, 'verified_empty_discovery', False):
+            raise SourceError('Public employer search contains no verified U.S. job URLs')
         return special
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     def sitemap_url(url):
@@ -908,7 +939,12 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
     quarantined = {k:v for k,v in source_state.setdefault('quarantined',{}).items() if (now-datetime.fromisoformat(v)).total_seconds()<86400}
     source_state['quarantined']=quarantined
     missing = source_state.setdefault('missing', {})
+    # Drop expired rejection entries before using the cache to plan this run.
+    rejected = {key: stamp for key, stamp in rejected.items()
+                if (now-datetime.fromisoformat(stamp)).days < 7}
     report = {'discovered':len(discovered),'checked':0,'added':0,'changed':0,'closed':0,'skipped':0,'outsidePostingWindow':len(previous)-len(by_id),'warnings':[],'errors':[]}
+    report.update(verifiedPostings=0, checksAttempted=0, resolvedCandidates=0, rejectedNewCandidates=0,
+                  cachedRejectedCandidates=len(discovered.keys() & rejected.keys()))
     active = [j for j in previous if j['status']!='closed' and recent_posting(j,now)]
     # Existing records are checked even when sitemap discovery stops mentioning them.
     queue = [(discovered.get(k,j['url']),j) for k,j in old_urls.items() if j['status']!='closed' and recent_posting(j,now)]
@@ -927,15 +963,18 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
     queue += (reopen+[(u,None) for k,u in candidates])[:min(max_new,room)]
     if progress:
         progress.emit("posting_plan", existing=existing_count, new=len(queue)-existing_count)
-    closures = []
+    closures = {}
+    resolved = set()
     for index, (url, old) in enumerate(queue):
         if progress and (index == 0 or index == existing_count):
             checking_existing = index < existing_count
             progress.begin("revalidate" if checking_existing else "new_candidates",
                            planned=existing_count if checking_existing else len(queue)-existing_count)
-        job_url(url,host)
+        candidate_key = posting_key(url)
         body='' # Never inspect a previous role's response after a fetch failure.
         try:
+            job_url(url,host)
+            report['checksAttempted'] += 1
             status, body = fetch(url)
             report['checked'] += 1
             if status in (404,410):
@@ -944,14 +983,20 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
                     by_id[old['id']]['postingUnavailable'] = True
                     first = missing.get(old['id'])
                     if first and (now-datetime.fromisoformat(first)).total_seconds()>=21600:
-                        closures.append(old['id'])
+                        closures[old['id']] = {**by_id[old['id']], 'status':'closed', 'closedAt':now.isoformat()}
+                        resolved.add(candidate_key)
                     elif not first: missing[old['id']] = now.isoformat()
+                else:
+                    report['rejectedNewCandidates'] += 1
+                    resolved.add(candidate_key)
                 continue
             if status != 200: raise SourceError('Unexpected HTTP '+str(status))
             normalized = normalize_posting(body,url,company,now,include_source=capture_qualification is not None)
             if normalized is None:
                 if old: raise ValueError('Previously published job no longer has verified US geography')
-                rejected[posting_key(url)] = now.isoformat(); report['skipped'] += 1
+                rejected[candidate_key] = now.isoformat(); report['skipped'] += 1
+                report['rejectedNewCandidates'] += 1
+                resolved.add(candidate_key)
                 continue
             job, source = normalized if capture_qualification is not None else (normalized, None)
             from location_worksite import apply_location_policy
@@ -962,36 +1007,59 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
                 # Cencora's structured date can advance on an unchanged active requisition.
                 job['postedAt'] = min(old['postedAt'], job['postedAt'])
             preserve_original_search_date(old, job)
-            if not recent_posting(job,now):
+            existing = by_id.get(job['id'])
+            if existing and old is None and posting_key(existing['url']) != candidate_key:
+                report['warnings'].append({'url':url,'error':'Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job.'})
+                quarantined[candidate_key] = now.isoformat()
+                continue
+            outside_window = not recent_posting(job, now)
+            if outside_window and not expired_posting(job, now) and job['status'] != 'closed':
+                raise ValueError('Posting date could not be verified within the publication window')
+            if old is None and (outside_window or job['status'] == 'closed'):
+                rejected[candidate_key] = now.isoformat()
+                report['rejectedNewCandidates'] += 1
+                report['outsidePostingWindow'] += outside_window
+                resolved.add(candidate_key)
+                continue
+            if outside_window and expired_posting(job, now):
                 by_id.pop(job['id'],None)
-                rejected[posting_key(url)]=now.isoformat()
-                report['outsidePostingWindow']+=1
+                report['outsidePostingWindow'] += 1
+                resolved.add(candidate_key)
                 continue
             missing.pop(job['id'],None)
-            existing = by_id.get(job['id'])
-            if existing and old is None and posting_key(existing['url'])!=posting_key(job['url']):
-                report['warnings'].append({'url':url,'error':'Conflicting employer identifier on distinct posting URLs; candidate quarantined without replacing the existing job.'})
-                source_state.setdefault('quarantined',{})[posting_key(url)]=now.isoformat()
+            if job['status'] == 'closed' and existing and existing['status'] != 'closed':
+                if outside_window:
+                    job['postedAt'] = existing['postedAt']
+                closures[job['id']] = job
+                resolved.add(candidate_key)
                 continue
+            if outside_window:
+                continue
+            if active_tracked(job, now):
+                report['verifiedPostings'] += 1
+            resolved.add(candidate_key)
             if existing:
                 if existing.get('sourceHash') != job['sourceHash'] or any(existing.get(key)!=job.get(key) for key in ('arrangement','arrangementBasis','functionContext')): report['changed'] += 1
             else: report['added'] += 1
             by_id[job['id']] = job
             if capture_qualification is not None and job['status']=='reviewed':
                 capture_qualification(job, source, body)
-            if job['status']=='closed' and (not existing or existing['status']!='closed'): report['closed'] += 1
         except (ValueError,SourceError,urllib.error.URLError,TimeoutError) as error:
             if old is not None and isinstance(error,ValueError) and re.search(r'\b(?:Sorry[,!]?\s+(?:this|the)\s+(?:job|position)\s+is\s+no longer available|This\s+(?:job|position)\s+(?:has expired|has been filled|is no longer available))\b',Page(body).text,re.I):
                 first=missing.get(old['id'])
-                if first and (now-datetime.fromisoformat(first)).total_seconds()>=21600: closures.append(old['id'])
-                elif not first: missing[old['id']]=now.isoformat()
+                if old['id'] in by_id:
+                    by_id[old['id']]['postingUnavailable'] = True
+                    if first and (now-datetime.fromisoformat(first)).total_seconds()>=21600:
+                        closures[old['id']] = {**by_id[old['id']], 'status':'closed', 'closedAt':now.isoformat()}
+                        resolved.add(candidate_key)
+                    elif not first: missing[old['id']]=now.isoformat()
                 continue
             if old is None and isinstance(error,ValueError):
                 warning = {"url":url, "error":"Candidate quarantined: "+str(error)[:180]}
                 report['warnings'].append(warning)
                 if progress:
                     progress.emit("source_warning", **warning)
-                source_state.setdefault('quarantined',{})[posting_key(url)]=now.isoformat()
+                quarantined[candidate_key] = now.isoformat()
                 continue
             issue = {"url":url, "error":str(error)[:200]}
             report['errors'].append(issue)
@@ -1010,13 +1078,15 @@ def reconcile(company, old_jobs, state, discovered, fetch, now, max_new=20, cap=
         report['errors'].append({"error":message})
         if progress:
             progress.emit("source_error", error=message, potentialClosures=len(closures))
-    else:
-        for key in closures:
-            by_id[key]['status']='closed'; by_id[key]['closedAt']=now.isoformat(); report['closed'] += 1
+    elif not report['errors']:
+        by_id.update(closures)
+        report['closed'] = len(closures)
     # Retry out-of-scope locations after a week; retain no full descriptions.
-    source_state['rejected'] = {k:v for k,v in rejected.items() if (now-datetime.fromisoformat(v)).days<7}
+    source_state['rejected'] = rejected
     source_state['missing'] = {k:v for k,v in missing.items() if k in by_id and by_id[k]['status']!='closed'}
-    report['activeTracked'] = sum(j['status']!='closed' for j in by_id.values())
+    report['resolvedCandidates'] = len(discovered.keys() & resolved)
+    report['quarantinedCandidates'] = len(discovered.keys() & quarantined.keys())
+    report['activeTracked'] = sum(active_tracked(j, now) for j in by_id.values())
     report['pendingClosureChecks']=len(source_state['missing'])
     return list(by_id.values()), source_state, report
 
@@ -1028,8 +1098,9 @@ def atomic_json(path, value):
     temp.replace(path)
 
 
-def run(root=ROOT, now=None, max_new=20, companies=None):
-    now = now or datetime.now(timezone.utc)
+def run(root=ROOT, now=None, max_new=20, companies=None, progress_report=None):
+    clock = (lambda: now) if now is not None else (lambda: datetime.now(timezone.utc))
+    now = clock()
     path = root/'public/data/jobs.json'
     data = json.loads(path.read_text(encoding='utf-8'))
     selected = tuple(dict.fromkeys(companies)) if companies else tuple(SOURCES)
@@ -1061,8 +1132,53 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             qualified[job['id']] = record
     state_path = root/'automation/state.json'
     state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {}
-    report = {'schemaVersion':1,'attemptedAt':now.isoformat(),'postingWindowDays':POSTING_MAX_AGE_DAYS,'coverage':'U.S. postings published within the past 14 days. Bounded pilot: at most 100 tracked active postings per employer; up to 20 new candidates per employer per scheduled/manual run. Not a complete feed.','sources':{}}
+    previous_report = data.get('automation', {})
+    previous_sources = previous_report.get('sources', {})
     jobs = data['jobs']
+    previous_jobs = {}
+    for job in jobs:
+        previous_jobs.setdefault(job['companyId'], []).append(job)
+
+    def with_inventory(result, inventory):
+        return {**result, 'activeTracked': sum(active_tracked(job, now) for job in inventory),
+                'outdatedVerification': sum(old_verification(job, now) for job in inventory)}
+
+    def previous_status(company):
+        prior = previous_sources.get(company, {})
+        if 'lastSuccessfulVerifiedAt' in prior:
+            return prior
+        # Legacy success could mean zero verifications. Recover only timestamps
+        # corroborated by a matching check on a published posting.
+        legacy = prior.get('lastSuccessfulAt')
+        if legacy and any(job.get('checkedAt') == legacy and job['status'] == 'reviewed'
+                          for job in previous_jobs.get(company, [])):
+            return {**prior, 'lastSuccessfulVerifiedAt': legacy}
+        return {**prior, 'legacyReportedSuccessAt': legacy}
+
+    report = {
+        'schemaVersion': 2, 'attemptedAt': now.isoformat(), 'completedAt': None,
+        'postingWindowDays': POSTING_MAX_AGE_DAYS, 'verificationWindowDays': VERIFICATION_MAX_AGE_DAYS,
+        'coverage': 'Sampled U.S. postings from official employer sources. Posting and per-employer collection limits apply.',
+        'sources': {},
+    }
+    empty_counts = {'discovered': None, 'checksAttempted': None, 'checked': None, 'verifiedPostings': None,
+                    'quarantinedCandidates': None, 'errors': []}
+    for company in selected:
+        report['sources'][company] = with_inventory(
+            {**empty_counts, **source_status(previous_status(company), 'missing-completion',
+             'No completion recorded for this refresh attempt', attempted=now.isoformat())},
+            previous_jobs.get(company, []))
+    if not scoped:
+        feed_path = root/'public/data/company-feed-status.json'
+        feeds = json.loads(feed_path.read_text(encoding='utf-8'))['companies'] if feed_path.exists() else []
+        for feed in feeds:
+            company = feed['companyId']
+            if company not in SOURCES:
+                report['sources'][company] = with_inventory(
+                    {**empty_counts, **source_status(previous_status(company), 'disabled',
+                     feed.get('reason') or 'Directory-only employer')}, previous_jobs.get(company, []))
+    if progress_report:
+        atomic_json(progress_report, report)
     successes = 0
     shared_hosts = {ats.ASHBY, ats.GREENHOUSE, ats.GREENHOUSE_API}
     shared_clients = {}
@@ -1076,12 +1192,16 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             shared_clients[host] = Client(host)
         return shared_clients[host]
 
-    def failure(company, error, progress):
+    def failure(company, error, progress, discovered=None):
         progress.emit("source_error", error=str(error)[:300])
-        last_success = data.get('automation', {}).get('sources', {}).get(company, {}).get('lastSuccessfulAt')
-        return company, None, None, {'errors': [{'error': str(error)[:300]}], 'lastSuccessfulAt': last_success}
+        return company, None, None, {
+            'discovered': discovered, 'checksAttempted': None, 'checked': None, 'verifiedPostings': 0,
+            'quarantinedCandidates': None,
+            'errors': [{'error': str(error)[:300]}],
+        }
 
     def collect(company, progress):
+        discovered = None
         host,sector=SOURCES[company]
         try:
             progress.begin("setup", host=host)
@@ -1108,17 +1228,14 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                 progress=progress)
             if company=='meta' or host==ats.ASHBY and company not in ('ramp','supabase'):source_state['discoveryFirstSeen']=client.discovery_dates
             result['discoveryLimited']=client.discovery_limited
+            result['verifiedEmptyDiscovery'] = getattr(client, 'verified_empty_discovery', False) is True
             if company in ats.ROLE_TEXT_BOARDS | {'clickhouse','grafana-labs','tailscale','ashby','huntress'}:
                 result['boardPostingsObserved']=client.board_postings_observed
             if company=='stripe': result['inventory']=client.stripe_discovery
             if client.discovery_warnings:result['discoveryWarnings']=client.discovery_warnings
-            if not result['errors']:
-                result['lastSuccessfulAt']=now.isoformat()
-            else:
-                result['lastSuccessfulAt']=data.get('automation',{}).get('sources',{}).get(company,{}).get('lastSuccessfulAt')
             return company,refreshed,source_state,result
         except Exception as error:
-            return failure(company, error, progress)
+            return failure(company, error, progress, len(discovered) if discovered is not None else None)
 
     def collect_with_host_pacing(company, submitted_at):
         host = ats.GREENHOUSE if company in ('stripe','cribl') else SOURCES[company][0]
@@ -1138,22 +1255,33 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
                             denied[host] = error
             progress.end()
             totals = result[3]
-            progress.emit("source_finished", outcome="error" if totals["errors"] else "success",
+            health, reason = source_health(totals)
+            totals.update(source_status(previous_status(company), health, reason,
+                                        attempted=now.isoformat(), completed=clock().isoformat()))
+            progress.emit("source_finished", outcome=health,
                           errors=len(totals["errors"]), **{key:totals[key] for key in (
-                              "discovered", "checked", "added", "changed", "closed", "skipped",
+                              "discovered", "checked", "verifiedPostings", "quarantinedCandidates",
+                              "added", "changed", "closed", "skipped",
                               "outsidePostingWindow", "unavailable") if key in totals})
             return result
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         for future in as_completed([pool.submit(collect_with_host_pacing,key,time.monotonic()) for key in selected]):
             company,refreshed,source_state,result=future.result()
-            if refreshed is not None:
-                jobs=[j for j in jobs if j['companyId']!=company]+refreshed
-                state[company]=source_state
-            if not result['errors']: successes+=1
-            report['sources'][company]=result
-            print(company+': '+str(result.get('activeTracked','retained'))+' tracked; '+str(len(result['errors']))+' errors',flush=True)
-    emit_progress("data_preparation_started", completedSources=len(report['sources']))
+            inventory = refreshed if refreshed is not None else previous_jobs.get(company, [])
+            # The existing posting-date retention policy also applies when
+            # discovery or verification fails before reconciliation.
+            inventory = [job for job in inventory if recent_posting(job, now)]
+            jobs = [job for job in jobs if job['companyId'] != company] + inventory
+            if source_state is not None:
+                state[company] = source_state
+            if result['health'] in VERIFIED_HEALTH:
+                successes += 1
+            report['sources'][company] = with_inventory(result, inventory)
+            if progress_report:
+                atomic_json(progress_report, report)
+            print(f"{company}: {result['health']}; {report['sources'][company]['activeTracked']} active", flush=True)
+    emit_progress("data_preparation_started", completedSources=len(selected))
     from location_worksite import apply_location_policy
     from employment_type import apply_employment_policy
     prepared=[]
@@ -1166,9 +1294,29 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
             prepared.append(apply_location_policy(job, assume_on_site=False))
         else:
             prepared.append(apply_location_policy(apply_employment_policy(job)))
-    data['jobs']=sorted(prepared,key=lambda j:j['id'])
-    data['automation'] = {**report, 'sources': {**data.get('automation', {}).get('sources', {}),
-                                               **report['sources']}} if scoped else report
+    data['jobs'] = sorted(prepared, key=lambda job: job['id'])
+    final_by_id = {job['id']: job for job in data['jobs']}
+    expired_ids = set()
+    for company in selected:
+        previous_attempt = previous_sources.get(company, {}).get('lastAttemptAt')
+        previous_as_of = datetime.fromisoformat(previous_attempt) if previous_attempt else None
+        for job in previous_jobs.get(company, []):
+            if job['status'] != 'reviewed':
+                continue
+            final = final_by_id.get(job['id'])
+            if final is None and (expired_posting(job, now) or recent_posting(job, now)):
+                # A removed current record had an employer date corrected outside
+                # the window. Previously aged-out history is ordinary retention.
+                if previous_as_of is None or not expired_posting(job, previous_as_of):
+                    expired_ids.add(job['id'])
+            elif (final is not None and final['status'] == 'reviewed' and expired_posting(final, now)
+                  and (previous_as_of is None or not expired_posting(job, previous_as_of))):
+                expired_ids.add(job['id'])
+    report['reconciliation'] = reconcile_totals(
+        [job for inventory in previous_jobs.values() for job in inventory], data['jobs'], expired_ids,
+        sum(report['sources'][company].get('rejectedNewCandidates', 0) for company in selected))
+    report['completedAt'] = clock().isoformat()
+    data['automation'] = {**report, 'sources': {**previous_sources, **report['sources']}} if scoped else report
     data['method']='Official employer career-page, sitemap, and public-search checks; bounded employer pilot.'
     if successes: data['updatedAt']=now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
     atomic_json(path,data)
@@ -1177,7 +1325,9 @@ def run(root=ROOT, now=None, max_new=20, companies=None):
         atomic_json(qualification_path, {'version': 1, 'jobs': matching_records(data['jobs'], qualified)})
     atomic_json(state_path,state)
     atomic_json(root/'public/data/collection-status.json', data['automation'])
-    emit_progress('report_written', completedSources=len(report['sources']))
+    if progress_report:
+        atomic_json(progress_report, report)
+    emit_progress('report_written', completedSources=len(selected))
     print(json.dumps(report,indent=2))
     return not any(s.get('errors') for s in report['sources'].values())
 
@@ -1188,6 +1338,7 @@ if __name__=='__main__':
     parser.add_argument('--max-new',type=int,default=20)
     parser.add_argument('--company', action='append', choices=sorted(SOURCES),
                         help='Refresh only the selected employer in a local preview; can be repeated.')
+    parser.add_argument('--progress-report', type=Path, help='Checkpoint per-employer completion for workflow reporting.')
     args=parser.parse_args()
     if not 0<=args.max_new<=20: parser.error('--max-new must be between 0 and 20')
-    raise SystemExit(0 if run(args.root,max_new=args.max_new,companies=args.company) else 1)
+    raise SystemExit(0 if run(args.root,max_new=args.max_new,companies=args.company,progress_report=args.progress_report) else 1)

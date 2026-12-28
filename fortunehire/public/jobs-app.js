@@ -176,8 +176,9 @@ function render(sync=true){
   $('all-jobs').hidden=!f.view;
   $('coverage').textContent=`${visible.length} jobs · ${new Set(visible.map(j=>j.companyId)).size} employers`;
   const last=[...jobs].map(j=>j.reviewedAt).sort().at(-1);
-  const failures=Object.values(collection?.sources||{}).filter(s=>s.errors?.length).length;
-  $('scope-note').textContent=collection?`${Object.keys(collection.sources||{}).length} employers · Posted within 14 days · Latest successful check ${last?labelDate(last):'unavailable'} · Sampled coverage.${failures?' Some employer updates were unavailable; last successful dates remain in job details.':''}`:`Starter collection · Posted within 14 days · Last checked ${last?labelDate(last):'date unavailable'} · Not a complete job feed.`;
+  const sources=Object.values(collection?.sources||{}).filter(s=>s.health!=='disabled');
+  const failures=sources.some(s=>s.errors?.length||['failed','degraded','missing-completion'].includes(s.health));
+  $('scope-note').textContent=collection?`${sources.length} employers · Posted within 14 days · Latest successful check ${last?labelDate(last):'unavailable'} · Sampled coverage.${failures?' Some employer collections were incomplete or unavailable.':''}`:`Starter collection · Posted within 14 days · Last checked ${last?labelDate(last):'date unavailable'} · Not a complete job feed.`;
   $('empty').hidden=matches.length>0;$('pagination').hidden=page.pages<=1;$('previous-page').disabled=page.page<=1;$('next-page').disabled=page.page>=page.pages;$('page-label').textContent=`Page ${page.page} of ${page.pages}`;
   if(sync){const query=serializeJobFilters(f);history.replaceState(null,'',`${location.pathname}${query?'?'+query:''}${location.hash}`);}
 }

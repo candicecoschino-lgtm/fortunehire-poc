@@ -70,7 +70,11 @@ test('job search uses the original posting date when an active job date advances
   assert.deepEqual(filterJobs([older,newer],filters({}),today),[newer,older]);
   const outside={...older,originalPostedAt:'2026-10-29'};
   assert.equal(isSearchCurrent(outside,today),false);
-  assert.equal(isCurrent(outside,today),true);
+  assert.equal(isCurrent(outside,today),false);
+  assert.deepEqual(filterJobs([outside],filters({}),today),[]);
+  assert.deepEqual(filterJobs([outside],filters({posted:'14'}),today),[]);
+  assert.deepEqual(filterJobs([{...outside,organizerUnavailable:true}],filters({view:'saved'}),today,true),
+    [{...outside,organizerUnavailable:true}]);
   assert.throws(()=>validateJobs({schemaVersion:1,jobs:[{...data.jobs[0],originalPostedAt:'2026-12-01'}]},companies));
 });
 
@@ -175,4 +179,11 @@ test('only Deel can use a matching official Deel overview as its job link',()=>{
    {companyId:'boeing'}, {requisitionId:'other-id'}, {url:url.replace('/overview','/application')},
    {url:url+'?utm=example'}, {url:url+'#fragment'}, {url:url.replace('jobs.deel.com','www.deel.com')},
  ])assert.throws(()=>validate(invalid),/Invalid official job URL/);
+});
+
+test('a posting still within 14 days is excluded after seven days without verification',()=>{
+  const stale={...jobs[0],postedAt:'2026-11-04',reviewedAt:'2026-11-05',closesAt:null};
+  assert.deepEqual(filterJobs([stale],filters({}),today),[]);
+  assert.deepEqual(filterJobs([{...stale,reviewedAt:'2026-11-06'}],filters({}),today).map(job=>job.id),
+    [stale.id]);
 });

@@ -37,8 +37,9 @@ export function serializeJobFilters(f) {
 }
 export function isCurrent(job, today = todayInNewYork()) {
   const age=(Date.parse(today+'T12:00:00Z')-Date.parse(job.reviewedAt+'T12:00:00Z'))/86400000;
-  const postingAge=job.postedAt?(Date.parse(today+'T12:00:00Z')-Date.parse(job.postedAt+'T12:00:00Z'))/86400000:NaN;
-  return job.status==='reviewed' && job.postingUnavailable!==true && age>=0 && age<=7 && postingAge>=0 && postingAge<=14 && (!job.closesAt || job.closesAt>=today);
+  return job.status==='reviewed' && job.postingUnavailable!==true && age>=0 && age<=7
+    && withinPostingWindow(job.postedAt,'14',today) && matchesPosted(job,'14',today)
+    && (!job.closesAt || job.closesAt>=today);
 }
 export function matchesState(job,state,arrangements=[]) {
   const states=Array.isArray(state)?state:state?[state]:[];
@@ -63,12 +64,11 @@ function matchesStateScope(scope,states){
   return !selected.length||!scope?.length||selected.some(state=>scope.includes(state));
 }
 export function searchPostingDate(job){return job.originalPostedAt||job.postedAt;}
-export function isSearchCurrent(job,today=todayInNewYork()){
- return isCurrent(job,today)&&matchesPosted(job,'14',today);
-}
+export {isCurrent as isSearchCurrent};
 export function matchesPosted(job,window,today){
- if(!window)return true;
- const posted=searchPostingDate(job);
+ return !window||withinPostingWindow(searchPostingDate(job),window,today);
+}
+function withinPostingWindow(posted,window,today){
  const age=(Date.parse(today+'T12:00:00Z')-Date.parse(posted+'T12:00:00Z'))/86400000;
  return Number.isFinite(age)&&age>=0&&age<=(window==='today'?0:Number(window));
 }
@@ -78,7 +78,7 @@ export function hasPostedPay(job,state=''){
  return matchesStateScope(scope,state);
 }
 export function filterJobs(jobs,f,today = todayInNewYork(),includeUnavailable=false) {
-  return jobs.filter(j=>(includeUnavailable||!j.organizerUnavailable&&isSearchCurrent(j,today)) && matchesPosted(j,f.posted,today) && (!f.payPosted||hasPostedPay(j,f.state)) && (!normalize(f.q)||normalize(j.title+' '+j.companyName).includes(normalize(f.q))) && matchesState(j,f.state,f.arrangement) && matchesCategory(j.companyId,f.company) && !(Array.isArray(f.companyExclude)?f.companyExclude:f.companyExclude?[f.companyExclude]:[]).includes(j.companyId) && (!f.industry||j.industry===f.industry) && matchesCategory(j.primaryJobFunction,f.function) && (!f.type||j.employmentType===f.type) && (f.travel!=='exclude'||j.travelRequired!==true) && (!f.pay || matchesPay(j,f.pay,f.state))).sort((a,b)=>f.sort==='title'?a.title.localeCompare(b.title):f.sort==='company'?a.companyName.localeCompare(b.companyName)||a.title.localeCompare(b.title):(searchPostingDate(b)||'').localeCompare(searchPostingDate(a)||'')||a.title.localeCompare(b.title));
+  return jobs.filter(j=>(includeUnavailable||!j.organizerUnavailable&&isCurrent(j,today)) && matchesPosted(j,f.posted,today) && (!f.payPosted||hasPostedPay(j,f.state)) && (!normalize(f.q)||normalize(j.title+' '+j.companyName).includes(normalize(f.q))) && matchesState(j,f.state,f.arrangement) && matchesCategory(j.companyId,f.company) && !(Array.isArray(f.companyExclude)?f.companyExclude:f.companyExclude?[f.companyExclude]:[]).includes(j.companyId) && (!f.industry||j.industry===f.industry) && matchesCategory(j.primaryJobFunction,f.function) && (!f.type||j.employmentType===f.type) && (f.travel!=='exclude'||j.travelRequired!==true) && (!f.pay || matchesPay(j,f.pay,f.state))).sort((a,b)=>f.sort==='title'?a.title.localeCompare(b.title):f.sort==='company'?a.companyName.localeCompare(b.companyName)||a.title.localeCompare(b.title):(searchPostingDate(b)||'').localeCompare(searchPostingDate(a)||'')||a.title.localeCompare(b.title));
 }
 export function matchesPay(job,value,state='') {
   const match=/^(year|hour):(\d+)$/.exec(value);
