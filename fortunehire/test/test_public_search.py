@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from unittest.mock import Mock,patch
 from datetime import datetime,timezone
 import collect_jobs as c
-from employer_sources import public_search,public_fetch
+from employer_sources import AmazonPostingMoved, public_search, public_fetch
 from employer_adapters import ups_opening_pay
 URL='https://www.amazon.jobs/en/jobs/12345/test-role'
 NOW=datetime(2026,11,14,15,tzinfo=timezone.utc)
@@ -34,6 +34,42 @@ class PublicSearchTests(unittest.TestCase):
   doc='<link rel="canonical" href="'+canonical+'"><script type="application/ld+json">'+json.dumps(source)+'</script>'
   with patch.dict(c.SOURCES,{'ups':('www.jobs-ups.com','Transportation')}):
    job=c.normalize_posting(doc,raw,'ups',NOW);self.assertEqual(job['identifierType'],'posting-id');self.assertEqual(job['requisitionId'],req);self.assertEqual(job['employmentType'],'Part-time')
+ def test_ups_workday_requisition_requires_exact_live_application_and_uses_earliest_date(self):
+  req='R26045520'
+  title='Synthetic Driver'
+  apply='https://hcmportal.wd5.myworkdayjobs.com/Search/job/Test-City/Synthetic-Driver_'+req+'/apply'
+  canonical='https://www.jobs-ups.com/us/en/job/UPBUPSGLOBAL'+req+'EXTERNALENUS/Synthetic-Driver'
+  route='https://www.jobs-ups.com/us/en/job/'+req+'/Synthetic-Driver'
+  row={'jobId':req,'reqId':req,'title':title,'applyUrl':apply,'country':'United States',
+       'postedDate':'2026-11-12T00:00:00.000+0000'}
+  search='<script>phApp.ddo = '+json.dumps({'eagerLoadRefineSearch':{'totalHits':1,'data':{'jobs':[row]}}})+';</script>'
+  role={'@type':'JobPosting','title':title,'identifier':{'value':req},'hiringOrganization':{'name':'UPS'},
+        'datePosted':'2026-11-14','description':'Verified driving duties.',
+        'jobLocation':{'address':{'addressCountry':'US','addressRegion':'MI','addressLocality':'Test City'}}}
+  detail=(f'<link rel="canonical" href="{canonical}"><script type="application/ld+json">{json.dumps(role)}</script>'
+          '<script>phApp.ddo = '+json.dumps({'jobDetail':{'data':{'job':row}}})+';</script>')
+  linked={**role,'datePosted':'2026-11-11'}
+  application=(f'<meta property="og:url" content="{apply}"><script type="application/ld+json">{json.dumps(linked)}</script>'
+               '<script>window.workday = {tenant: "hcmportal", siteId: "Search", appName: "cxs", isExternal: true, postingAvailable: true};</script>')
+  client=Mock(host='www.jobs-ups.com',ups_application_client=None)
+  client.get.return_value=(200,search)
+  self.assertEqual(public_search(client,Mock()),{req:route})
+  client.get.return_value=(200,detail)
+  app=Mock();app.get.return_value=(200,application)
+  factory=Mock(return_value=app)
+  _, data=public_fetch(client,route,factory)
+  result=c.normalize_posting(data,route,'ups',NOW)
+  self.assertEqual((result['url'],result['requisitionId'],result['postedAt']),(canonical,req,'2026-11-11'))
+  self.assertEqual(c.posting_key(canonical),c.posting_key(route))
+  factory.assert_called_once_with('hcmportal.wd5.myworkdayjobs.com')
+  app.get.assert_called_once_with(apply)
+  app.get.return_value=(200,application.replace('postingAvailable: true','postingAvailable: false'))
+  with self.assertRaisesRegex(ValueError,'same open requisition'):public_fetch(client,route,factory)
+  app.get.reset_mock()
+  client.get.return_value=(200,detail.replace('hcmportal.wd5.myworkdayjobs.com','tenant.example'))
+  with self.assertRaisesRegex(ValueError,'Conflicting UPS'):public_fetch(client,route,factory)
+  app.get.assert_not_called()
+
  def test_reviewed_policy_redirect_does_not_allow_foreign_job_redirects(self):
   redirect=c.RestrictedRedirect('careers.salesforce.com');target='https://www.salesforce.com/404/'
   req=c.urllib.request.Request('https://careers.salesforce.com/robots.txt')
@@ -85,6 +121,54 @@ class PublicSearchTests(unittest.TestCase):
   status,body=public_fetch(cl,URL,Mock())
   with patch.dict(c.SOURCES,{'amazon':('www.amazon.jobs','Consumer Discretionary')}):
    with self.assertRaises(ValueError):c.normalize_posting(body,URL,'amazon',NOW)
+ def test_amazon_migration_checks_only_the_same_id_on_the_official_destination(self):
+  target='https://atoz.amazon/en-us/jobs/job/12345'
+  redirect=c.RestrictedRedirect('www.amazon.jobs')
+  request=c.urllib.request.Request(URL)
+  with self.assertRaisesRegex(AmazonPostingMoved,target):
+   redirect.redirect_request(request,None,301,'Moved',{},target)
+  origin_fragment='#origurl='+c.urllib.parse.quote(URL,safe='')
+  with self.assertRaises(AmazonPostingMoved) as moved:
+   redirect.redirect_request(request,None,301,'Moved',{},target+origin_fragment)
+  self.assertEqual(str(moved.exception),target)
+  for wrong in [target.replace('12345','12346'),target+'?redirect=other',target+'#origurl=https://other.example',
+                target.replace('atoz.amazon','example.com'),target.replace('https:','http:')]:
+   with self.assertRaises(ValueError) as error:
+    redirect.redirect_request(request,None,301,'Moved',{},wrong)
+   self.assertNotIsInstance(error.exception,AmazonPostingMoved)
+  with self.assertRaises(ValueError) as error:
+   redirect.redirect_request(c.urllib.request.Request('https://www.amazon.jobs/robots.txt'),None,301,'Moved',{},target)
+  self.assertNotIsInstance(error.exception,AmazonPostingMoved)
+
+ def test_amazon_migration_requires_public_role_identity_and_apply_action(self):
+  target='https://atoz.amazon/en-us/jobs/job/12345'
+  title='Synthetic support engineer'
+  timestamp='2026-11-14T10:00:00Z'
+  details={'id':'12345','title':title,'company':'Amazon','isPostedExternally':True,'postedDate':timestamp}
+  state={'loaderData':{'role':{'jobId':'12345','jobDetails':{'job':details}}}}
+  posting={'@type':'JobPosting','identifier':{'value':'12345'},'title':title,'datePosted':timestamp,
+           'hiringOrganization':{'name':'Amazon'},'description':'Role duties.',
+           'jobLocation':[{'address':{'addressCountry':'US','addressRegion':'CA','addressLocality':'Test City'}}]}
+  body=(f'<link rel="canonical" href="{target}"><meta property="og:url" content="{target}">'
+        f'<h1>{title}</h1><button>Apply now</button>'
+        f'<script type="application/ld+json">{json.dumps(posting)}</script>'
+        f'<script>window.__SSR_DATA__={json.dumps(state)};</script>')
+  source=Mock(host='www.amazon.jobs',amazon_atoz_client=None,amazon_records={'12345':record(company_name='Amazon')})
+  source.get.side_effect=AmazonPostingMoved(target)
+  destination=Mock();factory=Mock(return_value=destination)
+  destination.get.return_value=(200,body)
+  _, payload=public_fetch(source,URL,factory)
+  job=c.normalize_posting(payload,URL,'amazon',NOW)
+  self.assertEqual((job['url'],job['requisitionId'],job['postedAt']),(URL,'12345','2026-11-14'))
+  factory.assert_called_once_with('atoz.amazon')
+  for invalid in [body.replace('Apply now','Saved'),body.replace('isPostedExternally": true','isPostedExternally": false'),
+                  body.replace('2026-11-14','2026-11-15'),body.replace('atoz.amazon','wrong.example')]:
+   destination.get.return_value=(200,invalid)
+   with self.assertRaises(ValueError):public_fetch(source,URL,factory)
+  destination.get.return_value=(404,'')
+  with self.assertRaisesRegex(ValueError,'unavailable'):public_fetch(source,URL,factory)
+  factory.assert_called_once_with('atoz.amazon')
+
  def test_amazon_title_whitespace_is_not_a_different_posting(self):
   cl=Mock(host='www.amazon.jobs');cl.amazon_records={'12345':record(title='Synthetic support engineer ')};cl.get.return_value=(200,page())
   status,body=public_fetch(cl,URL,Mock());self.assertEqual(json.loads(body)['amazonPosting']['title'],'Synthetic support engineer')

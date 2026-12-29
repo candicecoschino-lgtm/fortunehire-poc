@@ -12,6 +12,8 @@ from employer_adapters import Document, text
 
 GE = "careers.gevernova.com"
 SERVICENOW = "careers.servicenow.com"
+SERVICENOW_APPLICATION = "servicenow.avature.net"
+SERVICENOW_APPLY_PATH = "/careersmarketplace/ApplicationMethods"
 SLALOM = "jobs.slalom.com"
 SLALOM_PORTAL = "/en_US/careersmarketplace"
 HOSTS = {GE, SERVICENOW, SLALOM}
@@ -32,7 +34,7 @@ def role_id(url, host):
         return None
     pattern = {
         GE: r"/[^/]+/job/(R[0-9]+)/?",
-        SERVICENOW: r"/jobs/([0-9]+)/[^/]+/?",
+        SERVICENOW: r"/jobs/([0-9]+|jbr[0-9]{7})/[^/]+/?",
         SLALOM: SLALOM_PORTAL + r"/JobDetail/[^/]+/([0-9]+)/?",
     }[host]
     match = re.fullmatch(pattern, parsed.path)
@@ -177,8 +179,43 @@ def ge_fields(source, doc, req):
         source["applicantLocationRequirements"] = {"@type": "Country", "name": "United States"}
 
 
+def verify_servicenow_application(doc, source, req, fetch):
+    if str(source.get("identifier", "")).casefold() != req:
+        raise ValueError("ServiceNow requisition does not match the JBR role URL")
+    canonical = {node["attrs"].get("href") for node in doc.nodes
+                 if node["tag"] == "link" and node["attrs"].get("rel") == "canonical"}
+    if canonical != {source["url"]}:
+        raise ValueError("Missing matching ServiceNow canonical role link")
+    links = {node["attrs"].get("href", "") for node in doc.nodes
+             if node["tag"] == "a" and node["attrs"].get("id") in
+             {"js-apply-external", "js-apply-external-sticky"}}
+    if len(links) != 1 or fetch is None:
+        raise ValueError("Missing unique ServiceNow application link")
+    url = links.pop()
+    target = urlsplit(url)
+    key = re.fullmatch(r"jobId=([1-9][0-9]*)", target.query)
+    if (target.scheme != "https" or target.netloc != SERVICENOW_APPLICATION
+            or target.path != SERVICENOW_APPLY_PATH or target.fragment or not key):
+        raise ValueError("Unexpected ServiceNow application URL")
+    status, body = fetch(url)
+    if status != 200:
+        raise ValueError("ServiceNow application page unavailable")
+    application = Document(body)
+    heading = application.find("h1")
+    title = application.find("title")
+    form = application.find("form", id="manualRegisterMethodsForm")
+    role_context = f"https://{SERVICENOW_APPLICATION}/careersmarketplace?jobId={key[1]}"
+    context = {node["attrs"].get("data-portalurl") for node in application.nodes
+               if node["tag"] == "portal-data" and node["attrs"].get("id") in
+               {"showAlertOnSessionIdleTimeout", "showAlertOnSessionMaxLifetime"}}
+    if (not heading or " ".join(text(heading).split()) != " ".join(html.unescape(source["title"]).split())
+            or not title or not text(title).strip().endswith("ServiceNow")
+            or not form or form["attrs"].get("method", "").lower() != "post" or context != {role_context}):
+        raise ValueError("ServiceNow application did not verify the matching role")
+
+
 def servicenow_fields(source, doc):
-    if not re.fullmatch(r"JB[0-9]+", str(source.get("identifier", ""))):
+    if not re.fullmatch(r"JB(?:R[0-9]{7}|[0-9]+)", str(source.get("identifier", ""))):
         raise ValueError("Missing ServiceNow employer requisition")
     date.fromisoformat(source.get("datePosted", ""))
     personas = {text(n).strip() for n in doc.nodes if n["tag"] == "li"
@@ -214,13 +251,15 @@ def slalom_fields(source):
                 address["addressRegion"] = match[1]
 
 
-def enrich(body, url, host):
+def enrich(body, url, host, *, application_fetch=None):
     req = role_id(url, host)
     if not req:
         raise ValueError("Unexpected individual employer role URL")
     doc = Document(body)
     source = role_schema(doc, host, req)
-    if not application_verified(doc, host, req):
+    if host == SERVICENOW and req.startswith("jbr"):
+        verify_servicenow_application(doc, source, req, application_fetch)
+    elif not application_verified(doc, host, req):
         raise ValueError("Missing matching official application link")
     if host == GE:
         ge_fields(source, doc, req)

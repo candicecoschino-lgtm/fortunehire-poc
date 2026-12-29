@@ -200,6 +200,8 @@ def discover(client, client_factory):
     if host in (GREENHOUSE, CRIBL):
         client.greenhouse_api = client_factory(GREENHOUSE_API)
         status, data = greenhouse_json(client.greenhouse_api, board)
+        if company == "cribl" and status != 200:
+            raise ValueError(f"Cribl public Greenhouse inventory unavailable (HTTP {status})")
         rows = data.get("jobs") if status == 200 else None
         if not isinstance(rows, list) or (data.get("meta") or {}).get("total") != len(rows):
             raise ValueError("Incomplete public Greenhouse job inventory")

@@ -101,6 +101,37 @@ class VerifiedCareerPortalTests(TestCase):
                     self.assertTrue(job["arrangementReviewRequired"])
                     self.assertIn("Flexible or Remote", job["evidence"]["arrangement"])
 
+    def test_servicenow_jbr_requires_the_matching_public_avature_application(self):
+        url = "https://careers.servicenow.com/jobs/jbr0001234/test-role/"
+        apply = "https://servicenow.avature.net/careersmarketplace/ApplicationMethods?jobId=800"
+        role = schema(portals.SERVICENOW, url, identifier="JBR0001234")
+        role += f'<link rel="canonical" href="{url}"><a id="js-apply-external" href="{apply}">Apply Now</a>'
+        application = ('<title>Applying to Synthetic test role | ServiceNow</title>'
+                       '<h1>Synthetic test role</h1><form id="manualRegisterMethodsForm" method="post"></form>'
+                       '<portal-data id="showAlertOnSessionIdleTimeout" '
+                       'data-portalurl="https://servicenow.avature.net/careersmarketplace?jobId=800"></portal-data>')
+        client = Mock(host=portals.SERVICENOW, servicenow_application_client=None)
+        client.get.return_value = (200, role)
+        app_client = Mock()
+        app_client.get.return_value = (200, application)
+        factory = Mock(return_value=app_client)
+        _, normalized = public_fetch(client, url, factory)
+        job = collector.normalize_posting(normalized, url, "servicenow", NOW)
+        self.assertEqual((job["requisitionId"], job["url"]), ("JBR0001234", url.rstrip("/")))
+        factory.assert_called_once_with("servicenow.avature.net")
+        app_client.get.assert_called_once_with(apply)
+        for invalid in (application.replace("jobId=800", "jobId=801"),
+                        application.replace("<h1>Synthetic test role", "<h1>Another role"),
+                        application.replace("manualRegisterMethodsForm", "signIn")):
+            app_client.get.return_value = (200, invalid)
+            with self.assertRaisesRegex(ValueError, "matching role"):
+                public_fetch(client, url, factory)
+        app_client.get.reset_mock()
+        client.get.return_value = (200, role.replace("servicenow.avature.net", "unreviewed.example"))
+        with self.assertRaisesRegex(ValueError, "Unexpected ServiceNow application URL"):
+            public_fetch(client, url, factory)
+        app_client.get.assert_not_called()
+
     def test_access_failure_retains_existing_role(self):
         raw = schema(portals.SERVICENOW, SN)
         role = collector.normalize_posting(raw, SN, "servicenow", NOW)

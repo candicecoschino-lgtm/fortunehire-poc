@@ -52,6 +52,25 @@ class RefreshRepairTests(unittest.TestCase):
   cl.opener.open.side_effect=[c.urllib.error.HTTPError(URL,502,'Gateway',{},None),response]
   with patch('collect_jobs.time.sleep') as sleep:self.assertEqual(cl.get(URL),(200,'complete'));self.assertIn(unittest.mock.call(2),sleep.call_args_list)
   self.assertEqual(cl.opener.open.call_count,2)
+ def test_unfollowable_redirect_reports_route_without_retry_or_query(self):
+  cl=fixtures.CollectorTests().client_without_network()
+  cl.opener.open.side_effect=c.urllib.error.HTTPError(URL,302,'Found',{},None)
+  with patch('collect_jobs.time.sleep'),self.assertRaisesRegex(c.SourceError,'HTTP 302 at jobs.boeing.com/job') as caught:
+   cl.get(URL+'?token=sample')
+  self.assertNotIn('token',str(caught.exception))
+  self.assertEqual(cl.opener.open.call_count,1)
+
+ def test_gzip_response_is_decoded_with_existing_size_and_error_checks(self):
+  cl=fixtures.CollectorTests().client_without_network();response=MagicMock()
+  opened=response.__enter__.return_value
+  opened.status=200;opened.headers={'Content-Encoding':'gzip'}
+  opened.read.return_value=c.gzip.compress(b'public role')
+  cl.opener.open.return_value=response
+  with patch('collect_jobs.time.sleep'):
+   self.assertEqual(cl.get(URL),(200,'public role'))
+   opened.read.return_value=b'not gzip'
+   with self.assertRaisesRegex(c.SourceError,'Invalid gzip'):cl.get(URL)
+
  def test_retry_after_is_honored_but_long_wait_denials_and_challenges_stop(self):
   for code,headers,expected in [(503,{'Retry-After':'7'},3),(504,{},3),(503,{'Retry-After':'120'},1),(503,{'Retry-After':'invalid'},1),(503,{'Cf-Mitigated':'challenge'},1),(403,{},1),(429,{'Retry-After':'1'},1)]:
    cl=fixtures.CollectorTests().client_without_network();cl.opener.open.side_effect=c.urllib.error.HTTPError(URL,code,'Failure',headers,None)

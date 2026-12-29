@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import copy
+import gzip
+import io
 import hashlib
 import http.client
 import html
@@ -21,8 +23,9 @@ import urllib.request
 import urllib.robotparser
 import xml.etree.ElementTree as ET
 import uuid
+import zlib
 from employer_adapters import extract as extract_employer_page, Document, ups_opening_pay
-from employer_sources import public_search, public_fetch
+from employer_sources import AmazonPostingMoved, amazon_moved_posting, public_search, public_fetch, ups_requisition
 from zoneinfo import ZoneInfo
 from crawler_rules import CrawlerRules
 from collection_health import VERIFIED_HEALTH, reconcile_totals, source_health, source_status
@@ -128,6 +131,9 @@ def posting_key(url):
     if '/en-us/job-detail/' in path:return path.split('/en-us/job-detail/',1)[1].split('/')[0]
     tail=re.split(r'/jobs?/',urllib.parse.urlsplit(url).path,maxsplit=1)[-1].strip('/').split('/')
     if urllib.parse.urlsplit(url).hostname=='www.jobs-ups.com':
+        requisition = ups_requisition(url)
+        if requisition:
+            return requisition
         encoded=re.fullmatch(r'UPBUPSGLOBAL([0-9A-Fa-f]{32})EXTERNALENUS',tail[0])
         try:return str(uuid.UUID(encoded[1] if encoded else tail[0]))
         except ValueError:pass
@@ -442,7 +448,7 @@ def normalize_posting(body, url, company, now, *, include_source=False):
         req=posting_key(url);identifier_type='posting-id'
     if not title or not req: raise ValueError('Missing title or requisition')
     description = Page(html.unescape(str(source.get('description', '')))).text
-    if company=='home-depot' or source.get('_adapter') in ('meta-public-jobposting-and-matched-details','verizon-public-page-data','oracle-public-requisition-details','valero-public-taleo-display-data','amazon-public-search-and-role-page','apple-public-location-posting','salesforce-public-role-details','employer-pcsx-page-and-public-details','greenhouse-public-first-published','ashby-public-jobposting','verified-employer-portal','deel-public-overview'):
+    if company=='home-depot' or source.get('_adapter') in ('meta-public-jobposting-and-matched-details','verizon-public-page-data','oracle-public-requisition-details','valero-public-taleo-display-data','amazon-public-search-and-role-page','ups-public-role-and-application','apple-public-location-posting','salesforce-public-role-details','employer-pcsx-page-and-public-details','greenhouse-public-first-published','ashby-public-jobposting','verified-employer-portal','deel-public-overview'):
         # These readers already isolate the individual role. Navigation,
         # suggested jobs and footer labels cannot populate its filters.
         page.parts=[description]
@@ -753,6 +759,11 @@ class RestrictedRedirect(urllib.request.HTTPRedirectHandler):
             # Recognize the vendor's explicit outage destination without
             # following it or relaxing the source-host restriction.
             raise SourceError('Employer service unavailable: Workday outage redirect')
+        amazon_route = amazon_moved_posting(req.full_url, newurl) if self.host == 'www.amazon.jobs' else None
+        if amazon_route:
+            # Hand off the exact public role to a client that checks AtoZ's
+            # own crawler policy before making any request there.
+            raise AmazonPostingMoved(amazon_route)
         safe_url(newurl, self.host)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -792,6 +803,14 @@ class Client:
                     limit=32_000_000 if urllib.parse.urlsplit(url).path.endswith('.xml') else 25_000_000
                     raw = response.read(limit+1)
                     if len(raw)>limit: raise SourceError('Response exceeds size limit')
+                    if (response.headers.get('Content-Encoding') or '').lower() == 'gzip':
+                        try:
+                            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                                raw = stream.read(limit + 1)
+                        except (OSError, EOFError, zlib.error) as error:
+                            raise SourceError('Invalid gzip employer response') from error
+                        if len(raw) > limit:
+                            raise SourceError('Response exceeds size limit')
                     body=raw.decode('utf-8-sig')
                     if (checked_ats or self.host==deel.HOST) and (response.headers.get('Cf-Mitigated') or security_challenge(body)):
                         raise SourceError('Employer security challenge at '+url+' (HTTP '+str(response.status)+')')
@@ -823,7 +842,11 @@ class Client:
                         time.sleep(delay);self.last=time.monotonic()
                         continue
                 # Never retry access denial or rate limiting.
-                raise SourceError('Employer request failed: HTTP '+str(error.code)+(' at '+url if self.host in ats.HOSTS | {ats.GREENHOUSE_API, deel.HOST} else '')) from error
+                issue = SourceError('Employer request failed: HTTP '+str(error.code)+(' at '+url if self.host in ats.HOSTS | {ats.GREENHOUSE_API, deel.HOST} else ''))
+                if 300 <= error.code < 400:
+                    origin = urllib.parse.urlsplit(url)
+                    issue = SourceError(f'Employer request failed: HTTP {error.code} at {origin.netloc}{origin.path}')
+                raise issue from error
             except (http.client.IncompleteRead,http.client.RemoteDisconnected,TimeoutError,ConnectionResetError,urllib.error.URLError) as error:
                 if attempt==2: raise SourceError('Interrupted employer download after three attempts: '+str(error)) from error
                 delay = 2*(attempt+1)
